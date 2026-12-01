@@ -30,12 +30,12 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 3 | Ina ne? — getting around | where is it, far/near, now or later, don't… | every item |
 | 4 | Na zo — it happened | the past with na / ka / kin / ya / ta / mun / kun / sun; came, went, ate, finished, yesterday, not yet; *Ban gane ba*, *Don Allah, ka maimaita*, *Ya isa* | jiya, tukuna, ya tafi + two real FSI sentences |
 | 5 | Zan zo — it will happen | the future with zan / za ka / za ki / zai / za ta / za mu / za ku / za su; plans, *jibi*, *mako mai zuwa*, *yaushe?*, *in sha Allahu* | zan zo, za ka zo, za ta zo, za mu zo tare + five real FSI sentences (Unit 8) |
+| 6 | Ba … ba — saying no | the past and future "sandwich" (*ban zo ba*, *ba zan zo ba*), the present (*ba na / ba ka / ba kya / ba ya / ba ta / ba ma / ba sa*), *babu*, *ba haka ba* | four real FSI sentences (Unit 9): ba za mu je ba, me ya sa…?, hakanan kawai, ba za su je ba su ma |
 
 ## Next (Phase 1, part 2) — in this order
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 6 | **Ba… ba — saying no** | Negatives for now, past and future: *ba na zuwa*, *ban zo ba*, *ba zan zo ba*. |
 | 7 | **Nawa ne? — numbers and money** | 1–1000, naira, *nawa ne?*, *ka rage min* (haggling). Native recordings of the numbers already exist on Wikimedia Commons. |
 | 8 | **A kasuwa — at the market** | Ina son… / akwai…? / ba ni… / ya yi tsada (too expensive). |
 | — | **Review 1** | Mixed sentences from Units 0–8, no new words. |
