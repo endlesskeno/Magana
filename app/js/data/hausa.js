@@ -16,6 +16,7 @@ window.COURSE.ha = {
   units: [
     {
       id: 'u0',
+      headline: 'SANNU', tagline: '“Hello.”', short: 'Greetings',
       title: 'Gaisuwa — Greetings',
       goal: 'Greet anyone in Abuja properly, morning to evening, and say goodbye.',
       steps: [
@@ -61,6 +62,7 @@ window.COURSE.ha = {
     },
     {
       id: 'u1',
+      headline: 'INA ZUWA', tagline: '“I’m coming.”', short: 'The little words',
       title: 'Ina zuwa — the little words',
       goal: 'Say what you, he, she, we and they are doing right now — with any verb.',
       steps: [
@@ -104,6 +106,7 @@ window.COURSE.ha = {
     },
     {
       id: 'u2',
+      headline: 'BARKA!', tagline: '“Blessings!”', short: 'Small talk',
       title: 'Barka! — small talk',
       goal: 'Greet by time of day, ask for news, and keep a short conversation going. Every sentence has a native speaker.',
       steps: [
@@ -133,6 +136,7 @@ window.COURSE.ha = {
     },
     {
       id: 'u3',
+      headline: 'INA NE?', tagline: '“Where is it?”', short: 'Getting around',
       title: 'Ina ne? — getting around',
       goal: 'Ask where things are, whether they are far, and handle "now or later?". Every sentence has a native speaker.',
       steps: [

@@ -25,6 +25,17 @@
   const LEVELS = ['Beginner', 'Elementary', 'Intermediate', 'Advanced'];
   const INTERVALS = [1, 1, 3, 7, 14, 30, 60, 120]; // days, by Leitner box
 
+  // Hand-drawn line doodles (drawn for Magana, stroke follows the text colour)
+  const svgOpen = (w, h) => `<svg class="doodle" viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`;
+  const DOODLE = {
+    tea: svgOpen(200, 150) + '<path d="M52 78 C58 77 86 78 86 78 C108 79 118 77 120 78 C121 96 117 118 86 120 C58 121 52 100 52 78 Z"/><path d="M119 86 C134 82 140 92 136 100 C133 106 124 108 116 105"/><path d="M40 128 C70 136 110 136 136 127"/><path d="M74 66 C66 58 80 52 72 42 C66 34 76 30 74 24"/><path d="M96 64 C88 56 102 50 94 40 C88 32 98 28 96 22"/><path d="M150 46 C138 46 132 36 138 26 C142 16 156 12 166 16 C178 12 190 22 186 34 C190 44 178 52 166 48 C160 52 154 50 150 46 Z"/><circle cx="136" cy="60" r="4"/><circle cx="128" cy="70" r="2.4"/><path d="M156 28 C156 22 166 20 168 26 C170 31 162 32 162 37"/><circle cx="162" cy="42" r="1.2"/></svg>',
+    keke: svgOpen(220, 140) + '<path d="M44 98 C46 76 52 50 60 36 C64 30 70 28 78 28 L150 29 C160 28 166 34 168 44 L176 98"/><path d="M54 31 C90 21 130 22 168 31"/><path d="M70 42 L112 42 L112 70 L64 70 C66 58 68 50 70 42 Z"/><path d="M124 42 L156 43 C160 52 162 60 163 70 L124 70 Z"/><path d="M38 98 C80 99 140 97 188 98"/><circle cx="66" cy="108" r="13"/><circle cx="150" cy="108" r="13"/><circle cx="66" cy="108" r="3"/><circle cx="150" cy="108" r="3"/><path d="M176 98 L192 110"/><circle cx="196" cy="112" r="9"/><path d="M8 58 L28 58"/><path d="M14 72 L32 72"/><path d="M6 86 L24 86"/></svg>',
+    talk: svgOpen(200, 140) + '<path d="M30 30 C30 18 40 12 54 12 L104 12 C118 13 126 20 126 32 L126 54 C126 66 118 73 104 73 L66 74 L46 92 L52 74 C38 73 30 66 30 54 Z"/><path d="M48 34 C70 33 90 35 108 34"/><path d="M48 51 C62 50 78 52 92 51"/><path d="M110 86 C110 80 116 78 122 78 L166 78 C176 78 182 84 182 94 L182 106 C182 116 176 121 166 121 L156 121 L162 134 L142 121 L124 121 C114 121 110 115 110 106 Z"/><path d="M126 96 C140 95 154 97 166 96"/><path d="M126 108 C136 107 146 109 152 108"/></svg>',
+  };
+  const doodleFor = (text) => /\b(tea|water|drink(ing)?|eat(ing)?|food|thank you)\b/i.test(text) ? DOODLE.tea
+    : /\b(market|going|coming|home|far|close|journey|keke|working|where|east|groundnuts)\b/i.test(text) ? DOODLE.keke : DOODLE.talk;
+  const PLAY_SVG = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2 L18 11 L3 20 Z" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>';
+
   // ---------- state ----------
   const KEY = 'magana.v1';
   const defaults = () => ({
@@ -232,13 +243,18 @@
 
   // ---------- TODAY ----------
   function dotsHtml() {
-    const t = dayKey();
-    return `<div class="dots" aria-label="Last 7 days">${last7().map((k) => `<span class="dot ${didDay(k) ? 'on' : ''} ${k === t ? 'today' : ''}" title="${k}"></span>`).join('')}</div>`;
+    const t = dayKey(), L = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    return `<div class="dots" aria-label="Last 7 days">${last7().map((k) => {
+      const [y, m, d] = k.split('-').map(Number);
+      return `<span class="dot ${didDay(k) ? 'on' : ''} ${k === t ? 'today' : ''}" title="${k}">${L[new Date(y, m - 1, d).getDay()]}</span>`;
+    }).join('')}</div>`;
   }
   function statusCard() {
     const st = consistency();
-    return `<div class="card status ${st.kind}"><h2>${esc(st.title)}</h2><div class="muted">${esc(st.msg)}</div>${dotsHtml()}
-      ${S.settings.cue ? `<div class="small muted" style="margin-top:8px">Your plan: <b>${esc(S.settings.cue)}</b></div>` : `<div class="small" style="margin-top:8px"><a href="#" data-go="settings">Set your "after I ___, I study" plan →</a></div>`}</div>`;
+    const note = { done: 'done for today ✓', ok: 'never miss twice ✓', twice: 'don’t miss twice — 5 min now', new: 'day one · start small' }[st.kind];
+    return `<div class="week"><div><div class="label">This week</div>${dotsHtml()}</div><div class="hand">${esc(note)}</div></div>
+      ${st.kind === 'twice' ? `<div class="small muted" style="margin:4px 2px 0">${esc(st.msg)}</div>` : ''}
+      ${S.settings.cue ? `<div class="small muted" style="margin:4px 2px 0">Your plan: <b>${esc(S.settings.cue)}</b></div>` : `<div class="small" style="margin:4px 2px 0"><a href="#" data-go="settings">Set your “after I ___, I study” plan →</a></div>`}`;
   }
   function viewToday() {
     if (S.lang === 'fr') return viewTodayFrench();
@@ -247,20 +263,29 @@
     const due = dueReviews().length; const finished = pos >= all.length;
     const cur = all[Math.min(pos, all.length - 1)]; const unit = c.units[cur.ui];
     const m = todaysMission();
+    let start = 0; for (let i = 0; i < cur.ui; i++) start += c.units[i].steps.length;
+    const left = unit.steps.slice(Math.max(0, pos - start)).filter((s) => s.t === 'say').length;
+    const headline = finished ? 'MADALLA!' : (unit.headline || unit.title);
     view().innerHTML = `
       ${statusCard()}
-      <div class="card stack">
-        <div class="row spread"><div><div class="prompt-label">Up next</div><h2>${finished ? 'Course complete (for now)' : esc(unit.title)}</h2></div></div>
-        <div class="muted small">${due} sentence${due === 1 ? '' : 's'} due for review · you can say ${knownCount()} sentences</div>
-        <button class="btn primary big" data-act="full" type="button">▶ Start today's session <span class="small" style="font-weight:500">~15 min</span></button>
-        <button class="btn ghost big" data-act="lazy" type="button">Lazy day: 5 minutes</button>
-        <label class="switch small"><span>🎧 Hands-free (for traffic / walking)</span><input type="checkbox" id="hf" ${S.settings.handsFree ? 'checked' : ''}></label>
+      <div class="tile lime hero" style="margin-top:14px">
+        <div><span class="pill">${finished ? 'Course complete · for now' : `Unit ${cur.ui} · ${esc(unit.short || unit.title)}`}</span></div>
+        <div class="headline ${headline.length > 9 ? 'long' : ''}">${headline.split(' ').map(esc).join('<br>')}</div>
+        <div class="hero-foot"><span class="serif">${esc(finished ? '“Wonderful.”' : (unit.tagline || ''))}</span>
+          <span class="label">${finished ? 'more units coming' : `${left} left in unit`} · ${due} to review</span></div>
       </div>
-      ${m ? `<div class="card mission"><div class="prompt-label">Today's mission — use it on a real person</div>
-        <div class="ha">${esc(m.ha)}</div><div>${esc(m.text)}</div>
-        <div class="row" style="margin-top:10px"><button class="btn small ${m.done ? 'primary' : ''}" data-act="mission" type="button">${m.done ? '✓ Done — nice!' : 'I did it'}</button></div></div>`
-        : `<div class="card mission"><div class="prompt-label">Today's mission</div><div>Finish your first session to unlock a real-life mission: a phrase to use on a real person today.</div></div>`}
-      <div class="card"><div class="prompt-label">Reward</div><div>After your session, pick something from <a href="#" data-go="media">Culture</a> — music, a Kannywood scene, BBC Hausa. Keep a favourite thing just for after practice.</div></div>`;
+      <div class="bento2 notched" style="margin-top:10px">
+        <div class="tile sky"><div class="num">${knownCount()}</div><div class="caption">sentences you<br>can say</div></div>
+        <div class="tile pink"><div class="num">${countDays(7)}/7</div><div class="caption">days this week —<br>sannu-sannu</div></div>
+      </div>
+      <button class="cta" data-act="full" type="button">Start today’s session <span>→</span></button>
+      <button class="lazy hand" data-act="lazy" type="button">or a lazy day · 5 minutes</button>
+      <label class="switch small"><span>🎧 Hands-free (traffic, walking)</span><input type="checkbox" id="hf" ${S.settings.handsFree ? 'checked' : ''}></label>
+      ${m ? `<div class="tile mint mission"><div class="label">Today’s mission</div>
+        <div class="ha">${esc(m.ha)}</div><div class="small">${esc(m.text)}</div>
+        <button class="btn small ${m.done ? 'primary' : ''}" data-act="mission" type="button" style="margin-top:12px">${m.done ? '✓ Done — nice!' : 'I did it'}</button>${DOODLE.keke}</div>`
+        : `<div class="tile mint mission"><div class="label">Today’s mission</div><div class="small" style="margin-top:8px">Finish your first session to unlock a phrase to use on a real person today.</div>${DOODLE.keke}</div>`}
+      <div class="tile"><div class="label">Reward</div><div style="margin-top:6px">After your session, pick something from <a href="#" data-go="media">Culture</a> — music, a Kannywood scene, BBC Hausa. Keep a favourite just for after practice.</div></div>`;
     wireToday();
   }
   function wireToday() {
@@ -332,12 +357,12 @@
     const min = Math.max(1, Math.round((Date.now() - r.t0) / 60000));
     const m = todaysMission();
     view().innerHTML = `
-      <div class="card status done stack"><h1>Session done ✓</h1>
+      <div class="tile lime"><div class="label">Session done</div><h1 style="font-size:64px;margin:10px 0 6px">MADALLA!</h1>
         <div>${min} min · ${r.n} sentence${r.n === 1 ? '' : 's'} practised · you can now say <b>${knownCount()}</b> sentences.</div>
         ${dotsHtml()}</div>
-      ${m ? `<div class="card mission"><div class="prompt-label">Now use it</div><div class="ha">${esc(m.ha)}</div><div>${esc(m.text)}</div></div>` : ''}
-      <div class="card"><div class="prompt-label">Your reward</div><div>${rewardPick()}</div></div>
-      <button class="btn big" type="button" id="backHome">Back to Today</button>`;
+      ${m ? `<div class="tile mint mission"><div class="label">Now use it</div><div class="ha">${esc(m.ha)}</div><div class="small">${esc(m.text)}</div>${DOODLE.keke}</div>` : ''}
+      <div class="tile pink"><div class="label">Your reward</div><div style="margin-top:6px">${rewardPick()}</div></div>
+      <button class="cta" type="button" id="backHome">Back to Today <span>→</span></button>`;
     $('#backHome').onclick = () => { tab = 'today'; render(); };
   }
   function rewardPick() {
@@ -351,33 +376,39 @@
     const r = runner; const it = r.items[r.i];
     const pct = Math.round((r.i / r.items.length) * 100);
     const hf = S.settings.handsFree;
-    const head = `<div class="row spread"><button class="btn small ghost" id="quit" type="button">✕ Stop</button>
-      <span class="small muted">${r.i + 1} / ${r.items.length}${r.mode === 'lazy' ? ' · lazy day' : ''}${hf ? ' · 🎧' : ''}</span></div>
-      <div class="bar"><i style="width:${pct}%"></i></div>`;
+    const head = `<div class="runner-head"><button class="x" id="quit" type="button" aria-label="Stop the session">✕</button>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span class="count-label">${r.i + 1} / ${r.items.length}${hf ? ' · 🎧' : ''}</span></div>`;
     let body = '';
     if (it.t === 'teach') {
-      body = `<div class="card"><div class="prompt-label">Idea</div><div class="teach">${esc(it.text)}</div></div>
-        <button class="btn primary big" id="next" type="button">Continue</button>
-        <button class="btn ghost" id="replay" type="button">🔊 Read it to me</button>`;
+      body = `<div class="tile pink"><div class="label">Idea${r.mode === 'lazy' ? ' · lazy day' : ''}</div><div class="teach">${esc(it.text)}</div></div>
+        <button class="cta" id="next" type="button">Continue <span>→</span></button>
+        <button class="lazy hand" id="replay" type="button">🔊 read it to me</button>`;
     } else if (r.phase === 'prompt') {
-      body = `<div class="card"><div class="prompt-label">How would you say…${it.review ? '<span class="review-tag">review</span>' : ''}</div>
-        <div class="prompt">${esc(it.en)}</div>
+      const mm = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(it.en);
+      const main = mm ? mm[1] : it.en, aside = mm ? mm[2] : '';
+      body = `<div class="tile sky prompt-tile"><div class="label">How would you say…${it.review ? '<span class="review-tag">review</span>' : ''}</div>
+        ${doodleFor(it.en)}
+        <div class="prompt">${esc(main)}</div>${aside ? `<div class="hand">(${esc(aside)})</div>` : ''}
         <div class="count"><i id="countbar"></i></div>
-        <div class="small muted">Say it out loud before you look. Wrong is fine — thinking is the point.</div></div>
-        <button class="btn primary big" id="reveal" type="button">Show answer</button>`;
+        <div class="label" style="opacity:.55">Think · say it out loud</div></div>
+        <button class="cta" id="reveal" type="button">Show answer <span>→</span></button>`;
     } else {
       const flagged = !!S.flags[deckKey(it.id)];
-      body = `<div class="card"><div class="prompt-label">${esc(it.en)}</div>
-        <div class="answer">${esc(it.ha)}</div>
+      const len = it.ha.length;
+      body = `<div class="panel"><div class="label">${esc(it.en)}</div>
+        ${it.audio ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
+        <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
-        <div class="row spread" style="margin-top:10px">
-          ${it.audio ? `<button class="btn small" id="play" type="button">🔊 Native speaker</button>` : `<span class="small muted">No recording for this one yet</span>`}
+        <div class="row spread" style="margin-top:6px">
+          <span class="no-audio">${it.audio ? '▶ native speaker · FSI' : 'no recording yet'}</span>
           <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
-        </div></div>
-        ${hf ? `<div class="small muted">Hands-free: moving on automatically…</div>` : `<div class="grade">
+        </div>
+        ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
           <button class="btn g-miss" data-g="miss" type="button">Missed</button>
           <button class="btn g-ok" data-g="ok" type="button">Almost</button>
-          <button class="btn g-good" data-g="good" type="button">Got it</button></div>`}`;
+          <button class="btn g-good" data-g="good" type="button">Got it</button></div>`}
+        </div>`;
     }
     view().innerHTML = `<div class="runner">${head}${body}</div>`;
     $('#quit').onclick = () => { const r2 = endRunner(false); render(); if (r2 && r2.n >= 3) toast('Saved. That still counts as a practice day.'); };
@@ -549,6 +580,11 @@
   }
 
   // ---------- MEDIA ----------
+  const PROVERBS = {
+    ha: ['Sannu-sannu bai hana zuwa ba.', 'Going slowly doesn’t stop you arriving.'],
+    fr: ['Petit à petit, l’oiseau fait son nid.', 'Little by little, the bird builds its nest.'],
+    ar: ['مَن جَدَّ وَجَد', 'Whoever strives, finds.'],
+  };
   const TYPE_LABEL = { course: 'Course', podcast: 'Podcast / audio', tv: 'TV & film', music: 'Music', book: 'Reading', video: 'YouTube', news: 'News & radio', work: 'For work' };
   function viewMedia() {
     const all = (window.MEDIA || []).filter((m) => m.lang === S.lang);
@@ -562,13 +598,14 @@
     view().innerHTML = `
       <h1>${LANGS[S.lang].name} culture</h1>
       <div class="levels">${LEVELS.map((l, i) => `<button type="button" data-l="${i}" class="${i === lvl ? 'on' : ''}">${l}</button>`).join('')}</div>
-      <div class="card"><div class="prompt-label">${esc(LEVELS[lvl])}${g.cefr ? ' · ' + esc(g.cefr) : ''}</div>
-        ${g.can ? `<div><b>You can:</b> ${esc(g.can)}</div>` : ''}
-        ${g.how ? `<div class="small" style="margin-top:6px"><b>How to use media now:</b> ${esc(g.how)}</div>` : ''}</div>
+      ${(() => { const p = PROVERBS[S.lang]; return p ? `<div class="tile lime proverb"><span class="serif">“${esc(p[0])}”</span><span class="hand">${esc(p[1])}</span></div>` : ''; })()}
+      <div class="tile ink"><div class="label">${esc(LEVELS[lvl])}${g.cefr ? ' · ' + esc(g.cefr) : ''}</div>
+        ${g.can ? `<div style="margin-top:6px"><b>You can:</b> ${esc(g.can)}</div>` : ''}
+        ${g.how ? `<div class="small" style="margin-top:6px;opacity:.85"><b>How to use media now:</b> ${esc(g.how)}</div>` : ''}</div>
       <div class="levels">${['all', ...types].map((t) => `<button type="button" data-t="${t}" class="${ui.type === t ? 'on' : ''}">${t === 'all' ? 'All' : TYPE_LABEL[t] || t}</button>`).join('')}</div>
       ${saver ? `<div class="warnbox">Data saver is on: links that stream video or audio are marked. Save them for Wi-Fi.</div>` : ''}
-      ${shown.map((m) => `<div class="card media-item">
-        <div><span class="pill">${esc(TYPE_LABEL[m.type] || m.type)}</span><span class="pill ${m.cost === 'paid' ? 'paid' : 'free'}">${m.cost === 'paid' ? 'Paid' : m.cost === 'mixed' ? 'Part free' : 'Free'}</span>${m.data ? '<span class="pill data">Uses data</span>' : ''}</div>
+      ${shown.map((m) => `<div class="tile media-item type-${esc(m.type)}">
+        <div class="row wrap" style="gap:6px"><span class="pill solid">${esc(TYPE_LABEL[m.type] || m.type)}</span><span class="pill ${m.cost === 'paid' ? 'paid' : 'free'}">${m.cost === 'paid' ? 'Paid' : m.cost === 'mixed' ? 'Part free' : 'Free'}</span>${m.data ? '<span class="pill data">Uses data</span>' : ''}</div>
         <h3>${esc(m.title)}</h3>${m.by ? `<div class="by">${esc(m.by)}</div>` : ''}
         <p>${esc(m.why)}</p>
         ${m.how ? `<div class="how"><b>How:</b> ${esc(m.how)}</div>` : ''}

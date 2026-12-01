@@ -1,8 +1,9 @@
 /* Magana service worker: makes the app work offline.
    - App files: served from cache, refreshed in the background when online.
    - Audio: only what you downloaded (Learn tab) is served offline; supports seeking (Range requests). */
-const SHELL_CACHE = 'magana-shell-v3';
+const SHELL_CACHE = 'magana-shell-v4';
 const AUDIO_CACHE = 'magana-audio';
+const FONT_CACHE = 'magana-fonts';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/data/hausa.js', 'js/data/media.js', 'js/data/audio-library.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -22,7 +23,18 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
+  // Google Fonts: keep a copy after the first load so the look survives offline
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    e.respondWith(caches.open(FONT_CACHE).then(async (cache) => {
+      const hit = await cache.match(e.request);
+      if (hit) return hit;
+      try { const r = await fetch(e.request); if (r.ok || r.type === 'opaque') cache.put(e.request, r.clone()); return r; }
+      catch (err) { return Response.error(); }
+    }));
+    return;
+  }
+  if (url.origin !== location.origin) return;
   if (url.pathname.includes('/audio/')) { e.respondWith(audioResponse(e.request)); return; }
   e.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);

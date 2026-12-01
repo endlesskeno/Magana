@@ -2,7 +2,8 @@
 import struct, sys, zlib, os
 
 def png(size, path):
-    teal = (15, 94, 87); amber = (217, 130, 43); white = (255, 255, 255)
+    # Kasuwa look: ink background, lime speech bubble, ink dots (names kept for the drawing code below)
+    teal = (17, 17, 17); amber = (214, 241, 90); white = (17, 17, 17)
     cx, cy, r = size * 0.5, size * 0.47, size * 0.27
     rows = []
     for y in range(size):
