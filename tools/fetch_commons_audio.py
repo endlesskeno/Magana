@@ -1,63 +1,73 @@
 """Download the free Wikimedia Commons Hausa recordings Magana uses, and write a credits file.
-Usage: python -I tools/fetch_commons_audio.py app/audio/ha/commons
+Usage: python -I tools/fetch_commons_audio.py app/audio/ha/commons [commons_title_list.txt]
 Licences: Lingua Libre / Goethe-Institut Cameroon recordings are CC BY-SA 4.0 (credit required);
-'Gida Pronouncing.wav' is CC0."""
-import json, os, sys, urllib.parse, urllib.request
+'Gida Pronouncing.wav' is CC0.
+Polite to Wikimedia: one API request for all files, files already on disk are skipped, and
+'too many requests' answers are met with a long pause."""
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = {"User-Agent": "magana-language-app/1.0 (personal study app)"}
 FILES = {
     "sannu.wav": "File:LL-Q12068060(hau)-Mndetatsin-sannu(Salut).wav",
     "barka-dai-ina-kwana.wav": "File:LL-Q12068060(hau)-Mndetatsin-barka dai ina kwana(Bonjour).wav",
-    "na-gode.wav": None,  # resolved by search below
     "sai-gobe.wav": "File:LL-Q65219927(hau)-Mndetatsin-sai gobe(Aurevoir).wav",
-    "ruwa.wav": None,
-    "litini.wav": None,
-    "jummaa.wav": None,
-    "yaya-dai.wav": None,
     "gida.wav": "File:Gida Pronouncing.wav",
 }
 SEARCH = {"na-gode.wav": "Mndetatsin-na gode(", "ruwa.wav": "Mndetatsin-ruwa(", "litini.wav": "Mndetatsin-litini(",
           "jummaa.wav": "Mndetatsin-jumma'a(", "yaya-dai.wav": "Mndetatsin-yaya dai("}
+# Unit 7 — numbers and money (same Goethe-Institut Cameroon speaker)
+NUMBERS = ["daya", "biyu", "uku", "hudu", "biyar", "shida", "bokwai", "takwais", "tara", "goma", "goma sha daya",
+           "goma sha biyu", "goma sha biyar", "ashirin", "ashirin da daya", "talatin", "arabain", "hamsin", "sittin",
+           "sabain", "tamanin", "casain", "dari", "dari biyu", "dubu", "lissafin don allah"]
+for n in NUMBERS:
+    SEARCH["num-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
+
 out = sys.argv[1]
-listing = sys.argv[2] if len(sys.argv) > 2 else None
 os.makedirs(out, exist_ok=True)
-if listing:
-    titles = open(listing, encoding="utf-8").read().splitlines()
+if len(sys.argv) > 2:
+    titles = open(sys.argv[2], encoding="utf-8").read().splitlines()
     for k, needle in SEARCH.items():
         FILES[k] = next((t for t in titles if needle in t), None)
 
-def api(params):
-    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
-
-import time, urllib.error
-
-def fetch(url):
-    for attempt in range(5):
+def get(url, tries=6):
+    for attempt in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 4:
+            if e.code != 429 or attempt == tries - 1:
                 raise
-            time.sleep(20 * (attempt + 1))  # polite back-off when Wikimedia says "too many requests"
+            wait = 60 * (attempt + 1)
+            print(f"  Wikimedia says slow down — waiting {wait}s"); time.sleep(wait)
+
+# one API request for all files (Commons accepts up to 50 titles at once)
+wanted = {k: t for k, t in FILES.items() if t}
+info = {}
+names = list(wanted.items())
+for i in range(0, len(names), 50):
+    chunk = names[i:i + 50]
+    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "format": "json",
+        "titles": "|".join(t for _, t in chunk)})
+    d = json.loads(get(url))
+    norm = {n["to"]: n["from"] for n in d["query"].get("normalized", [])}
+    for p in d["query"]["pages"].values():
+        if "imageinfo" in p:
+            info[norm.get(p["title"], p["title"])] = p["imageinfo"][0]
 
 credits = []
-for name, title in FILES.items():
-    if not title:
-        print("not found:", name); continue
-    d = api({"action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "titles": title, "format": "json"})
-    page = next(iter(d["query"]["pages"].values()))
-    ii = page["imageinfo"][0]
-    md = ii.get("extmetadata", {})
-    lic = md.get("LicenseShortName", {}).get("value", "")
-    artist = md.get("Artist", {}).get("value", "")
-    path = os.path.join(out, name)
-    if os.path.exists(path) and os.path.getsize(path) == ii.get("size"):
-        data = open(path, "rb").read()
-    else:
-        time.sleep(4)
-        data = fetch(ii["url"])
-        open(path, "wb").write(data)
-    credits.append({"file": name, "source": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")), "license": lic, "author": artist})
-    print(f"{name}: {len(data)} bytes, {lic}")
-json.dump(credits, open(os.path.join(out, "CREDITS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+try:
+    for name, title in wanted.items():
+        ii = info.get(title)
+        if not ii:
+            print("not found on Commons:", name); continue
+        md = ii.get("extmetadata", {})
+        path = os.path.join(out, name)
+        if not (os.path.exists(path) and os.path.getsize(path) == ii.get("size")):
+            time.sleep(5)
+            open(path, "wb").write(get(ii["url"]))
+            print(f"downloaded {name} ({ii.get('size')} bytes)")
+        credits.append({"file": name, "source": ii.get("descriptionurl") or "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+                        "license": md.get("LicenseShortName", {}).get("value", ""), "author": md.get("Artist", {}).get("value", "")})
+finally:
+    json.dump(credits, open(os.path.join(out, "CREDITS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(credits)} files credited in CREDITS.json")

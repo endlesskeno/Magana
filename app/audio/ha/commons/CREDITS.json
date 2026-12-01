@@ -1,56 +1,212 @@
 [
  {
   "file": "sannu.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q12068060%28hau%29-Mndetatsin-sannu%28Salut%29.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q12068060(hau)-Mndetatsin-sannu(Salut).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  },
  {
   "file": "barka-dai-ina-kwana.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q12068060%28hau%29-Mndetatsin-barka_dai_ina_kwana%28Bonjour%29.wav",
-  "license": "CC BY-SA 4.0",
-  "author": "Goethe-Institut Cameroon"
- },
- {
-  "file": "na-gode.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q2728730%28hau%29-Mndetatsin-na_gode%28Merci%29.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q12068060(hau)-Mndetatsin-barka_dai_ina_kwana(Bonjour).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  },
  {
   "file": "sai-gobe.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q65219927%28hau%29-Mndetatsin-sai_gobe%28Aurevoir%29.wav",
-  "license": "CC BY-SA 4.0",
-  "author": "Goethe-Institut Cameroon"
- },
- {
-  "file": "ruwa.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q283%28hau%29-Mndetatsin-ruwa%28l%27eau%29.wav",
-  "license": "CC BY-SA 4.0",
-  "author": "Goethe-Institut Cameroon"
- },
- {
-  "file": "litini.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q105%28hau%29-Mndetatsin-litini%28Lundi%29.wav",
-  "license": "CC BY-SA 4.0",
-  "author": "Goethe-Institut Cameroon"
- },
- {
-  "file": "jummaa.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q130%28hau%29-Mndetatsin-jumma%27a%28Vendredi%29.wav",
-  "license": "CC BY-SA 4.0",
-  "author": "Goethe-Institut Cameroon"
- },
- {
-  "file": "yaya-dai.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALL-Q45594%28hau%29-Mndetatsin-yaya_dai%28Comment_allez_vous%29.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q65219927(hau)-Mndetatsin-sai_gobe(Aurevoir).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  },
  {
   "file": "gida.wav",
-  "source": "https://commons.wikimedia.org/wiki/File%3AGida_Pronouncing.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Gida_Pronouncing.wav",
   "license": "CC0",
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
+  "file": "na-gode.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "ruwa.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q283(hau)-Mndetatsin-ruwa(l%27eau).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "litini.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q105(hau)-Mndetatsin-litini(Lundi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "jummaa.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q130(hau)-Mndetatsin-jumma%27a(Vendredi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "yaya-dai.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q45594(hau)-Mndetatsin-yaya_dai(Comment_allez_vous).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-daya.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q199(hau)-Mndetatsin-daya(un).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-biyu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q200(hau)-Mndetatsin-biyu(deux).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-uku.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q201(hau)-Mndetatsin-uku(trois).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-hudu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q202(hau)-Mndetatsin-hudu(quatre).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-biyar.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q203(hau)-Mndetatsin-biyar(cinq).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-shida.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q23488(hau)-Mndetatsin-shida(six).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-bokwai.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q23350(hau)-Mndetatsin-bokwai(sept).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-takwais.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q23355(hau)-Mndetatsin-takwais(huit).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-tara.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q19108(hau)-Mndetatsin-tara(neuf).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-goma.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q23806(hau)-Mndetatsin-goma(dix).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-goma-sha-daya.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q37136(hau)-Mndetatsin-goma_sha_daya(onze).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-goma-sha-biyu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q36977(hau)-Mndetatsin-goma_sha_biyu(douze).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-goma-sha-biyar.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q38701(hau)-Mndetatsin-goma_sha_biyar(quinze).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-ashirin.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q40292(hau)-Mndetatsin-ashirin(vingt).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-ashirin-da-daya.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q712477(hau)-Mndetatsin-ashirin_da_daya(vingt-un).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-talatin.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q42817(hau)-Mndetatsin-talatin(trente).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-arabain.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q42317(hau)-Mndetatsin-arabain(quarante).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-hamsin.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q712519(hau)-Mndetatsin-hamsin(cinquante).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-sittin.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q79998(hau)-Mndetatsin-sittin(soixante).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-sabain.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q712514(hau)-Mndetatsin-sabain(soixante_dix).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-tamanin.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q712467(hau)-Mndetatsin-tamanin(quatre_vingt).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-casain.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q239346(hau)-Mndetatsin-casain(quatre-vingt-dix).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-dari.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q37413(hau)-Mndetatsin-dari(cent).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-dari-biyu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q713744(hau)-Mndetatsin-dari_biyu(deux_cent).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-dubu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q43016(hau)-Mndetatsin-dubu(mille).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "num-lissafin-don-allah.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q18414437(hau)-Mndetatsin-lissafin_don_allah(l%27addition_s%27il_vous_plait).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
  }
 ]
