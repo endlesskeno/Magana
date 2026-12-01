@@ -1,0 +1,43 @@
+# Magana
+
+*Magana jari ce* — speech is wealth.
+
+A personal language-learning app for **Hausa → French → Arabic**, one at a time.
+Built on the Language Transfer "thinking method", real native-speaker audio, culture as the reward,
+and a consistency system designed for lazy days. No accounts, no servers, no API keys, no cost.
+
+## Folder map
+
+| Folder | What's inside |
+|---|---|
+| `app/` | **The app itself.** This whole folder is what gets uploaded to put Magana on your phone. |
+| `app/js/data/hausa.js` | The Hausa lessons (units, sentences, missions, which audio clip goes with which sentence). |
+| `app/js/data/media.js` | The Culture library: podcasts, series, music and books for every language and level. |
+| `app/js/data/audio-library.js` | The list of native recordings in the Listen & Repeat player. |
+| `app/audio/ha/` | Native Hausa recordings: FSI Basic Course (10 units) and Peace Corps (24 lessons). |
+| `app/books/` | The two course books (PDF) that go with the recordings. |
+| `docs/` | The plan, phone setup, the roadmap to advanced levels, and notes on the audio. |
+| `sources/` | The original downloads, untouched (kept as a backup). |
+| `tools/` | Small scripts used to build things (icons, rendering PDF pages to images). |
+
+## Read these
+
+1. [docs/01-learning-plan.md](docs/01-learning-plan.md) — how we are learning, and why.
+2. [docs/02-phone-setup.md](docs/02-phone-setup.md) — put Magana on your Android phone.
+3. [docs/03-roadmap-advanced.md](docs/03-roadmap-advanced.md) — what happens after the beginner stage.
+4. [docs/04-audio-sources.md](docs/04-audio-sources.md) — where the audio comes from and how more is added.
+
+## Run it on this computer
+
+```powershell
+python -m http.server 5173 --directory app
+```
+
+Then open http://localhost:5173 in a browser.
+
+## Status (29 Nov 2026)
+
+- Hausa: 4 units, 80 sentences, 37 with native-speaker audio. 34 full recordings in Listen & Repeat.
+- French: Language Transfer tracker (next: track 19) and the Culture library.
+- Arabic: Culture library only (Phase 3).
+- The Hausa lessons were written by Claude and **have not yet been checked by a native speaker.**

@@ -1,0 +1,8 @@
+# Original downloads: a local backup only (the app/ folder already contains the audio and books).
+sources/
+
+# Local editor / assistant settings
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
