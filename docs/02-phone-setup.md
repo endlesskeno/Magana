@@ -1,5 +1,9 @@
 # Put Magana on your Android phone
 
+> **Your app's address: https://endlesskeno.github.io/Magana/**
+> Steps 1–3 below are already done (repository `endlesskeno/Magana`, GitHub Pages turned on and set to
+> publish automatically with GitHub Actions). Skip to **step 4**.
+
 Magana is a website that installs like an app. To work offline and install, it has to be served over
 **https** — so it needs to live on a free hosting site. Below is the free option that works best for an
 app this size (about 145 MB, mostly audio): **GitHub Pages**.
@@ -50,8 +54,11 @@ it stays on your phone.
 
 ## Getting updates
 
-When we add lessons in a future session, only the changed files need uploading:
-repository → **Add file → Upload files** → drop the changed files *with the same folder structure* → **Commit changes**.
+When we add lessons in a future session, the changes are committed in this folder. Then either:
+- open **GitHub Desktop** → **Push origin**, or
+- on a slow connection, run `tools\push-batches.ps1` (it uploads one commit at a time and retries).
+
+GitHub rebuilds the site automatically a minute or two after each upload.
 On the phone, open Magana, close it, and open it again: the new version loads the second time. Your progress is kept.
 
 ## Back up your progress
