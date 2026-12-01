@@ -99,7 +99,9 @@
     c.units.forEach((u, ui) => u.steps.forEach((st, si) => out.push({ ...st, ui, si, unitId: u.id })));
     return out;
   }
-  const sayItems = (lang = S.lang) => flat(lang).filter((s) => s.t === 'say');
+  // graded practice steps: 'say' (English → build the Hausa) and 'hear' (Hausa → work out the meaning)
+  const isPractice = (s) => s.t === 'say' || s.t === 'hear';
+  const sayItems = (lang = S.lang) => flat(lang).filter(isPractice);
   const deckKey = (id, lang = S.lang) => `${lang}:${id}`;
   function dueReviews(lang = S.lang) {
     const today = dayKey();
@@ -278,7 +280,7 @@
     const cur = all[Math.min(pos, all.length - 1)]; const unit = c.units[cur.ui];
     const m = todaysMission();
     let start = 0; for (let i = 0; i < cur.ui; i++) start += c.units[i].steps.length;
-    const left = unit.steps.slice(Math.max(0, pos - start)).filter((s) => s.t === 'say').length;
+    const left = unit.steps.slice(Math.max(0, pos - start)).filter(isPractice).length;
     const headline = finished ? 'MADALLA!' : (unit.headline || unit.title);
     view().innerHTML = `
       ${statusCard()}
@@ -344,7 +346,7 @@
     reviews.slice(0, maxReview).forEach((s) => items.push({ ...s, review: true }));
     let newSay = mode === 'full' ? 12 : (items.length ? 0 : 4);
     let p = S.pos[S.lang] || 0;
-    while (p < all.length && newSay > 0) { const st = all[p]; items.push({ ...st, review: false, flat: p }); if (st.t === 'say') newSay--; p++; }
+    while (p < all.length && newSay > 0) { const st = all[p]; items.push({ ...st, review: false, flat: p }); if (isPractice(st)) newSay--; p++; }
     if (!items.length) { toast('Nothing due and the course is finished for now. More units are coming!'); return; }
     runner = { mode, items, i: 0, phase: 'prompt', t0: Date.now(), n: 0, token: Math.random() };
     render(); scrollTo(0, 0);
@@ -412,6 +414,29 @@
         ${r.phase === 'prompt'
           ? `<button class="cta" id="reveal" type="button">What does it mean? <span>→</span></button>`
           : `<button class="cta" id="next" type="button">Got it <span>→</span></button>`}`;
+    } else if (it.t === 'hear' && r.phase === 'prompt') {
+      // Hear it, understand it: real Hausa first — the learner works out the meaning, then checks.
+      const len = it.ha.length;
+      body = `<div class="tile sky prompt-tile"><div class="label">What does this mean?${it.review ? '<span class="review-tag">review</span>' : ''}</div>
+        ${it.audio ? `<button class="play dark hear-play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
+        <div class="answer hear-ha ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
+        <div class="label" style="opacity:.55">${it.audio ? 'Listen · say the meaning out loud' : 'Read it aloud · say the meaning'}</div></div>
+        <button class="cta" id="reveal" type="button">Show meaning <span>→</span></button>`;
+    } else if (it.t === 'hear') {
+      const flagged = !!S.flags[deckKey(it.id)];
+      body = `<div class="panel"><div class="label">${esc(it.ha)}</div>
+        ${it.audio ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
+        <div class="meet-en" style="margin:12px 70px 6px 0">${esc(it.en)}</div>
+        ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+        <div class="row spread" style="margin-top:6px">
+          <span class="no-audio">${it.audio ? '▶ ' + esc(it.audio.credit || 'native speaker') : 'no recording yet'}</span>
+          <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
+        </div>
+        ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
+          <button class="btn g-miss" data-g="miss" type="button">Missed</button>
+          <button class="btn g-ok" data-g="ok" type="button">Almost</button>
+          <button class="btn g-good" data-g="good" type="button">Got it</button></div>`}
+        </div>`;
     } else if (r.phase === 'prompt') {
       const mm = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(it.en);
       const main = mm ? mm[1] : it.en, aside = mm ? mm[2] : '';
@@ -460,6 +485,15 @@
         $('#next').onclick = () => { stopAll(); advanceRunner(); };
         if (hf) (async () => { await speak('It means: ' + it.en); await sleep(900); if (alive()) advanceRunner(); })();
       }
+    } else if (it.t === 'hear' && r.phase === 'prompt') {
+      // never speak the English here — the point is to work it out from the Hausa
+      const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
+      $('#reveal').onclick = reveal;
+      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio);
+      (async () => {
+        if (it.audio) { await playClip(it.audio); if (hf && alive()) { await sleep(1500); if (alive()) await playClip(it.audio); } }
+        if (hf) { await sleep(S.settings.pause * 1000); reveal(); }
+      })();
     } else if (r.phase === 'prompt') {
       const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
       $('#reveal').onclick = reveal;
@@ -509,7 +543,7 @@
         <h3>${esc(u.title)}</h3><div class="small muted">${esc(u.goal)}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <div class="row wrap small" style="margin-top:8px;gap:6px">
-          <span class="muted">${u.steps.filter((s) => s.t === 'say').length} sentences · ${pct}%</span>
+          <span class="muted">${u.steps.filter(isPractice).length} sentences · ${pct}%</span>
           <button class="btn small ghost" data-jump="${start}" type="button">${done > 0 && done < u.steps.length ? 'Restart unit' : 'Start here'}</button>
           <button class="btn small ghost" data-dl="${ui}" type="button" ${audio.length ? '' : 'disabled'}>${audio.length ? '⬇ Download audio' : 'No audio yet'}</button>
         </div></div></div></div>`;
@@ -781,9 +815,9 @@
       if (!c.version || S.courseV[lang] === c.version) continue;
       if (S.pos[lang]) {
         const all = flat(lang);
-        let i = all.findIndex((s) => s.t === 'say' && !S.deck[`${lang}:${s.id}`]);
+        let i = all.findIndex((s) => isPractice(s) && !S.deck[`${lang}:${s.id}`]);
         if (i < 0) i = all.length;
-        while (i > 0 && all[i - 1].t !== 'say') i--;
+        while (i > 0 && !isPractice(all[i - 1])) i--;
         S.pos[lang] = i;
       }
       S.courseV[lang] = c.version;

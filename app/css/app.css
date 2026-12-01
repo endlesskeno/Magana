@@ -138,6 +138,8 @@ main { padding: 0 16px 20px; outline: none; }
 .play { position: absolute; right: 18px; top: 18px; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--lime); display: grid; place-items: center; }
 .play svg { width: 20px; height: 22px; margin-left: 3px; }
 .play.dark { background: var(--ink); }
+.prompt-tile .hear-play { position: static; margin: 14px auto 4px; }
+.prompt-tile .hear-ha { margin: 10px 0 12px; }
 .meet { padding-bottom: 20px; }
 .meet .answer { margin-top: 14px; }
 .meet-en { font: 400 30px/1.1 var(--serif); margin-top: 8px; }

@@ -29,23 +29,25 @@ for (const [lang, course] of Object.entries(sandbox.window.COURSE || {})) {
         if (ids.has(step.id)) { console.log(`✗ [${lang}/${unit.id}] duplicate id ${step.id}`); problems++; }
         ids.add(step.id);
       }
-      if (step.t === 'meet' || step.t === 'say') { total++; if (step.audio) withAudio++; }
+      if (step.t === 'meet' || step.t === 'say' || step.t === 'hear') { total++; if (step.audio) withAudio++; }
       if (step.t === 'meet') { meets++; tokens(step.ha).forEach((w) => known.add(w)); }
       if (step.t === 'teach' && step.words) step.words.forEach((w) => tokens(w).forEach((x) => known.add(x)));
-      if (step.t === 'say') {
+      if (step.t === 'say' || step.t === 'hear') {
         checked++;
         const missing = tokens(step.ha).filter((w) => !known.has(w));
         if (missing.length) {
           problems++;
-          console.log(`✗ [${lang}/${unit.id}] ${step.id} asks for "${step.ha}" before meeting: ${missing.join(', ')}`);
+          const verb = step.t === 'say' ? 'asks for' : 'plays';
+          console.log(`✗ [${lang}/${unit.id}] ${step.id} ${verb} "${step.ha}" before meeting: ${missing.join(', ')}`);
         }
       }
+      if (unit.review && step.t === 'meet') { problems++; console.log(`✗ [${lang}/${unit.id}] review units must not introduce new words (${step.ha})`); }
     }
   }
   for (const m of course.missions || []) {
     if (!ids.has(m.needs)) { console.log(`✗ [${lang}] mission ${m.id} needs unknown step ${m.needs}`); problems++; }
   }
 }
-console.log(`\n${checked} "say" steps checked · ${meets} "meet" steps · ${withAudio}/${total} with a native recording`);
+console.log(`\n${checked} practice steps checked ("say" + "hear") · ${meets} "meet" steps · ${withAudio}/${total} with a native recording`);
 if (problems) { console.log(`${problems} problem(s): fix them before publishing.`); process.exit(1); }
 console.log('✓ Every word is met before it is asked for.');

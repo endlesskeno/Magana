@@ -33,12 +33,14 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 6 | Ba … ba — saying no | the past and future "sandwich" (*ban zo ba*, *ba zan zo ba*), the present (*ba na / ba ka / ba kya / ba ya / ba ta / ba ma / ba sa*), *babu*, *ba haka ba* | four real FSI sentences (Unit 9): ba za mu je ba, me ya sa…?, hakanan kawai, ba za su je ba su ma |
 | 7 | Nawa ne? — numbers and money | 1–1000 (the tens come from Arabic), naira amounts, *nawa ne wannan?*, *ya yi tsada*, *ka rage min kaɗan*, *ina da / ba ni da kuɗi*, *kana da canji?*, *lissafin, don Allah* | every number (25 Lingua Libre recordings, Goethe-Institut Cameroon) + "the bill, please" |
 | 8 | A kasuwa — at the market | food words, *akwai…?*, *ba ni … guda …*, kilo and half, *yana da kyau*, *ka ƙara min kaɗan*, *ga kuɗin*, and a full shop conversation | 11 food words (kifi, naman sa, kwai, wake, kosai, doya, rogo, dankali, ayaba, kayan lambu, ruwan lemo) |
+| R1 | Maimaitawa — Review 1 | no new words: 12 "What does this mean?" listening cards, one verb in all six forms, mixed sentences, a visit to a friend | all 12 listening cards are real recordings |
+
+**"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
 ## Next (Phase 1, part 2) — in this order
 
 | Unit | Title | The core idea |
 |---|---|---|
-| — | **Review 1** | Mixed sentences from Units 0–8, no new words. |
 | 9 | **Hagu, dama — moving around Abuja** | Left, right, straight, stop here, keke and taxi talk. |
 | 10 | **Iyali — family and people** | Mother, father, brother, sister, wife, husband; *my / your / his / her* endings. |
 | 11 | **Abinci — food** | Common dishes, ordering, "it's delicious", "I'm full". |
