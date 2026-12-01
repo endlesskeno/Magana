@@ -1,0 +1,76 @@
+# The Hausa course: what exists, what comes next
+
+Units 0–3 are the **start**, not the whole course. The plan below takes you to a solid everyday
+level (about A2: shopping, directions, talking about yesterday and tomorrow, family, numbers and money),
+then hands over to real-world material (Stage 2 in [03-roadmap-advanced.md](03-roadmap-advanced.md)).
+
+## How every lesson works: "meet it first"
+
+1. **Idea** — a short explanation in English (like Language Transfer's teacher).
+2. **New card** — you *see and hear* the new Hausa word or phrase, say it out loud twice, *then* see the meaning.
+3. **How would you say…?** — you build sentences **only from pieces you have already met**.
+   That is where the thinking happens: combining known pieces into new sentences.
+4. **Review** — sentences come back on a spaced schedule; missions use them on real people.
+
+**The rule is enforced by a checker**, for Hausa now and French/Arabic later:
+
+```powershell
+node tools\check-lessons.js
+```
+
+It fails if any "How would you say…?" asks for a word that no New card has introduced. Nothing gets published until it passes.
+
+## Built (Phase 1, part 1)
+
+| Unit | Title | You can… | Native audio |
+|---|---|---|---|
+| 0 | Gaisuwa — Greetings | greet morning to evening, ask after work/family/tiredness, thank, say goodbye, names | most items |
+| 1 | Ina zuwa — the little words | say what anyone is doing *now*, with any verb; want, learn, understand | few (see below) |
+| 2 | Barka! — small talk | time-of-day greetings, news, weather, "not bad", "safe journey" | every item |
+| 3 | Ina ne? — getting around | where is it, far/near, now or later, don't… | every item |
+
+## Next (Phase 1, part 2) — in this order
+
+| Unit | Title | The core idea |
+|---|---|---|
+| 4 | **Na zo — it happened** | Past: na / ka / kin / ya / ta / mun / kun / sun + verb. *Ban gane ba* — I didn't understand. |
+| 5 | **Zan zo — it will happen** | Future: zan / za ka / za ki / zai / za ta / za mu / za ku / za su. Gobe, jibi, mako mai zuwa. |
+| 6 | **Ba… ba — saying no** | Negatives for now, past and future: *ba na zuwa*, *ban zo ba*, *ba zan zo ba*. |
+| 7 | **Nawa ne? — numbers and money** | 1–1000, naira, *nawa ne?*, *ka rage min* (haggling). Native recordings of the numbers already exist on Wikimedia Commons. |
+| 8 | **A kasuwa — at the market** | Ina son… / akwai…? / ba ni… / ya yi tsada (too expensive). |
+| — | **Review 1** | Mixed sentences from Units 0–8, no new words. |
+| 9 | **Hagu, dama — moving around Abuja** | Left, right, straight, stop here, keke and taxi talk. |
+| 10 | **Iyali — family and people** | Mother, father, brother, sister, wife, husband; *my / your / his / her* endings. |
+| 11 | **Abinci — food** | Common dishes, ordering, "it's delicious", "I'm full". |
+| 12 | **Yaya yake? — describing** | Big/small, good/bad, new/old, hot/cold; masculine and feminine. |
+| — | **Review 2** | |
+| 13 | **Ƙarfe nawa? — time and routine** | Telling the time, days, *every day I…* (habitual *nakan*). |
+| 14 | **Questions** | Who, what, where, when, why, how, how much — in full sentences. |
+| 15 | **Jiki — health and feelings** | *Ina jin…*, it hurts, I'm tired / happy / hungry. |
+| 16 | **Waya — phone and messages** | Calling, leaving a message, "call me back". |
+| — | **Review 3 + "5-minute conversation" check** | The Phase 1 finish line: record a 5-minute chat with a Hausa speaker. |
+
+Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about 4 months.
+
+## After Unit 16 (Stage 2)
+
+- **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
+- **Listening routine** for BBC Hausa clips: gist → transcript → speak along → retell.
+- **Reading ladder** — African Storybook → simple news → *Shaihu Umar* → *Magana Jari Ce*.
+- **FSI Units 11–30** (text only) as reading practice.
+
+## Native audio: what we have and how gaps get filled
+
+Sources used so far (all free): FSI Hausa Basic Course (1963, US government), Lingua Libre /
+Goethe-Institut Cameroon recordings on Wikimedia Commons (CC BY-SA 4.0), and one CC0 Commons file.
+Right now **104 of 178** lesson steps have a native recording.
+
+**The gap is mostly Unit 1** (*ina / kana / yana… zuwa, aiki, karatu*). These sentences are not in the
+FSI dialogues we checked (Units 1–7, 9, 10) or among the ~1,300 Hausa recordings on Wikimedia Commons.
+The Peace Corps lessons mix English narration with Hausa and haven't been matched sentence by sentence yet —
+they may cover a few. Two honest ways to fill the rest:
+
+1. **Record a friend (best).** A planned feature: tap ⚑ → "Ask a Hausa speaker to record", your friend
+   says the line into your phone, and it's saved with that sentence. Real Abuja Hausa, exactly the sentences you need.
+2. **Contribute to Lingua Libre.** Your friend could record a word list on lingualibre.org; it becomes
+   free for everyone, and we can pull it into Magana.

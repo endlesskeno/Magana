@@ -12,6 +12,17 @@ So Magana is built around **consistency first**, and teaching second.
 - **It connects to what you already know**: English, the Arabic words already inside Hausa, your life in Abuja.
 - **Mistakes are expected.** No hearts or penalties, so you think instead of guessing.
 
+## The rule: meet it first, then build with it
+
+Early versions asked "How would you say *good morning*?" before ever showing you *Ina kwana*. That's not
+the thinking method — that's a quiz. Now every lesson follows one rule:
+
+1. A **New card** shows the Hausa and plays a real speaker. You say it out loud twice, *then* see the meaning.
+2. **"How would you say…?"** only asks for sentences made of pieces you have already met.
+
+`node tools\check-lessons.js` checks every lesson against this rule (Hausa now, French and Arabic later).
+The full unit plan is in [05-hausa-course-plan.md](05-hausa-course-plan.md).
+
 ## Four layers
 
 | Layer | What it is | Daily share |

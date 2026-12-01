@@ -7,7 +7,13 @@
 | **FSI Hausa Basic Course** (US Foreign Service Institute, 1963) | Nigerian (Kano) Hausa, native speakers, with a 418-page student book that marks tone and vowel length | `app/audio/ha/fsi/fsi-unit-01…10.mp3` (only Units 1–10 of 30 still have audio), `app/books/fsi-hausa-student-text.pdf` | US-government work; the hosting site states its courses are public domain |
 | **Peace Corps Hausa (Niger)** | 24 practical lessons: greetings, days, numbers, food, prices, question words | `app/audio/ha/pc/pc-lesson-01…24.mp3`, `app/books/peace-corps-hausa-lessons.pdf` | US-government work |
 
-Downloaded 29 Nov 2026 from fsi-language-courses.org. Originals are kept untouched in `sources/`.
+| **Lingua Libre / Goethe-Institut Cameroon** (on Wikimedia Commons) | 8 recordings: sannu, barka dai ina kwana, na gode, sai gobe, ruwa, litini, jumma'a, yaya dai | `app/audio/ha/commons/*.wav` | CC BY-SA 4.0 — credit shown in the app under each clip; details in `CREDITS.json` |
+| **Wikimedia Commons, "Gida Pronouncing.wav"** by Gwanki | gida | `app/audio/ha/commons/gida.wav` | CC0 |
+
+FSI and Peace Corps were downloaded 29 Nov 2026 from fsi-language-courses.org (originals untouched in `sources/`).
+The Commons files were downloaded 1 Dec 2026 with `tools/fetch_commons_audio.py`, which also writes the credits.
+Wikimedia Commons has ~1,300 Hausa recordings in total, mostly names and single words; the script's list can be
+extended when later units need more (for example the numbers 1–1000 for Unit 7).
 
 Rejected: **Mozilla Common Voice Hausa** (its terms forbid re-sharing the clips, and the sentences aren't learner material);
 **African Storybook read-alouds** (no Hausa audio exists).
@@ -30,7 +36,12 @@ Nobody has hand-checked the clips by ear yet — they were found automatically:
 | 2 Any news? | 14–15 | clean pairs | Units 2–3 |
 | 3 Directions | 23–24 | clean pairs | Units 0, 2, 3 |
 | 10 Go to market | 103–104 | clean pairs | Units 2–3 |
-| 4–9 | 32, 45, 58, 71, 83, 94 | not yet checked | next candidates |
+| 6 Inquiries | 58 | clean pairs | Unit 2 (Barka da asuba) |
+| 7 More inquiries | 71 | clean pairs at the start | Unit 0 (sannu, Sannu da aiki, yauwa) |
+| 4, 9 | 32, 94 | pattern doesn't hold | skipped — not guessed |
+| 5, 8 | 45, 83 | not yet checked | later units (questions, future) |
+
+The single-word "build-up" recordings in each FSI unit are what the **New cards** play.
 
 The **Listen & Repeat** player uses the same pause detection, live on the phone, so every recording can be practised
 phrase by phrase even where sentences haven't been matched.

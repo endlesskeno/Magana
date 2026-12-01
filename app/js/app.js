@@ -35,6 +35,7 @@
   const doodleFor = (text) => /\b(tea|water|drink(ing)?|eat(ing)?|food|thank you)\b/i.test(text) ? DOODLE.tea
     : /\b(market|going|coming|home|far|close|journey|keke|working|where|east|groundnuts)\b/i.test(text) ? DOODLE.keke : DOODLE.talk;
   const PLAY_SVG = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2 L18 11 L3 20 Z" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const PLAY_SVG_LIME = PLAY_SVG.split('#111').join('#D6F15A');
 
   // ---------- state ----------
   const KEY = 'magana.v1';
@@ -202,18 +203,31 @@
       const hit = await caches.match(new URL(c.src, location.href).href).catch(() => null);
       if (!hit) { toast('This audio is not downloaded yet. Download the unit on Wi-Fi (Learn tab).'); return false; }
     }
+    if (cancelClip) cancelClip(); // a new sound always cancels the previous one completely
     return new Promise((res) => {
       const el = audioEl;
-      const cleanup = () => { el.removeEventListener('timeupdate', onTime); el.removeEventListener('ended', onEnd); el.removeEventListener('error', onErr); };
-      const onEnd = () => { cleanup(); res(true); };
-      const onErr = () => { cleanup(); res(false); };
-      const onTime = () => { if (c.end != null && el.currentTime >= c.end) { el.pause(); onEnd(); } };
+      let done = false;
+      const finish = (ok) => {
+        if (done) return; done = true;
+        ['timeupdate', 'ended', 'error', 'loadedmetadata', 'seeked'].forEach((ev, i) => el.removeEventListener(ev, [onTime, onEnd, onErr, onMeta, onSeeked][i]));
+        if (cancelClip === cancel) cancelClip = null;
+        res(ok);
+      };
+      const cancel = () => { el.pause(); finish(false); };
+      const onEnd = () => finish(true);
+      const onErr = () => finish(false);
+      const onTime = () => { if (c.end != null && el.currentTime >= c.end) { el.pause(); finish(true); } };
+      // Only play once we are really at the clip's start — never play the wrong part of a long recording.
+      const onSeeked = () => { if (Math.abs(el.currentTime - c.start) > 0.75) return onErr(); el.play().catch(onErr); };
+      const onMeta = () => { if (c.start) { el.addEventListener('seeked', onSeeked); el.currentTime = c.start; } else el.play().catch(onErr); };
       el.addEventListener('timeupdate', onTime); el.addEventListener('ended', onEnd); el.addEventListener('error', onErr);
-      el.addEventListener('loadedmetadata', () => { if (c.start) el.currentTime = c.start; el.play().catch(onErr); }, { once: true });
-      el.src = c.src; el.load();
+      el.addEventListener('loadedmetadata', onMeta);
+      cancelClip = cancel;
+      el.pause(); el.src = c.src; el.load();
     });
   }
-  function stopAll() { try { speechSynthesis.cancel(); } catch (e) {} audioEl.pause(); }
+  let cancelClip = null;
+  function stopAll() { try { speechSynthesis.cancel(); } catch (e) {} if (cancelClip) cancelClip(); audioEl.pause(); }
 
   // ---------- routing ----------
   let tab = 'today';
@@ -384,6 +398,20 @@
       body = `<div class="tile pink"><div class="label">Idea${r.mode === 'lazy' ? ' · lazy day' : ''}</div><div class="teach">${esc(it.text)}</div></div>
         <button class="cta" id="next" type="button">Continue <span>→</span></button>
         <button class="lazy hand" id="replay" type="button">🔊 read it to me</button>`;
+    } else if (it.t === 'meet') {
+      // Meet it first: hear and see the Hausa, say it, THEN learn what it means. Nothing is ever asked before it is met.
+      const len = it.ha.length;
+      const credit = it.audio && it.audio.credit ? it.audio.credit : 'native speaker';
+      body = `<div class="tile lime meet"><div class="label">New ${esc(it.kind || (it.ha.includes(' ') ? 'phrase' : 'word'))}${r.mode === 'lazy' ? ' · lazy day' : ''}</div>
+        ${it.audio ? `<button class="play dark" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
+        <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
+        ${r.phase === 'prompt'
+          ? `<div class="hand">${it.audio ? 'listen, then say it out loud — twice' : 'no recording yet — say it the way it’s written'}</div>`
+          : `<div class="meet-en">${esc(it.en)}</div>${it.note ? `<div class="hand" style="margin-top:6px">${esc(it.note)}</div>` : ''}`}
+        ${it.audio ? `<div class="no-audio" style="margin-top:10px">▶ ${esc(credit)}</div>` : ''}</div>
+        ${r.phase === 'prompt'
+          ? `<button class="cta" id="reveal" type="button">What does it mean? <span>→</span></button>`
+          : `<button class="cta" id="next" type="button">Got it <span>→</span></button>`}`;
     } else if (r.phase === 'prompt') {
       const mm = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(it.en);
       const main = mm ? mm[1] : it.en, aside = mm ? mm[2] : '';
@@ -401,7 +429,7 @@
         <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
         <div class="row spread" style="margin-top:6px">
-          <span class="no-audio">${it.audio ? '▶ native speaker · FSI' : 'no recording yet'}</span>
+          <span class="no-audio">${it.audio ? '▶ ' + esc(it.audio.credit || 'native speaker') : 'no recording yet'}</span>
           <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
         </div>
         ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
@@ -419,6 +447,19 @@
       $('#next').onclick = () => { stopAll(); advanceRunner(); };
       $('#replay').onclick = () => speak(it.text);
       if (hf) (async () => { await speak(it.text); await sleep(700); if (alive()) advanceRunner(); })();
+    } else if (it.t === 'meet') {
+      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio);
+      if (r.phase === 'prompt') {
+        const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
+        $('#reveal').onclick = reveal;
+        (async () => {
+          if (it.audio) { await playClip(it.audio); if (hf && alive()) { await sleep(2500); if (alive()) await playClip(it.audio); } }
+          if (hf) { await sleep(2500); reveal(); }
+        })();
+      } else {
+        $('#next').onclick = () => { stopAll(); advanceRunner(); };
+        if (hf) (async () => { await speak('It means: ' + it.en); await sleep(900); if (alive()) advanceRunner(); })();
+      }
     } else if (r.phase === 'prompt') {
       const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
       $('#reveal').onclick = reveal;
@@ -730,6 +771,26 @@
     };
     $('#reset').onclick = () => { if (confirm('Delete all progress on this phone? This cannot be undone. (Back up first!)')) { localStorage.removeItem(KEY); S = load(); render(); } };
   }
+
+  // When a course is rewritten, move the saved position to the first sentence not yet learned
+  // (stepping back over its New cards), so nobody skips or repeats material. The review deck is kept by id.
+  function migrateCourses() {
+    S.courseV = S.courseV || {};
+    for (const lang of Object.keys(window.COURSE || {})) {
+      const c = window.COURSE[lang];
+      if (!c.version || S.courseV[lang] === c.version) continue;
+      if (S.pos[lang]) {
+        const all = flat(lang);
+        let i = all.findIndex((s) => s.t === 'say' && !S.deck[`${lang}:${s.id}`]);
+        if (i < 0) i = all.length;
+        while (i > 0 && all[i - 1].t !== 'say') i--;
+        S.pos[lang] = i;
+      }
+      S.courseV[lang] = c.version;
+    }
+    save();
+  }
+  migrateCourses();
 
   // ---------- boot ----------
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
