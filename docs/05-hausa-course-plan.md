@@ -32,12 +32,12 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 5 | Zan zo — it will happen | the future with zan / za ka / za ki / zai / za ta / za mu / za ku / za su; plans, *jibi*, *mako mai zuwa*, *yaushe?*, *in sha Allahu* | zan zo, za ka zo, za ta zo, za mu zo tare + five real FSI sentences (Unit 8) |
 | 6 | Ba … ba — saying no | the past and future "sandwich" (*ban zo ba*, *ba zan zo ba*), the present (*ba na / ba ka / ba kya / ba ya / ba ta / ba ma / ba sa*), *babu*, *ba haka ba* | four real FSI sentences (Unit 9): ba za mu je ba, me ya sa…?, hakanan kawai, ba za su je ba su ma |
 | 7 | Nawa ne? — numbers and money | 1–1000 (the tens come from Arabic), naira amounts, *nawa ne wannan?*, *ya yi tsada*, *ka rage min kaɗan*, *ina da / ba ni da kuɗi*, *kana da canji?*, *lissafin, don Allah* | every number (25 Lingua Libre recordings, Goethe-Institut Cameroon) + "the bill, please" |
+| 8 | A kasuwa — at the market | food words, *akwai…?*, *ba ni … guda …*, kilo and half, *yana da kyau*, *ka ƙara min kaɗan*, *ga kuɗin*, and a full shop conversation | 11 food words (kifi, naman sa, kwai, wake, kosai, doya, rogo, dankali, ayaba, kayan lambu, ruwan lemo) |
 
 ## Next (Phase 1, part 2) — in this order
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 8 | **A kasuwa — at the market** | Ina son… / akwai…? / ba ni… / ya yi tsada (too expensive). |
 | — | **Review 1** | Mixed sentences from Units 0–8, no new words. |
 | 9 | **Hagu, dama — moving around Abuja** | Left, right, straight, stop here, keke and taxi talk. |
 | 10 | **Iyali — family and people** | Mother, father, brother, sister, wife, husband; *my / your / his / her* endings. |
