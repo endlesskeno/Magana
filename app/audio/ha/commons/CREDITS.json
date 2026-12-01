@@ -24,6 +24,12 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
  },
  {
+  "file": "food-kosai.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Kosai_pronouncing.wav",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -206,6 +212,66 @@
  {
   "file": "num-lissafin-don-allah.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q18414437(hau)-Mndetatsin-lissafin_don_allah(l%27addition_s%27il_vous_plait).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-kifi.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q152(hau)-Mndetatsin-kifi(le_poisson).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-naman-sa.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q192628(hau)-Mndetatsin-naman_sa(la_viande_de_boeuf).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-kwai.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q93189(hau)-Mndetatsin-kwai(l%27oeuf).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-wake.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q42339(hau)-Mndetatsin-wake(les_haricots).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-dooya.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q71549(hau)-Mndetatsin-dooya(l%27ignam).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-rogo.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q43304555(hau)-Mndetatsin-rogo(le_manioc).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-dankalii.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q16587531(hau)-Mndetatsin-dankalii(la_pomme_de_terre).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-ayaba.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q165449(hau)-Mndetatsin-ayaba(banane_plantain).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-kayan-lambu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q11004(hau)-Mndetatsin-kayan_lambu(les_l%C3%A9gumes).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-ruwan-lemo.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q893(hau)-Mndetatsin-ruwan_lemo(la_limonade).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }

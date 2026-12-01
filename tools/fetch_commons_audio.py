@@ -21,6 +21,11 @@ NUMBERS = ["daya", "biyu", "uku", "hudu", "biyar", "shida", "bokwai", "takwais",
            "sabain", "tamanin", "casain", "dari", "dari biyu", "dubu", "lissafin don allah"]
 for n in NUMBERS:
     SEARCH["num-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
+# Unit 8 — at the market (same speaker), plus one Commons file
+FOOD = ["kifi", "naman sa", "kwai", "wake", "dooya", "rogo", "dankalii", "ayaba", "kayan lambu", "ruwan lemo"]
+for n in FOOD:
+    SEARCH["food-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
+FILES["food-kosai.wav"] = "File:Kosai pronouncing.wav"
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
