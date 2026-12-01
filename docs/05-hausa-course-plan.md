@@ -28,12 +28,12 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 1 | Ina zuwa — the little words | say what anyone is doing *now*, with any verb; want, learn, understand | few (see below) |
 | 2 | Barka! — small talk | time-of-day greetings, news, weather, "not bad", "safe journey" | every item |
 | 3 | Ina ne? — getting around | where is it, far/near, now or later, don't… | every item |
+| 4 | Na zo — it happened | the past with na / ka / kin / ya / ta / mun / kun / sun; came, went, ate, finished, yesterday, not yet; *Ban gane ba*, *Don Allah, ka maimaita*, *Ya isa* | jiya, tukuna, ya tafi + two real FSI sentences |
 
 ## Next (Phase 1, part 2) — in this order
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 4 | **Na zo — it happened** | Past: na / ka / kin / ya / ta / mun / kun / sun + verb. *Ban gane ba* — I didn't understand. |
 | 5 | **Zan zo — it will happen** | Future: zan / za ka / za ki / zai / za ta / za mu / za ku / za su. Gobe, jibi, mako mai zuwa. |
 | 6 | **Ba… ba — saying no** | Negatives for now, past and future: *ba na zuwa*, *ban zo ba*, *ba zan zo ba*. |
 | 7 | **Nawa ne? — numbers and money** | 1–1000, naira, *nawa ne?*, *ka rage min* (haggling). Native recordings of the numbers already exist on Wikimedia Commons. |

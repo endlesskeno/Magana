@@ -35,9 +35,10 @@ python -m http.server 5173 --directory app
 
 Then open http://localhost:5173 in a browser.
 
-## Status (29 Nov 2026)
+## Status (1 Dec 2026)
 
-- Hausa: 4 units, 80 sentences, 37 with native-speaker audio. 34 full recordings in Listen & Repeat.
+- Hausa: 5 units (0–4), built "meet it first": 121 New cards + 111 sentences to build; 112 of 232 steps
+  have a native recording. 34 full recordings in Listen & Repeat. Check lessons with `node tools\check-lessons.js`.
 - French: Language Transfer tracker (next: track 19) and the Culture library.
 - Arabic: Culture library only (Phase 3).
 - The Hausa lessons were written by Claude and **have not yet been checked by a native speaker.**
