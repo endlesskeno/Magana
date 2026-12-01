@@ -16,11 +16,11 @@ foreach ($c in $commits) {
   $i++
   $msg = & $git log -1 --format=%s $c
   $ok = $false
-  for ($try = 1; $try -le 4 -and -not $ok; $try++) {
+  for ($try = 1; $try -le 8 -and -not $ok; $try++) {
     Write-Host "[$i/$($commits.Count)] $msg (try $try)" -ForegroundColor Cyan
     & $git push origin "$($c):refs/heads/main"
     $ok = ($LASTEXITCODE -eq 0)
-    if (-not $ok) { Start-Sleep -Seconds 5 }
+    if (-not $ok) { Start-Sleep -Seconds 15 }
   }
   if (-not $ok) { Write-Host "Stopped: could not upload '$msg'. Check the connection and run this again; finished parts are kept." -ForegroundColor Red; exit 1 }
 }
