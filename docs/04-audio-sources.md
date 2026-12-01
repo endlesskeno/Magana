@@ -7,7 +7,7 @@
 | **FSI Hausa Basic Course** (US Foreign Service Institute, 1963) | Nigerian (Kano) Hausa, native speakers, with a 418-page student book that marks tone and vowel length | `app/audio/ha/fsi/fsi-unit-01…10.mp3` (only Units 1–10 of 30 still have audio), `app/books/fsi-hausa-student-text.pdf` | US-government work; the hosting site states its courses are public domain |
 | **Peace Corps Hausa (Niger)** | 24 practical lessons: greetings, days, numbers, food, prices, question words | `app/audio/ha/pc/pc-lesson-01…24.mp3`, `app/books/peace-corps-hausa-lessons.pdf` | US-government work |
 
-| **Lingua Libre / Goethe-Institut Cameroon** (on Wikimedia Commons) | 8 recordings: sannu, barka dai ina kwana, na gode, sai gobe, ruwa, litini, jumma'a, yaya dai | `app/audio/ha/commons/*.wav` | CC BY-SA 4.0 — credit shown in the app under each clip; details in `CREDITS.json` |
+| **Lingua Libre / Goethe-Institut Cameroon** (on Wikimedia Commons) | 34 recordings: sannu, barka dai ina kwana, na gode, sai gobe, ruwa, litini, jumma'a, yaya dai, the numbers 1–10, 11, 12, 15, 20–90, 21, 100, 200, 1000, and "lissafin don allah" | `app/audio/ha/commons/*.wav` | CC BY-SA 4.0 — credit shown in the app under each clip; details in `CREDITS.json` |
 | **Wikimedia Commons, "Gida Pronouncing.wav"** by Gwanki | gida | `app/audio/ha/commons/gida.wav` | CC0 |
 
 FSI and Peace Corps were downloaded 29 Nov 2026 from fsi-language-courses.org (originals untouched in `sources/`).
