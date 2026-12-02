@@ -314,10 +314,10 @@
     view().innerHTML = `
       ${statusCard()}
       <div class="tile lime hero" style="margin-top:14px">
-        <div><span class="pill">${finished ? 'Course complete · for now' : `${unitLabel(unit)}${unit.review ? '' : ' · ' + esc(unit.short || unit.title)}`}</span></div>
+        <div><span class="pill">${finished ? 'Phase 1 complete' : `${unitLabel(unit)}${unit.review ? '' : ' · ' + esc(unit.short || unit.title)}`}</span></div>
         <div class="headline ${headline.length > 9 ? 'long' : ''}">${headline.split(' ').map(esc).join('<br>')}</div>
         <div class="hero-foot"><span class="serif">${esc(finished ? '“Wonderful.”' : (unit.tagline || ''))}</span>
-          <span class="label">${finished ? 'more units coming' : `${left} left in unit`} · ${due} to review</span></div>
+          <span class="label">${finished ? 'next: your 5-minute conversation' : `${left} left in unit`} · ${due} to review</span></div>
       </div>
       <div class="bento2 notched" style="margin-top:10px">
         <div class="tile sky"><div class="num">${knownCount()}</div><div class="caption">sentences you<br>can say</div></div>

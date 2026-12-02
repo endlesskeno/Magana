@@ -20,7 +20,7 @@ node tools\check-lessons.js
 
 It fails if any "How would you say…?" asks for a word that no New card has introduced. Nothing gets published until it passes.
 
-## Built (Phase 1, part 1)
+## Built (Phase 1 — all of it)
 
 | Unit | Title | You can… | Native audio |
 |---|---|---|---|
@@ -43,18 +43,18 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 14 | Wane ne? — questions | *wane ne? / wace ce?*, *wane / wace* + noun, *mene ne wannan?*; the question forms *nake / kake / kike / yake / take / muke / suke* and *kika / muka / kuka / suka*; *daga ina kake?* → *daga Abuja nake*; *don me?*; *da me ka zo?*; *guda nawa?*, *… nawa kake da su?*; *wanne / wacce kake so?*; *shin*, *da gaskiya?*, *gaskiya ne*; *yaya ake cewa … da Hausa?*; meeting someone new | wane ne (Goethe-Institut Cameroon), gaskiya (Captain1044) + 4 listening cards (3 real FSI questions) |
 | 15 | Jiki — health and feelings | *yaya jiki? → da sauƙi, Alhamdu lillahi*; *ba ni da lafiya*; body parts with the endings (*kaina / cikina / ƙafata yana / tana ciwo*), *ina da ciwon kai*; *zazzaɓi*, *tari*, *mura*; *likita*, *magani*, the *kemis*, *maganin ciwon kai*, *sau uku a rana*; feelings in the stomach (*farin ciki / baƙin ciki*), *na gaji*, *ina jin barci / sanyi*, *na ji daɗi*; *me ya same ka?*, *Allah ya ba ka lafiya* | zazzaɓi, wuyansa zafi (Goethe-Institut Cameroon), kai (HausaDictionary), kunne (Bajoga2021), kafaɗa (Abubakr1111) — all CC BY-SA + 4 listening cards |
 | 16 | Waya — phone and messages | *waya / wayata*, *kira* (*ka kira ni*, *zan kira ka an jima*, *zan sake kira*), *Hello? Da wa nake magana? — Ni ne …*, *kana jina? / ina jin ka / ba na jin ka sosai*, *babu network*, *ina sauraro*, *ina cikin taro / mota*, *lamba* + *sifili* (*mene ne lambarka?*), *kuskure ne*, *saƙo* + *turo min / maka / miki*, *a WhatsApp*, *katin naira …*, *ba ta da caji*, *ka yi min bayani*, *mu yi magana gobe*; the proverb *Magana jari ce* | kira, sauraro, kuskure (Captain1044), sifili (Goethe-Institut Cameroon), bayani (Gwanki, CC0), magana jari ce (Anasskoko) + 4 listening cards |
+| R3 | Maimaitawa — Review 3 | no new words: 12 listening cards from Units 13–16, the endings on the newest words (*kansa*, *wayarta*, *lambarsa*), time + questions, health + phone + time, then a rehearsal for the 5-minute conversation (a line from every part of the course, plus the rescue lines) | all 12 listening cards are real recordings |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
-## Next (Phase 1, part 2) — in this order
+## The Phase 1 finish line
 
-| Unit | Title | The core idea |
-|---|---|---|
-| — | **Review 3 + "5-minute conversation" check** | The Phase 1 finish line: record a 5-minute chat with a Hausa speaker. |
+After Review 3 the Today screen says **Phase 1 complete**. The last mission is the check: a **5-minute conversation** with a Hausa speaker,
+recorded on your phone (ask first). Keep the recording — at the end of Phase 2 you record another and compare.
 
 Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about 4 months.
 
-## After Unit 16 (Stage 2)
+## After Review 3 (Stage 2)
 
 - **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
 - **Listening routine** for BBC Hausa clips: gist → transcript → speak along → retell.
@@ -65,7 +65,7 @@ Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about
 
 Sources used so far (all free): FSI Hausa Basic Course (1963, US government), Lingua Libre /
 Goethe-Institut Cameroon recordings on Wikimedia Commons (CC BY-SA 4.0), and one CC0 Commons file.
-Right now **282 of 948** lesson steps have a native recording (2 Dec 2026).
+Right now **294 of 984** lesson steps have a native recording (2 Dec 2026).
 
 **The gap is mostly Unit 1** (*ina / kana / yana… zuwa, aiki, karatu*). These sentences are not in the
 FSI dialogues we checked (Units 1–7, 9, 10) or among the ~1,300 Hausa recordings on Wikimedia Commons.
