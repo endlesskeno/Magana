@@ -8,8 +8,8 @@ At the top you **use** the language for real things — work, books, debate — 
 
 | Stage | Level | Main activity | What Magana adds |
 |---|---|---|---|
-| 1 · Foundation | A1–A2 | Thinking-method units, native audio, daily missions | ✅ built now (Hausa Units 0–3, Listen & Repeat) |
-| 2 · Bridge | A2–B1 | Learner audio + simple native content, **sentence mining** | "My sentences", listening routines, reading ladder |
+| 1 · Foundation | A1–A2 | Thinking-method units, native audio, daily missions | ✅ Hausa Units 0–16 + Reviews 1–3, Listen & Repeat, the Matrix |
+| 2 · Bridge | A2–B1 | Learner audio + simple native content, **sentence mining** | ✅ "My sentences", listening routine, can-do check · next: reading ladder |
 | 3 · Independence | B1–B2 | Native series, news, weekly conversation, writing | conversation prompts, writing journal, can-do checks |
 | 4 · Mastery | C1+ | Literature, proverbs, work in the language | tracker for books/series, advanced review |
 
@@ -22,17 +22,25 @@ Each stage ends with a **can-do check**, not a test:
 
 The monthly voice recording in **Progress** is your evidence. Compare month 1 with month 4.
 
-## Stage 2 · Bridge — what we'll build next
+## Stage 2 · Bridge — started 2 Dec 2026
 
-1. **My sentences.** When you hear something useful (from a friend, a song, a series), add it to Magana with the English
-   meaning and, if possible, record your friend saying it. It goes into your review deck like the lesson sentences.
-   This becomes your main source of new language from here on.
-2. **Listening routine** (works with any audio — BBC Hausa, RFI, a podcast):
-   listen once for the gist → listen with the transcript → shadow (speak along) → retell in your own words.
-   Magana gives you a timer, the steps and a log; the audio itself stays on the broadcaster's site.
-3. **Reading ladder:** African Storybook levels 1–5 → simple news → *Shaihu Umar* with the English beside it → *Magana Jari Ce*.
-4. **More FSI:** Units 11–30 have text but no surviving audio. We use them as reading, and you ask a friend to read the best lines.
-5. **More native clips** cut from FSI Units 4–9 (see [04-audio-sources.md](04-audio-sources.md)).
+In the app: **Learn → Stage 2** (and the pink Stage 2 tile on Today).
+
+1. ✅ **My sentences.** When you hear something useful (from a friend, a song, a series), add it with the English
+   meaning, where you heard it, and an optional note. Tick "a Hausa speaker confirmed it" once someone has checked it;
+   until then every review shows "not yet checked". 🎙 lets a friend record it, and their voice plays in your reviews.
+   New ones join your daily session (up to 5 a day, 2 on lazy days): first as *What does this mean?*, then, once you know
+   them, as *How would you say…?*. This becomes your main source of new language from here on.
+2. ✅ **Listening routine** (BBC News Hausa, DW Hausa, VOA Hausa, RFI Hausa, or anything else), about 15 minutes:
+   gist (two listens, no text) → listen and read → shadow 20–30 s → retell → keep 1–3 sentences.
+   Magana gives the steps, a timer per step and a log; the audio stays on the broadcaster's site.
+   After the gist step you rate how much you understood — that is the evidence for the can-do check below.
+   A session counts as a practice day.
+3. ✅ **Can-do check** on the Stage 2 screen: ticked automatically after three listening sessions in a row at
+   "the gist" or better, plus your own tick for "I can tell a friend what happened yesterday".
+4. **Reading ladder** (next): African Storybook levels 1–5 → simple news → *Shaihu Umar* with the English beside it → *Magana Jari Ce*.
+5. **More FSI:** Units 11–30 have text but no surviving audio. We use them as reading, and you ask a friend to read the best lines.
+6. **More native clips** cut from FSI Units 4–9 (see [04-audio-sources.md](04-audio-sources.md)).
 
 ## Stage 3 · Independence
 

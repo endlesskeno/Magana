@@ -85,9 +85,11 @@ Status: written by Claude from the course's own forms; **not yet checked by a na
 
 ## After Review 3 (Stage 2)
 
-- **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
-- **Listening routine** for BBC Hausa clips: gist → transcript → speak along → retell.
-- **Reading ladder** — African Storybook → simple news → *Shaihu Umar* → *Magana Jari Ce*.
+Started 2 Dec 2026 — details in [03-roadmap-advanced.md](03-roadmap-advanced.md).
+
+- ✅ **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
+- ✅ **Listening routine** for BBC / DW / VOA / RFI Hausa clips: gist → listen and read → shadow → retell → keep 1–3 sentences.
+- **Reading ladder** (next) — African Storybook → simple news → *Shaihu Umar* → *Magana Jari Ce*.
 - **FSI Units 11–30** (text only) as reading practice.
 
 ## Native audio: what we have and how gaps get filled
