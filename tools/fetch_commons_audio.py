@@ -51,6 +51,9 @@ for n in ["talata", "laraba", "alhamis", "asabar", "lahadi", "da dare", "janairu
 FILES.update({"time-minti.ogg": "File:Minti.ogg", "time-awa.wav": "File:Awa (lokaci).wav",
               "time-lokacin-tashi.ogg": "File:Lokacin tashi.ogg", "time-da-wuri.wav": "File:Da wuri.wav",
               "time-jira.ogg": "File:Jira01.ogg"})
+# Unit 14 — questions (+ kira, kept for Unit 16)
+SEARCH["q-wane-ne.wav"] = "Mndetatsin-wane ne("
+FILES.update({"q-gaskiya.ogg": "File:Gaskiya.ogg", "q-kira.ogg": "File:Kiraa.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

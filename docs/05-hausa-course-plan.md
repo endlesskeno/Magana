@@ -40,6 +40,7 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 12 | Yaya yake? — describing | *yana da zafi / sanyi / girma / tsawo*, *akwai zafi yau*, *ya yi zafi*, *ba shi / ba ta da…*, "the" with -n/-r (*abincin*, *miyar*), *yaya yake?*; babba, ƙarami, sabo, tsoho (+ feminine) before a noun (*sabuwar mota*) or after (*… sabuwa ce*); fari, baƙi, ja; *ya fi kyau / arha*; *da sauri*; plurals (*sababbin dalibai*); buying a gown | baƙin biro, jan biro, sababbin dalibai, sauri, taushi (Captain1044, CC BY-SA) + 4 listening cards |
 | R2 | Maimaitawa — Review 2 | no new words: 12 listening cards from Units 9–12, the endings on every word (*motata*, *rigarta*, *kasuwarmu*), new places and people in old tenses, describing + food, on the road, a visit to a friend's family | all 12 listening cards are real recordings |
 | 13 | Ƙarfe nawa? — time and routine | *ƙarfe nawa?*, *ƙarfe huɗu da rabi*, *… da minti goma*, *saura minti goma …*, *awa*, *da safe / rana / yamma / dare*, *ƙarfe bakwai na safe*; all seven days, *ranar Lahadi*; months (*watan Janairu*); the "usually" words *nakan / kakan / yakan / takan / mukan / sukan*; *kullum*; *ƙarfe nawa kake tashi?*; *da wuri*, *na makara*, *yi haƙuri*, *ka jira ni* | five days, da dare, Janairu, Disamba (Goethe-Institut Cameroon) + minti, awa, lokacin tashi, da wuri, jira (Hausa Wikipedia volunteers) + 4 listening cards |
+| 14 | Wane ne? — questions | *wane ne? / wace ce?*, *wane / wace* + noun, *mene ne wannan?*; the question forms *nake / kake / kike / yake / take / muke / suke* and *kika / muka / kuka / suka*; *daga ina kake?* → *daga Abuja nake*; *don me?*; *da me ka zo?*; *guda nawa?*, *… nawa kake da su?*; *wanne / wacce kake so?*; *shin*, *da gaskiya?*, *gaskiya ne*; *yaya ake cewa … da Hausa?*; meeting someone new | wane ne (Goethe-Institut Cameroon), gaskiya (Captain1044) + 4 listening cards (3 real FSI questions) |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
@@ -47,7 +48,6 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 14 | **Questions** | Who, what, where, when, why, how, how much — in full sentences. |
 | 15 | **Jiki — health and feelings** | *Ina jin…*, it hurts, I'm tired / happy / hungry. |
 | 16 | **Waya — phone and messages** | Calling, leaving a message, "call me back". |
 | — | **Review 3 + "5-minute conversation" check** | The Phase 1 finish line: record a 5-minute chat with a Hausa speaker. |

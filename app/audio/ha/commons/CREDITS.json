@@ -192,6 +192,18 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Abubakr1111\" title=\"User:Abubakr1111\">Abubakr1111</a>"
  },
  {
+  "file": "q-gaskiya.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gaskiya.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
+ },
+ {
+  "file": "q-kira.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kiraa.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -512,6 +524,12 @@
  {
   "file": "time-disamba.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q126(hau)-Mndetatsin-disamba(D%C3%A9cembre).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "q-wane-ne.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q398491(hau)-Mndetatsin-wane_ne(Qui_est-ce).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }
