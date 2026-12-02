@@ -256,6 +256,8 @@
   let cancelClip = null;
   function stopAll() { try { speechSynthesis.cancel(); } catch (e) {} if (cancelClip) cancelClip(); audioEl.pause(); }
 
+  var updateReady = false; // set when a new app version has taken over (see boot)
+
   // ---------- routing ----------
   let tab = 'today';
   let runner = null; // active session
@@ -277,6 +279,8 @@
   }));
 
   function render() {
+    // a new version arrived while a lesson was running: refresh as soon as the lesson ends
+    if (updateReady && !runner && !player) { location.reload(); return; }
     renderLangs(); renderTabs(); renderNetChip();
     if (runner) return renderRunner();
     ({ today: viewToday, learn: viewLearn, media: viewMedia, progress: viewProgress, settings: viewSettings }[tab])();
@@ -310,7 +314,7 @@
     view().innerHTML = `
       ${statusCard()}
       <div class="tile lime hero" style="margin-top:14px">
-        <div><span class="pill">${finished ? 'Course complete · for now' : `${unitLabel(unit)} · ${esc(unit.short || unit.title)}`}</span></div>
+        <div><span class="pill">${finished ? 'Course complete · for now' : `${unitLabel(unit)}${unit.review ? '' : ' · ' + esc(unit.short || unit.title)}`}</span></div>
         <div class="headline ${headline.length > 9 ? 'long' : ''}">${headline.split(' ').map(esc).join('<br>')}</div>
         <div class="hero-foot"><span class="serif">${esc(finished ? '“Wonderful.”' : (unit.tagline || ''))}</span>
           <span class="label">${finished ? 'more units coming' : `${left} left in unit`} · ${due} to review</span></div>
@@ -853,6 +857,15 @@
 
   // ---------- boot ----------
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // When a new version takes over, refresh so the new lessons and fixes show up at once —
+    // but never in the middle of a lesson (render() picks it up when the lesson ends).
+    let hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) { hadController = true; return; } // first install on this phone: nothing to refresh
+      if (updateReady) return;
+      updateReady = true;
+      if (!runner && !player) location.reload();
+    });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   render();

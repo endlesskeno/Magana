@@ -1,7 +1,7 @@
 /* Magana service worker: makes the app work offline.
    - App files: served from cache, refreshed in the background when online.
    - Audio: only what you downloaded (Learn tab) is served offline; supports seeking (Range requests). */
-const SHELL_CACHE = 'magana-shell-v16';
+const SHELL_CACHE = 'magana-shell-v17';
 const AUDIO_CACHE = 'magana-audio';
 const FONT_CACHE = 'magana-fonts';
 const SHELL = [
@@ -10,7 +10,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache, so a new version never stores yesterday's lesson files
+  e.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

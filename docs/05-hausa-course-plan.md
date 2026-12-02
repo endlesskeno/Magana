@@ -38,6 +38,7 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 10 | Iyali — family and people | uba, uwa, ɗan'uwa, 'yar'uwa, miji, mata, ɗa, 'ya, aboki/abokiya; the endings *-na / -nka / -nki / -nsa / -nta / -nmu / -nsu* (and *-ta / -r-* on feminine words); *wannan … ne / ce*; *ka yi aure?*; *shekarunka nawa?*; *a gaida gida* → *za su ji* | inna, saurayi, budurwa, malami, dalibi, goggo (Hausa Wikipedia volunteers, CC0 / CC BY-SA) + 4 listening cards |
 | 11 | Abinci — food | *ina jin yunwa / ƙishirwa*, *na ƙoshi*; tuwo, miya and the "of" ending (*tuwon masara*, *miyar kuka*); tsire, awara, masa, fura da nono, kunu, fruit; *yana da daɗi*; yaji, gishiri; *ka kawo min*; *mai shayi*; *abincin safe / rana / dare*; *Bismillah*; a full meal at a buka | ƙoshi, masara, kuka, kubewa, kaza, awara, gero, lemu, mangwaro, tattasai, shinkafa, fruit juice + 4 listening cards |
 | 12 | Yaya yake? — describing | *yana da zafi / sanyi / girma / tsawo*, *akwai zafi yau*, *ya yi zafi*, *ba shi / ba ta da…*, "the" with -n/-r (*abincin*, *miyar*), *yaya yake?*; babba, ƙarami, sabo, tsoho (+ feminine) before a noun (*sabuwar mota*) or after (*… sabuwa ce*); fari, baƙi, ja; *ya fi kyau / arha*; *da sauri*; plurals (*sababbin dalibai*); buying a gown | baƙin biro, jan biro, sababbin dalibai, sauri, taushi (Captain1044, CC BY-SA) + 4 listening cards |
+| R2 | Maimaitawa — Review 2 | no new words: 12 listening cards from Units 9–12, the endings on every word (*motata*, *rigarta*, *kasuwarmu*), new places and people in old tenses, describing + food, on the road, a visit to a friend's family | all 12 listening cards are real recordings |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
@@ -45,7 +46,6 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 
 | Unit | Title | The core idea |
 |---|---|---|
-| — | **Review 2** | |
 | 13 | **Ƙarfe nawa? — time and routine** | Telling the time, days, *every day I…* (habitual *nakan*). |
 | 14 | **Questions** | Who, what, where, when, why, how, how much — in full sentences. |
 | 15 | **Jiki — health and feelings** | *Ina jin…*, it hurts, I'm tired / happy / hungry. |
