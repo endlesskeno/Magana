@@ -63,6 +63,17 @@ FILES.update({"hl-kai.wav": "File:LL-Q56475 (hau)-HausaDictionary-kai.wav", "hl-
 SEARCH["ph-sifili.wav"] = "Mndetatsin-sifili("
 FILES.update({"ph-bayani.wav": "File:Bayani.wav", "ph-kuskure.ogg": "File:Kuskure.ogg",
               "ph-sauraro.ogg": "File:Sauraro.ogg", "ph-magana-jari-ce.wav": "File:Ha-Magana Jari Ce.wav"})
+# Gap filling (Dec 2026): single words for New cards that had no recording, from the Hausa Wikipedia /
+# Wiktionary volunteers' categories (Hausa word, Hausa audio, Hausa Words by NCPUG). Homographs whose
+# recording is for the other meaning were left out (tana = earthworm, makara = bier, wuya = difficulty), and so were
+# files cut off mid-word (Girma, Taro01, Fari white, Keke bicycle) or mostly noise (Ha-Hausa4, Ha - Hausa2).
+FILES.update({"gap-gajiya.ogg": "File:Gajiya.ogg", "gap-mako.ogg": "File:Mako01.ogg",
+              "gap-mai-zuwa.ogg": "File:Mai-zuwa.ogg", "gap-wannan.wav": "File:LL-Q56475 (hau)-HausaDictionary-wannan.wav",
+              "gap-tsada.ogg": "File:Tsada.ogg", "gap-albasa.ogg": "File:Albasa.ogg",
+              "gap-babba.ogg": "File:Babba.ogg", "gap-riga.ogg": "File:Riga01.ogg", "gap-rabi.ogg": "File:Rabi01.ogg",
+              "gap-hannu.ogg": "File:Hannu.ogg", "gap-hakori.ogg": "File:Hakori.ogg", "gap-mura.ogg": "File:Mura001.ogg",
+              "gap-waya.ogg": "File:Waya01.ogg", "gap-kati.ogg": "File:Ha Kati.ogg",
+              "gap-mota.ogg": "File:Mota moto.ogg", "gap-ido.ogg": "File:Ido eye.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

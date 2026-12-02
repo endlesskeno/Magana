@@ -64,14 +64,23 @@ Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about
 ## Native audio: what we have and how gaps get filled
 
 Sources used so far (all free): FSI Hausa Basic Course (1963, US government), Lingua Libre /
-Goethe-Institut Cameroon recordings on Wikimedia Commons (CC BY-SA 4.0), and one CC0 Commons file.
-Right now **294 of 984** lesson steps have a native recording (2 Dec 2026).
+Goethe-Institut Cameroon recordings, and single words from Hausa Wikipedia / Wiktionary volunteers on
+Wikimedia Commons (CC BY-SA 4.0 or CC0). Right now **312 of 984** lesson steps have a native recording (2 Dec 2026).
+`node tools\audio-gaps.js` lists every step without one, unit by unit (`--words` for the texts).
 
-**The gap is mostly Unit 1** (*ina / kana / yana… zuwa, aiki, karatu*). These sentences are not in the
-FSI dialogues we checked (Units 1–7, 9, 10) or among the ~1,300 Hausa recordings on Wikimedia Commons.
-The Peace Corps lessons mix English narration with Hausa and haven't been matched sentence by sentence yet —
-they may cover a few. Two honest ways to fill the rest:
+**What's missing, and why (searched 2 Dec 2026):**
 
+- **New cards: 178 of 367 have a recording.** Every Hausa audio file on Wikimedia Commons (~3,000, in the
+  categories Hausa pronunciation, Hausa word, Hausa audio, Hausa Words by NCPUG, Lingua Libre pronunciation-hau)
+  was matched against the cards. The rest are mostly the little grammar words (*ina, kana, zan, ban … ba*),
+  which nobody records on their own, and a few homographs whose only recording is for the other meaning
+  (*tana* = earthworm, *makara* = bier, *wuya* = difficulty) — those were left out rather than teach the wrong tune.
+  Four more were cut off mid-word (*girma, taro, fari, keke*) and both recordings of *Hausa* are mostly hiss; those were left out too.
+- **Built sentences: 134 of 617 have one** (FSI clips and listening cards). They are new combinations by design, so no free recording of them exists.
+  **Tatoeba** has no Hausa sentences with audio; **Mozilla Common Voice** forbids re-sharing; **Forvo** needs an API key.
+  FSI Units 4, 5 and 9 and the Peace Corps lessons may still hold a few exact sentences; they need matching by ear.
+
+Two honest ways to fill the rest:
 1. **Record a friend (best).** A planned feature: tap ⚑ → "Ask a Hausa speaker to record", your friend
    says the line into your phone, and it's saved with that sentence. Real Abuja Hausa, exactly the sentences you need.
 2. **Contribute to Lingua Libre.** Your friend could record a word list on lingualibre.org; it becomes
