@@ -45,6 +45,12 @@ SEARCH["food-ruwan-yayan-itace.wav"] = "Mndetatsin-ruwan' ya'yan itace("
 FILES.update({"desc-bakin-biro.ogg": "File:Bakin biro.ogg", "desc-jan-biro.ogg": "File:Jan biro.ogg",
               "desc-sababbin-dalibai.ogg": "File:Sababbin dalibai.ogg", "desc-sauri.ogg": "File:Sauri.ogg",
               "desc-taushi.ogg": "File:Taushi.ogg"})
+# Unit 13 — time and routine (days, months, "at night" from the Goethe-Institut speaker; the rest from Hausa Wikipedia volunteers)
+for n in ["talata", "laraba", "alhamis", "asabar", "lahadi", "da dare", "janairu", "afril", "augusta", "disamba"]:
+    SEARCH["time-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
+FILES.update({"time-minti.ogg": "File:Minti.ogg", "time-awa.wav": "File:Awa (lokaci).wav",
+              "time-lokacin-tashi.ogg": "File:Lokacin tashi.ogg", "time-da-wuri.wav": "File:Da wuri.wav",
+              "time-jira.ogg": "File:Jira01.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

@@ -162,6 +162,36 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
  },
  {
+  "file": "time-minti.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Minti.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Ahmad0245&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Ahmad0245 (page does not exist)\">Ahmad0245</a>"
+ },
+ {
+  "file": "time-awa.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Awa_(lokaci).wav",
+  "license": "CC0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
+  "file": "time-lokacin-tashi.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lokacin_tashi.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
+ },
+ {
+  "file": "time-da-wuri.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Da_wuri.wav",
+  "license": "CC0",
+  "author": "Gwanki"
+ },
+ {
+  "file": "time-jira.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jira01.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Abubakr1111\" title=\"User:Abubakr1111\">Abubakr1111</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -422,6 +452,66 @@
  {
   "file": "food-ruwan-yayan-itace.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q20932605(hau)-Mndetatsin-ruwan%27_ya%27yan_itace(le_jus_de_fruit).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-talata.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q127(hau)-Mndetatsin-talata(Mardi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-laraba.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q128(hau)-Mndetatsin-laraba(Mercredi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-alhamis.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q129(hau)-Mndetatsin-alhamis(Jeudi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-asabar.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q131(hau)-Mndetatsin-asabar(Samedi).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-lahadi.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q132(hau)-Mndetatsin-lahadi(Dimanche).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-da-dare.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q3015422(hau)-Mndetatsin-da_dare(Dans_la_nuit).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-janairu.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q108(hau)-Mndetatsin-janairu(Janvier).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-afril.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q118(hau)-Mndetatsin-afril(Avril).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-augusta.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q122(hau)-Mndetatsin-augusta(Ao%C3%BBt).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "time-disamba.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q126(hau)-Mndetatsin-disamba(D%C3%A9cembre).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }
