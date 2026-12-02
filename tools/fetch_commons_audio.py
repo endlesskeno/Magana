@@ -59,6 +59,10 @@ SEARCH["hl-zazzabi.wav"] = "Mndetatsin-zazzabi("
 SEARCH["hl-wuyansa-zafi.wav"] = "Mndetatsin-wuyansa zafi("
 FILES.update({"hl-kai.wav": "File:LL-Q56475 (hau)-HausaDictionary-kai.wav", "hl-kunne.ogg": "File:Ha Kunne.ogg",
               "hl-kafada.ogg": "File:Ha Kafada.ogg"})
+# Unit 16 — phone and messages (kira is q-kira.ogg above)
+SEARCH["ph-sifili.wav"] = "Mndetatsin-sifili("
+FILES.update({"ph-bayani.wav": "File:Bayani.wav", "ph-kuskure.ogg": "File:Kuskure.ogg",
+              "ph-sauraro.ogg": "File:Sauraro.ogg", "ph-magana-jari-ce.wav": "File:Ha-Magana Jari Ce.wav"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

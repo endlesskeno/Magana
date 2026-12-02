@@ -16,6 +16,7 @@
 | **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 13) | awa, da wuri — Gwanki (CC0); minti — Ahmad0245; lokacin tashi — Captain1044; jira — Abubakr1111 (CC BY-SA 4.0) | `app/audio/ha/commons/time-*` | as listed |
 | **Unit 14 (+16)** | wane ne — Goethe-Institut Cameroon via Lingua Libre; gaskiya, kira — Captain1044 (all CC BY-SA 4.0) | `app/audio/ha/commons/q-*` | as listed |
 | **Unit 15** | zazzaɓi, wuyansa zafi — Goethe-Institut Cameroon; kai — HausaDictionary (both via Lingua Libre); kunne — Bajoga2021; kafaɗa — Abubakr1111 (all CC BY-SA 4.0) | `app/audio/ha/commons/hl-*` | as listed |
+| **Unit 16** | kira, sauraro, kuskure — Captain1044; sifili — Goethe-Institut Cameroon (Lingua Libre); magana jari ce — Anasskoko (all CC BY-SA 4.0); bayani — Gwanki (CC0) | `app/audio/ha/commons/ph-*`, `q-kira.ogg` | as listed |
 | **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 12) | baƙin biro, jan biro, sababbin dalibai, sauri, taushi — Captain1044 (CC BY-SA 4.0) | `app/audio/ha/commons/desc-*` | as listed |
 
 FSI and Peace Corps were downloaded 29 Nov 2026 from fsi-language-courses.org (originals untouched in `sources/`).

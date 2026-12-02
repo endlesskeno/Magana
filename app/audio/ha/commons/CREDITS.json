@@ -222,6 +222,30 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Abubakr1111\" title=\"User:Abubakr1111\">Abubakr1111</a>"
  },
  {
+  "file": "ph-bayani.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Bayani.wav",
+  "license": "CC0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
+  "file": "ph-kuskure.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kuskure.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
+ },
+ {
+  "file": "ph-sauraro.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sauraro.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
+ },
+ {
+  "file": "ph-magana-jari-ce.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha-Magana_Jari_Ce.wav",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Anasskoko\" title=\"User:Anasskoko\">Anasskoko</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -560,6 +584,12 @@
  {
   "file": "hl-wuyansa-zafi.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q3567802(hau)-Mndetatsin-wuyansa_zafi(douleur_au_cou).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "ph-sifili.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q204(hau)-Mndetatsin-sifili(z%C3%A9ro).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }

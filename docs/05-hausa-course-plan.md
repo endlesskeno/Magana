@@ -42,6 +42,7 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 13 | Ƙarfe nawa? — time and routine | *ƙarfe nawa?*, *ƙarfe huɗu da rabi*, *… da minti goma*, *saura minti goma …*, *awa*, *da safe / rana / yamma / dare*, *ƙarfe bakwai na safe*; all seven days, *ranar Lahadi*; months (*watan Janairu*); the "usually" words *nakan / kakan / yakan / takan / mukan / sukan*; *kullum*; *ƙarfe nawa kake tashi?*; *da wuri*, *na makara*, *yi haƙuri*, *ka jira ni* | five days, da dare, Janairu, Disamba (Goethe-Institut Cameroon) + minti, awa, lokacin tashi, da wuri, jira (Hausa Wikipedia volunteers) + 4 listening cards |
 | 14 | Wane ne? — questions | *wane ne? / wace ce?*, *wane / wace* + noun, *mene ne wannan?*; the question forms *nake / kake / kike / yake / take / muke / suke* and *kika / muka / kuka / suka*; *daga ina kake?* → *daga Abuja nake*; *don me?*; *da me ka zo?*; *guda nawa?*, *… nawa kake da su?*; *wanne / wacce kake so?*; *shin*, *da gaskiya?*, *gaskiya ne*; *yaya ake cewa … da Hausa?*; meeting someone new | wane ne (Goethe-Institut Cameroon), gaskiya (Captain1044) + 4 listening cards (3 real FSI questions) |
 | 15 | Jiki — health and feelings | *yaya jiki? → da sauƙi, Alhamdu lillahi*; *ba ni da lafiya*; body parts with the endings (*kaina / cikina / ƙafata yana / tana ciwo*), *ina da ciwon kai*; *zazzaɓi*, *tari*, *mura*; *likita*, *magani*, the *kemis*, *maganin ciwon kai*, *sau uku a rana*; feelings in the stomach (*farin ciki / baƙin ciki*), *na gaji*, *ina jin barci / sanyi*, *na ji daɗi*; *me ya same ka?*, *Allah ya ba ka lafiya* | zazzaɓi, wuyansa zafi (Goethe-Institut Cameroon), kai (HausaDictionary), kunne (Bajoga2021), kafaɗa (Abubakr1111) — all CC BY-SA + 4 listening cards |
+| 16 | Waya — phone and messages | *waya / wayata*, *kira* (*ka kira ni*, *zan kira ka an jima*, *zan sake kira*), *Hello? Da wa nake magana? — Ni ne …*, *kana jina? / ina jin ka / ba na jin ka sosai*, *babu network*, *ina sauraro*, *ina cikin taro / mota*, *lamba* + *sifili* (*mene ne lambarka?*), *kuskure ne*, *saƙo* + *turo min / maka / miki*, *a WhatsApp*, *katin naira …*, *ba ta da caji*, *ka yi min bayani*, *mu yi magana gobe*; the proverb *Magana jari ce* | kira, sauraro, kuskure (Captain1044), sifili (Goethe-Institut Cameroon), bayani (Gwanki, CC0), magana jari ce (Anasskoko) + 4 listening cards |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
@@ -49,7 +50,6 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 16 | **Waya — phone and messages** | Calling, leaving a message, "call me back". |
 | — | **Review 3 + "5-minute conversation" check** | The Phase 1 finish line: record a 5-minute chat with a Hausa speaker. |
 
 Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about 4 months.
@@ -65,7 +65,7 @@ Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about
 
 Sources used so far (all free): FSI Hausa Basic Course (1963, US government), Lingua Libre /
 Goethe-Institut Cameroon recordings on Wikimedia Commons (CC BY-SA 4.0), and one CC0 Commons file.
-Right now **104 of 178** lesson steps have a native recording.
+Right now **282 of 948** lesson steps have a native recording (2 Dec 2026).
 
 **The gap is mostly Unit 1** (*ina / kana / yana… zuwa, aiki, karatu*). These sentences are not in the
 FSI dialogues we checked (Units 1–7, 9, 10) or among the ~1,300 Hausa recordings on Wikimedia Commons.
