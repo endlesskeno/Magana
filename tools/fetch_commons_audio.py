@@ -26,6 +26,9 @@ FOOD = ["kifi", "naman sa", "kwai", "wake", "dooya", "rogo", "dankalii", "ayaba"
 for n in FOOD:
     SEARCH["food-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
 FILES["food-kosai.wav"] = "File:Kosai pronouncing.wav"
+# Unit 9 — getting around (same speaker)
+for n in ["hanu n hagu", "hanu n dama"]:
+    SEARCH["dir-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
