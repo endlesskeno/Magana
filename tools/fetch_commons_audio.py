@@ -41,6 +41,10 @@ FILES.update({"food-kaza.ogg": "File:Ha Kaza.ogg", "food-shinkafa.ogg": "File:Ha
               "food-gero.wav": "File:Gero Pronouncing.wav", "food-kuka.ogg": "File:Ha Kuka.ogg",
               "food-koshi.ogg": "File:Ha Koshi.ogg"})
 SEARCH["food-ruwan-yayan-itace.wav"] = "Mndetatsin-ruwan' ya'yan itace("
+# Unit 12 — describing (Hausa Wikipedia community uploads)
+FILES.update({"desc-bakin-biro.ogg": "File:Bakin biro.ogg", "desc-jan-biro.ogg": "File:Jan biro.ogg",
+              "desc-sababbin-dalibai.ogg": "File:Sababbin dalibai.ogg", "desc-sauri.ogg": "File:Sauri.ogg",
+              "desc-taushi.ogg": "File:Taushi.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

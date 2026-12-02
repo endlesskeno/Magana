@@ -12,6 +12,7 @@
 | **Wikimedia Commons** by Gwanki | gida (CC0), kosai (CC BY-SA 4.0) | `app/audio/ha/commons/gida.wav`, `food-kosai.wav` | as listed |
 | **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 10) | inna — Gwanki (CC0); goggo — Bembety (CC0); saurayi — Sadauki11; budurwa, malami, dalibi — Captain1044 (CC BY-SA 4.0) | `app/audio/ha/commons/fam-*.wav / .ogg` | as listed |
 | **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 11) | kaza, masara, mangwaro, lemu, kubewa, kuka, ƙoshi — Bajoga2021; shinkafa, tattasai — Sadauki11 (CC BY-SA 4.0); awara, gero — Gwanki (CC0); fruit juice — Goethe-Institut Cameroon (CC BY-SA 4.0) | `app/audio/ha/commons/food-*` | as listed |
+| **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 12) | baƙin biro, jan biro, sababbin dalibai, sauri, taushi — Captain1044 (CC BY-SA 4.0) | `app/audio/ha/commons/desc-*` | as listed |
 
 FSI and Peace Corps were downloaded 29 Nov 2026 from fsi-language-courses.org (originals untouched in `sources/`).
 The Commons files were downloaded 1 Dec 2026 with `tools/fetch_commons_audio.py`, which also writes the credits.
