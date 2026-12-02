@@ -201,32 +201,54 @@
   }
   const audioEl = new Audio(); audioEl.preload = 'auto';
   window.__maganaAudio = audioEl; // handy for debugging playback from the console
-  async function playClip(a) {
+  // Plays a recording, or a clip { src, start, end } inside a long one (Listen & Repeat).
+  // btn (optional): the play button that was tapped — it shows "loading" and any problem is explained.
+  async function playClip(a, btn) {
     if (!a) return false;
     const c = typeof a === 'string' ? { src: a } : a;
-    if (saverActive() && 'caches' in window) {
-      const hit = await caches.match(new URL(c.src, location.href).href).catch(() => null);
-      if (!hit) { toast('This audio is not downloaded yet. Download the unit on Wi-Fi (Learn tab).'); return false; }
+    const say = (msg) => { if (btn) toast(msg, 4500); };
+    const cached = 'caches' in window ? await caches.match(new URL(c.src, location.href).href).catch(() => null) : null;
+    if (!cached) {
+      if (!navigator.onLine) { say('You are offline and this recording is not downloaded. Download the unit on Wi-Fi (Learn tab → ⬇).'); return false; }
+      // Lesson recordings are tiny files (a few KB), so they may stream even on mobile data.
+      // Data saver still holds back the long recordings (Listen & Repeat), and everything when it is set to ON.
+      if (saverActive() && (S.settings.dataSaver === 'on' || c.start != null)) {
+        say(S.settings.dataSaver === 'on'
+          ? 'Data saver is ON, so only downloaded audio plays. Tap the chip at the top to change it, or download the unit on Wi-Fi.'
+          : 'This long recording is not downloaded, and you seem to be on mobile data. Download it on Wi-Fi first.');
+        return false;
+      }
     }
     if (cancelClip) cancelClip(); // a new sound always cancels the previous one completely
+    if (btn) btn.classList.add('loading');
     return new Promise((res) => {
       const el = audioEl;
-      let done = false;
+      let done = false, started = false;
       const finish = (ok) => {
         if (done) return; done = true;
-        ['timeupdate', 'ended', 'error', 'loadedmetadata', 'seeked'].forEach((ev, i) => el.removeEventListener(ev, [onTime, onEnd, onErr, onMeta, onSeeked][i]));
+        clearTimeout(slow);
+        if (btn) btn.classList.remove('loading');
+        ['timeupdate', 'ended', 'error', 'loadedmetadata', 'seeked', 'playing'].forEach((ev, i) => el.removeEventListener(ev, [onTime, onEnd, onErr, onMeta, onSeeked, onPlaying][i]));
         if (cancelClip === cancel) cancelClip = null;
         res(ok);
       };
       const cancel = () => { el.pause(); finish(false); };
       const onEnd = () => finish(true);
-      const onErr = () => finish(false);
+      const onErr = (e) => {
+        if (!done && btn) say(e && e.name === 'NotAllowedError'
+          ? 'Your phone blocked the sound. Tap ▶ again.'
+          : 'The recording could not play. Check your connection — or download the unit on Wi-Fi so it works offline.');
+        finish(false);
+      };
+      const onPlaying = () => { started = true; if (btn) btn.classList.remove('loading'); };
+      // If nothing has started after 15 s, stop waiting and say why.
+      const slow = setTimeout(() => { if (!started) { say('The recording is taking too long to load. Check your connection, or download the unit on Wi-Fi.'); el.pause(); finish(false); } }, 15000);
       const onTime = () => { if (c.end != null && el.currentTime >= c.end) { el.pause(); finish(true); } };
       // Only play once we are really at the clip's start — never play the wrong part of a long recording.
       const onSeeked = () => { if (Math.abs(el.currentTime - c.start) > 0.75) return onErr(); el.play().catch(onErr); };
       const onMeta = () => { if (c.start) { el.addEventListener('seeked', onSeeked); el.currentTime = c.start; } else el.play().catch(onErr); };
       el.addEventListener('timeupdate', onTime); el.addEventListener('ended', onEnd); el.addEventListener('error', onErr);
-      el.addEventListener('loadedmetadata', onMeta);
+      el.addEventListener('loadedmetadata', onMeta); el.addEventListener('playing', onPlaying);
       cancelClip = cancel;
       el.pause(); el.src = c.src; el.load();
     });
@@ -476,7 +498,7 @@
       $('#replay').onclick = () => speak(it.text);
       if (hf) (async () => { await speak(it.text); await sleep(700); if (alive()) advanceRunner(); })();
     } else if (it.t === 'meet') {
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio);
+      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
       if (r.phase === 'prompt') {
         const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
         $('#reveal').onclick = reveal;
@@ -492,7 +514,7 @@
       // never speak the English here — the point is to work it out from the Hausa
       const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
       $('#reveal').onclick = reveal;
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio);
+      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
       (async () => {
         if (it.audio) { await playClip(it.audio); if (hf && alive()) { await sleep(1500); if (alive()) await playClip(it.audio); } }
         if (hf) { await sleep(S.settings.pause * 1000); reveal(); }
@@ -510,7 +532,7 @@
     } else {
       const grade = (g) => { if (!alive()) return; stopAll(); schedule(it, g); runner.n++; advanceRunner(); };
       $$('[data-g]').forEach((b) => b.onclick = () => grade(b.dataset.g));
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio);
+      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
       $('#flag').onclick = (e) => {
         const k = deckKey(it.id); const b = e.currentTarget;
         if (S.flags[k]) delete S.flags[k]; else S.flags[k] = { en: it.en, ha: it.ha, at: dayKey() };

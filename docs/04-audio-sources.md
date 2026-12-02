@@ -32,7 +32,10 @@ Nobody has hand-checked the clips by ear yet — they were found automatically:
 3. FSI recordings follow the book exactly: a short announcement, then **every word and sentence spoken twice** with a pause to repeat.
    So the pieces come in pairs of nearly equal length, in book order. Long pairs line up with full sentences, short pairs with single words.
    If the pair pattern doesn't hold, the unit is skipped rather than guessed.
-4. The clip's start/end times go into `app/js/data/hausa.js` as `audio: fsi2(21.76, 22.86)` (unit 2, seconds).
+4. The clip's start/end times go into `app/js/data/hausa.js` as `audio: F2(21.76, 22.86)` (unit 2, seconds).
+5. `node tools\cut-clips.js` copies each clip out of the full recording into its own small file in `app/audio/ha/clips/`
+   (MP3 frames are copied as they are, no re-encoding). Run it after adding or changing a clip. A phone then downloads
+   a 3–10 KB file instead of seeking inside a 6–27 MB recording, which stalled on slow mobile data. All 112 clips together are under 600 KB.
 
 | FSI unit | Book pages | Pattern | Used in Magana |
 |---|---|---|---|

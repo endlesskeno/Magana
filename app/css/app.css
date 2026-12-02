@@ -138,6 +138,12 @@ main { padding: 0 16px 20px; outline: none; }
 .play { position: absolute; right: 18px; top: 18px; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--lime); display: grid; place-items: center; }
 .play svg { width: 20px; height: 22px; margin-left: 3px; }
 .play.dark { background: var(--ink); }
+/* while a recording loads: the button pulses with a turning ring */
+.play.loading { animation: playPulse 1s ease-in-out infinite; }
+.play.loading::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; border-top-color: currentColor; animation: playSpin .8s linear infinite; }
+.play.loading svg { opacity: .45; }
+@keyframes playSpin { to { transform: rotate(360deg); } }
+@keyframes playPulse { 50% { transform: scale(.94); } }
 .prompt-tile .hear-play { position: static; margin: 14px auto 4px; }
 .prompt-tile .hear-ha { margin: 10px 0 12px; }
 .meet { padding-bottom: 20px; }

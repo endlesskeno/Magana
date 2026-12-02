@@ -30,7 +30,7 @@ and a consistency system designed for lazy days. No accounts, no servers, no API
 ## Run it on this computer
 
 ```powershell
-python -m http.server 5173 --directory app
+node tools\serve.js 5173 app
 ```
 
 Then open http://localhost:5173 in a browser.

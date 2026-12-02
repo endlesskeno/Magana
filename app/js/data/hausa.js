@@ -11,10 +11,17 @@
    - Lingua Libre / Goethe-Institut Cameroon recordings on Wikimedia Commons, CC BY-SA 4.0.
    - Wikimedia Commons "Gida" by Gwanki, CC0. */
 window.COURSE = window.COURSE || {};
-const fsiUnit = (u) => (start, end) => ({
-  src: `audio/ha/fsi/fsi-unit-${String(u).padStart(2, '0')}.mp3`,
-  start: Math.max(0, start - 0.15), end: end + 0.25, credit: `FSI Hausa Basic Course · Unit ${u}`,
-});
+// Each FSI clip is its own small file (cut by tools/cut-clips.js from the full recording named in `cut`),
+// so a phone never has to seek inside a 6–27 MB recording to play a 2-second phrase.
+const fsiUnit = (u) => (start, end) => {
+  const uu = String(u).padStart(2, '0');
+  const s = Math.max(0, start - 0.15), e = end + 0.25;
+  return {
+    src: `audio/ha/clips/fsi${uu}-${Math.round(s * 100)}-${Math.round(e * 100)}.mp3`,
+    credit: `FSI Hausa Basic Course · Unit ${u}`,
+    cut: { from: `audio/ha/fsi/fsi-unit-${uu}.mp3`, start: s, end: e },
+  };
+};
 const F1 = fsiUnit(1), F2 = fsiUnit(2), F3 = fsiUnit(3), F6 = fsiUnit(6), F7 = fsiUnit(7), F8 = fsiUnit(8), F9 = fsiUnit(9), F10 = fsiUnit(10);
 const LL = (file) => ({ src: `audio/ha/commons/${file}`, credit: 'Lingua Libre · Goethe-Institut Cameroon · CC BY-SA 4.0' });
 const CC0 = (file, who) => ({ src: `audio/ha/commons/${file}`, credit: `Wikimedia Commons · ${who} · CC0` });

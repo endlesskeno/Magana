@@ -1,7 +1,7 @@
 /* Magana service worker: makes the app work offline.
    - App files: served from cache, refreshed in the background when online.
    - Audio: only what you downloaded (Learn tab) is served offline; supports seeking (Range requests). */
-const SHELL_CACHE = 'magana-shell-v15';
+const SHELL_CACHE = 'magana-shell-v16';
 const AUDIO_CACHE = 'magana-audio';
 const FONT_CACHE = 'magana-fonts';
 const SHELL = [
@@ -54,14 +54,15 @@ async function audioResponse(req) {
   if (!hit) return fetch(req);
   const range = req.headers.get('range');
   if (!range) return hit;
-  const buf = await hit.arrayBuffer();
-  const size = buf.byteLength;
+  // a Blob slice reads only the bytes asked for, not the whole (possibly 27 MB) recording
+  const blob = await hit.blob();
+  const size = blob.size;
   const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
   let start = m[1] ? parseInt(m[1], 10) : 0;
   let end = m[2] ? parseInt(m[2], 10) : size - 1;
   if (!m[1] && m[2]) { start = size - parseInt(m[2], 10); end = size - 1; }
   end = Math.min(end, size - 1);
-  return new Response(buf.slice(start, end + 1), {
+  return new Response(blob.slice(start, end + 1), {
     status: 206,
     headers: {
       'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
