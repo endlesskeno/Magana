@@ -53,7 +53,7 @@ Nobody has hand-checked the clips by ear yet — they were found automatically:
 | 1 Greetings | 1–2 | clean pairs | Unit 0 (10 clips) |
 | 2 Any news? | 14–15 | clean pairs | Units 2–3 |
 | 3 Directions | 23–24 | clean pairs | Units 0, 2, 3 |
-| 4 *Ina kwana Shehu?* | 32–34 | clean pairs at a 0.2 s split: all 40 items, in order | Units 4, 13, 16 (*ya zo, ta zo, sun zo, ƙarfe, saƙo*) |
+| 4 *Ina kwana Shehu?* | 32–34 | clean pairs at a 0.2 s split: all 40 items, in order | Units 4, 13, 16 (*ka zo, ya zo, ta zo, sun zo, ƙarfe, saƙo*) |
 | 5 *Ku nawa za ku Ingila?* | 45–47 | clean pairs at a 0.2 s split | Units 3, 5, 7, 8, 12 (*yanzu, za ku, nawa, kyau, sabo*) |
 | 6 Inquiries | 58–59 | clean pairs | Units 2, 4, 10 (*Barka da asuba, tukuna, uwa, 'ya, uwarta…*) |
 | 7 More inquiries | 71–72 | pairs are clean, but their lengths don't fit the book after *yauwa* | Unit 0 (sannu, Sannu da aiki, yauwa) only — the rest not guessed |
@@ -61,8 +61,8 @@ Nobody has hand-checked the clips by ear yet — they were found automatically:
 | 9 *Za ku je gaida sarki?* | 94–95 | clean pairs | Unit 6 (the negative future) |
 | 10 Go to market | 103–104 | clean pairs | Units 2–3 |
 
-Left out on purpose: *Ka zo?* (the lesson asks it; the tape says it as a statement), *mata* (Unit 8, ambiguous),
-and *komai, taro, Ba ka zo ba?* (Unit 7, unconfirmed).
+*Ka zo?* is asked as a question in the lesson, while the tape says the plain statement "you came"; the words are the same,
+so the clip is used, with a note on the step. Left out on purpose: *mata* (Unit 8, ambiguous) and *komai, taro, Ba ka zo ba?* (Unit 7, unconfirmed).
 
 The single-word "build-up" recordings in each FSI unit are what the **New cards** play.
 

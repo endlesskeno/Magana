@@ -279,7 +279,7 @@ window.COURSE.ha = {
         { t: 'say', id: 'u4-01', en: "I came / I've arrived", ha: 'Na zo' },
         { t: 'meet', id: 'u4-m03', kind: 'little word', ha: 'Ka', en: 'You (did) — to a man' },
         { t: 'meet', id: 'u4-m04', kind: 'little word', ha: 'Kin', en: 'You (did) — to a woman' },
-        { t: 'say', id: 'u4-02', en: 'Did you come? (to a man)', ha: 'Ka zo?' },
+        { t: 'say', id: 'u4-02', en: 'Did you come? (to a man)', ha: 'Ka zo?', note: "The recording says the plain statement 'you came' — the question is the same words.", audio: F4(107.28, 107.94) },
         { t: 'say', id: 'u4-03', en: 'Have you arrived? (to a woman)', ha: 'Kin zo?' },
         { t: 'teach', text: "He and she. Careful: ya is also the short 'how?' from small talk — the rest of the sentence tells you which one it is." },
         { t: 'meet', id: 'u4-m05', kind: 'little word', ha: 'Ya', en: 'He (did) — also: it (did)' },

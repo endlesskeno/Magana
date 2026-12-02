@@ -52,10 +52,11 @@ In the app: **Learn → Stage 2** (and the pink Stage 2 tile on Today).
 
    Originally planned as: African Storybook levels 1–5 → simple news → *Shaihu Umar* with the English beside it → *Magana Jari Ce*.
 5. **More FSI:** Units 11–30 have text but no surviving audio. We use them as reading, and you ask a friend to read the best lines.
-6. ✅ **More native clips** cut from FSI Units 4–9: 14 more lesson steps now play a native recording
-   (*ya zo, ta zo, sun zo, ƙarfe, saƙo, yanzu, nawa, za ku, sabo, kyau, 'ya, uwa, uwarta, ciki*) — see [04-audio-sources.md](04-audio-sources.md).
-   Five more matches were left out on purpose (*Ka zo?* is a question in the lesson but a statement on the tape; *mata*, *komai*, *taro*
-   and *Ba ka zo ba?* couldn't be confirmed). The rest of the gaps are for a friend to record.
+6. ✅ **More native clips** cut from FSI Units 4–9: 15 more lesson steps now play a native recording
+   (*ka zo, ya zo, ta zo, sun zo, ƙarfe, saƙo, yanzu, nawa, za ku, sabo, kyau, 'ya, uwa, uwarta, ciki*) — see [04-audio-sources.md](04-audio-sources.md).
+   *Ka zo?* is a question in the lesson and a plain statement on the tape; it's kept, with a note, because the words are the same.
+   Four more matches were left out because they couldn't be confirmed (*mata*, *komai*, *taro*, *Ba ka zo ba?*).
+   The rest of the gaps are for a friend to record.
 
 ## Stage 3 · Independence
 

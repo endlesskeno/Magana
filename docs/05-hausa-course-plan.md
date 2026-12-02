@@ -95,7 +95,7 @@ Started 2 Dec 2026 — details in [03-roadmap-advanced.md](03-roadmap-advanced.m
 
 Sources used so far (all free): FSI Hausa Basic Course (1963, US government), Lingua Libre /
 Goethe-Institut Cameroon recordings, and single words from Hausa Wikipedia / Wiktionary volunteers on
-Wikimedia Commons (CC BY-SA 4.0 or CC0). Right now **326 of 984** lesson steps have a native recording (2 Dec 2026).
+Wikimedia Commons (CC BY-SA 4.0 or CC0). Right now **327 of 984** lesson steps have a native recording (2 Dec 2026).
 `node tools\audio-gaps.js` lists every step without one, unit by unit (`--words` for the texts).
 
 **What's missing, and why (searched 2 Dec 2026):**
@@ -106,7 +106,7 @@ Wikimedia Commons (CC BY-SA 4.0 or CC0). Right now **326 of 984** lesson steps h
   which nobody records on their own, and a few homographs whose only recording is for the other meaning
   (*tana* = earthworm, *makara* = bier, *wuya* = difficulty) — those were left out rather than teach the wrong tune.
   Four more were cut off mid-word (*girma, taro, fari, keke*) and both recordings of *Hausa* are mostly hiss; those were left out too.
-- **Built sentences: 138 of 617 have one** (FSI clips and listening cards). They are new combinations by design, so no free recording of them exists.
+- **Built sentences: 139 of 617 have one** (FSI clips and listening cards). They are new combinations by design, so no free recording of them exists.
   **Tatoeba** has no Hausa sentences with audio; **Mozilla Common Voice** forbids re-sharing; **Forvo** needs an API key.
   FSI Units 1–10 have now all been matched against the lessons (2 Dec 2026): every exact match that could be confirmed is in (see `docs/04-audio-sources.md`).
   Only Unit 7 past its first three words, and the Peace Corps lessons (English narrator mixed in), are left unmatched.
