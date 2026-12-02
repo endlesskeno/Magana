@@ -9,7 +9,7 @@ At the top you **use** the language for real things — work, books, debate — 
 | Stage | Level | Main activity | What Magana adds |
 |---|---|---|---|
 | 1 · Foundation | A1–A2 | Thinking-method units, native audio, daily missions | ✅ Hausa Units 0–16 + Reviews 1–3, Listen & Repeat, the Matrix |
-| 2 · Bridge | A2–B1 | Learner audio + simple native content, **sentence mining** | ✅ "My sentences", listening routine, can-do check · next: reading ladder |
+| 2 · Bridge | A2–B1 | Learner audio + simple native content, **sentence mining** | ✅ "My sentences", listening routine, reading ladder, can-do check |
 | 3 · Independence | B1–B2 | Native series, news, weekly conversation, writing | conversation prompts, writing journal, can-do checks |
 | 4 · Mastery | C1+ | Literature, proverbs, work in the language | tracker for books/series, advanced review |
 
@@ -38,7 +38,19 @@ In the app: **Learn → Stage 2** (and the pink Stage 2 tile on Today).
    A session counts as a practice day.
 3. ✅ **Can-do check** on the Stage 2 screen: ticked automatically after three listening sessions in a row at
    "the gist" or better, plus your own tick for "I can tell a friend what happened yesterday".
-4. **Reading ladder** (next): African Storybook levels 1–5 → simple news → *Shaihu Umar* with the English beside it → *Magana Jari Ce*.
+4. ✅ **Reading ladder** (Stage 2 → Reading ladder), seven rungs; you can always look ahead, and every reading counts as a practice day:
+   1. *Picture stories, level 1* — 3 stories **inside the app**, offline: Hausa page by page, the English hidden until you've read it aloud,
+      "+ Keep a sentence" and 🎙 on every page. Pictures load from the internet (hidden on data saver).
+   2. *Picture stories, levels 2–3* — 3 more (a football match, a very tall man, Wangari Maathai).
+      These are the only Hausa stories on Storybooks Nigeria (Global Storybooks / African Storybook, CC BY 3.0, volunteer translations —
+      a few spelling slips). `node tools\fetch-storybooks.js` re-downloads them into `app/js/data/hausa-stories.js`.
+   3. *FSI dialogues, Units 11–30* + six Appendix conversations — a tick list with the page in the FSI book (printed page + 20 = PDF page). 10 to move on.
+   4. *More children's books* — African Storybook, StoryWeaver (outside the app; log 10).
+   5. *Short news* — BBC / DW Hausa, one headline + first paragraph a day (log 20).
+   6. *Shaihu Umar* — Hausa then the English translation (log 15 sessions).
+   7. *Magana Jari Ce* — the top; no finish line.
+
+   Originally planned as: African Storybook levels 1–5 → simple news → *Shaihu Umar* with the English beside it → *Magana Jari Ce*.
 5. **More FSI:** Units 11–30 have text but no surviving audio. We use them as reading, and you ask a friend to read the best lines.
 6. **More native clips** cut from FSI Units 4–9 (see [04-audio-sources.md](04-audio-sources.md)).
 

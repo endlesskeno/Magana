@@ -89,8 +89,7 @@ Started 2 Dec 2026 — details in [03-roadmap-advanced.md](03-roadmap-advanced.m
 
 - ✅ **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
 - ✅ **Listening routine** for BBC / DW / VOA / RFI Hausa clips: gist → listen and read → shadow → retell → keep 1–3 sentences.
-- **Reading ladder** (next) — African Storybook → simple news → *Shaihu Umar* → *Magana Jari Ce*.
-- **FSI Units 11–30** (text only) as reading practice.
+- ✅ **Reading ladder** — 6 picture stories inside the app → FSI Units 11–30 (text only, as reading) → African Storybook / StoryWeaver → short news → *Shaihu Umar* → *Magana Jari Ce*.
 
 ## Native audio: what we have and how gaps get filled
 

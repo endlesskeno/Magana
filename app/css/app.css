@@ -237,3 +237,10 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--ink); }
 .voices.mine li b { flex: none; }
 .mine-btns { display: flex; gap: 4px; }
 textarea { resize: vertical; font-size: 18px; }
+
+/* Reading ladder */
+.rung.here { outline: 2.5px solid var(--ink); }
+.rung .progress { margin: 10px 0 4px; }
+.story-img { display: block; width: 100%; border-radius: 22px; margin: 10px 0 0; background: var(--paper); }
+.story-ha { font: 500 26px/1.3 var(--sans); }
+.story-en { font: 400 20px/1.3 var(--serif); opacity: .75; margin-top: 10px; }

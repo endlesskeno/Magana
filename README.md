@@ -42,7 +42,8 @@ Then open http://localhost:5173 in a browser.
   have a native recording. 34 full recordings in Listen & Repeat. Check lessons with `node tools\check-lessons.js`.
 - **Stage 2 · Bridge** (Learn tab, and the pink tile on Today): *My sentences* — keep what you hear in real life, with
   its meaning and a friend's recording; it joins your daily reviews — and a 15-minute *listening routine* for
-  BBC / DW / VOA / RFI Hausa, with a log and the Stage 2 → 3 can-do check.
+  BBC / DW / VOA / RFI Hausa, with a log and the Stage 2 → 3 can-do check — and a seven-rung *reading ladder*
+  that starts with 6 open-licensed picture stories inside the app (`app/js/data/hausa-stories.js`, CC BY 3.0).
 - **The Matrix** (Learn tab): a conversation generator — who × when × verb, grown with places, times, "not" and questions,
   plus *Talk about you*. Every sentence comes from a hand-written table and only uses words you've met
   (`node tools\check-matrix.js`); a Hausa speaker can check each pattern and switch off any that isn't natural.

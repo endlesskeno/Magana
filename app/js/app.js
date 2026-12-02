@@ -54,6 +54,7 @@
     mine: [],            // Stage 2 · My sentences: [{ id, lang, ha, en, src, from, note, ok, at }]
     listenLog: [],       // Stage 2 · listening routine sessions: [{ at, src, title, min, gist, mined }]
     cando: {},           // can-do checks ticked: { 's2-yesterday': 'YYYY-MM-DD' }
+    read: { done: {}, log: [] }, // reading ladder: done { 'st:0087': date, 'fsi:11': date }, log [{ at, rung, title, min }]
   });
   let S = load();
   function load() {
@@ -1181,6 +1182,9 @@
     if (st2.screen === 'listen') return viewListen();
     if (st2.screen === 'routine') return viewRoutine();
     if (st2.screen === 'done') return viewRoutineDone();
+    if (st2.screen === 'ladder') return viewLadder();
+    if (st2.screen === 'rung') return viewRung();
+    if (st2.screen === 'story') return viewStory();
     const mine = myMine(), log = S.listenLog || [];
     const lastGist = log.filter((l) => l.gist != null).slice(-3);
     const gistOk = lastGist.length >= 3 && lastGist.every((l) => l.gist >= 2);
@@ -1201,8 +1205,9 @@
         <button class="btn small" id="s2Listen" type="button" style="margin-top:12px">Start listening →</button></div>
       <div class="card"><div class="prompt-label">3 · Keep the base fresh</div>
         <div class="small" style="margin-top:6px">Your daily session on Today still brings back the course sentences (and now yours). On busy days, the <a href="#" id="s2Mx">Matrix</a> is a 5-minute workout with everything you know.</div></div>
-      <div class="card"><div class="prompt-label">4 · Read a little</div>
-        <div class="small" style="margin-top:6px">Start with <a href="https://www.africanstorybook.org/" target="_blank" rel="noopener">African Storybook ↗</a>: choose Hausa, level 1, and read one short story out loud a day. Keep any sentence you like. (A proper reading ladder comes next.)</div></div>
+      <div class="tile sky"><div class="label">4 · Reading ladder</div>
+        <div style="margin-top:6px">Seven rungs from picture books to <i>Magana Jari Ce</i>. ${(() => { const r = ladderNow(); return r.need ? `You are on <b>${esc(r.title)}</b> — ${rungCount(r)} of ${r.need}.` : `You are at the top: <b>${esc(r.title)}</b>.`; })()}</div>
+        <button class="btn small" id="s2Read" type="button" style="margin-top:12px">Open the ladder →</button></div>
       <div class="card stack"><div class="prompt-label">Can-do check · Stage 2 → Stage 3</div>
         <div class="small">You are ready for Stage 3 (series, weekly conversations, writing) when both are true:</div>
         <div class="small">${gistOk ? '✅' : '⬜'} <b>You follow the gist of a news clip on the second listen.</b> ${lastGist.length ? `Your last ${lastGist.length}: ${lastGist.map((l) => GIST[l.gist].toLowerCase()).join(', ')}.` : 'The listening routine asks you after each session.'}${gistOk ? '' : ' (Three in a row at “the gist” or better.)'}</div>
@@ -1212,6 +1217,7 @@
     $('#s2Add').onclick = () => openStage2('add', { back: 'home' });
     $('#s2Mine').onclick = () => openStage2('mine');
     $('#s2Listen').onclick = () => openStage2('listen');
+    $('#s2Read').onclick = () => openStage2('ladder');
     $('#s2Mx').onclick = (e) => { e.preventDefault(); closeStage2(); openMatrix(); };
     $('#s2Yday').onchange = (e) => { S.cando = S.cando || {}; if (e.target.checked) S.cando['s2-yesterday'] = dayKey(); else delete S.cando['s2-yesterday']; save(); render(); };
   }
@@ -1256,7 +1262,8 @@
         ${m ? `<button class="btn ghost small" id="mDel" type="button" style="color:var(--warn)">Delete this sentence</button>` : ''}
       </div>`;
     const inRoutine = st2.routine && !st2.routine.logged;
-    $('#s2Back').onclick = () => { if (inRoutine) { st2.screen = 'routine'; render(); } else openStage2(st2.back || 'home'); };
+    const ret = st2.ret; // came from a story page: go back to the same page
+    $('#s2Back').onclick = () => { if (ret) { st2 = ret; render(); } else if (inRoutine) { st2.screen = 'routine'; render(); } else openStage2(st2.back || 'home'); };
     $('#mSave').onclick = () => {
       const ha = $('#mHa').value.trim().replace(/\s+/g, ' '), en = $('#mEn').value.trim();
       if (!ha || !en) { toast('Add both the Hausa and what it means.'); return; }
@@ -1267,7 +1274,7 @@
       if (m) Object.assign(m, rec);
       else { S.mine.push({ id: 'my-' + Date.now().toString(36), lang: S.lang, at: dayKey(), ...rec }); if (inRoutine) st2.routine.mined++; }
       save(); toast(m ? 'Saved.' : 'Kept. It will come up in your next session.');
-      if (inRoutine) { st2.screen = 'routine'; render(); } else openStage2(m ? 'mine' : (st2.back || 'mine'));
+      if (ret) { st2 = ret; render(); } else if (inRoutine) { st2.screen = 'routine'; render(); } else openStage2(m ? 'mine' : (st2.back || 'mine'));
     };
     const del = $('#mDel');
     if (del) del.onclick = () => {
@@ -1339,6 +1346,145 @@
         <div class="small" style="margin-top:6px">${wk} session${wk === 1 ? '' : 's'} this week. Practice day counted.</div>${dotsHtml()}</div>
       <button class="cta" id="rtDone" type="button">Back to Stage 2 <span>→</span></button>`;
     $('#rtDone').onclick = () => openStage2('home');
+  }
+
+  // ---------- STAGE 2 · READING LADDER ----------
+  // Rungs 1–2 are inside the app (open-licensed picture stories, Hausa with the English beside it, offline).
+  // Rung 3 is the FSI book already in the app. The rest are outside the app; Magana keeps the log.
+  const FSI_PDF = 'books/fsi-hausa-student-text.pdf', FSI_OFFSET = 20; // printed page + 20 = page in the PDF file
+  const FSI_UNITS = [[11, 'Not going', 113], [12, 'Finding someone', 122], [13, 'Going after something', 133], [14, 'You know?', 142],
+    [15, 'Going away to study', 154], [16, 'Medicine: expecting', 165], [17, 'Malingering?', 178], [18, 'Trying to collect', 186],
+    [19, 'Tree-cutting', 196], [20, 'Let’s go somewhere', 206], [21, 'Let’s go to the game', 213], [22, 'What colour do you want?', 220],
+    [23, 'Bikes for tikes', 236], [24, 'Get it for me', 251], [25, 'Around home', 265], [26, 'Chitchat', 275], [27, 'Save your money', 286],
+    [28, 'Foot in mouth', 294], [29, 'Orders around home', 301], [30, 'Asking around', 309],
+    ['A1', 'Conversation: at the office in the morning', 322], ['A2', 'Conversation: at the office', 324], ['A3', 'Conversation: about town', 328],
+    ['A4', 'Conversation: at the market', 332], ['A5', 'Conversation: inspecting a school', 336], ['A7', 'Conversation: a call on an emir', 344]];
+  const LADDER = [
+    { id: 'r1', title: 'Picture stories · level 1', kind: 'stories', items: ['0087', '0327', '0002'], need: 3,
+      how: 'Three tiny picture books, inside the app — they work offline. Read each page out loud first; only then peek at the English. Read every story twice: once to understand, once for speed.' },
+    { id: 'r2', title: 'Picture stories · levels 2–3', kind: 'stories', items: ['0234', '0001', '0110'], need: 3,
+      how: 'Longer stories: a football match, a very tall man, and Wangari Maathai who planted millions of trees. Same method. Keep any sentence you’d like to say yourself.' },
+    { id: 'r3', title: 'FSI dialogues · Units 11–30', kind: 'fsi', need: 10,
+      how: 'The FSI book (already in the app) has short dialogues for Units 11–30 — they have no surviving audio, so they become reading. Read the “Basic Sentences” with the English covered, then check. The book writes tone marks (à, â) and long vowels (ā) that normal Hausa spelling leaves out — and it is 1960s Kano Hausa, so a few words are old-fashioned. Ask a friend to read the best lines and keep them.' },
+    { id: 'r4', title: 'More children’s books', kind: 'log', need: 10, unit: 'book',
+      links: [['African Storybook', 'https://www.africanstorybook.org/', 'Choose the language Hausa, then level 1–3.'], ['StoryWeaver', 'https://storyweaver.org.in/en/stories?language=Hausa', 'Free picture books in Hausa.']],
+      how: 'Ten more picture books from the free libraries. Read out loud; keep a sentence from each.' },
+    { id: 'r5', title: 'Short news', kind: 'log', need: 20, unit: 'article',
+      links: [['BBC News Hausa', 'https://www.bbc.com/hausa', ''], ['DW Hausa', 'https://www.dw.com/ha/', '']],
+      how: 'One short article a day: the headline and the first paragraph. Guess first, then check unknown words. News Hausa repeats the same words a lot — after twenty articles you’ll recognise most of them.' },
+    { id: 'r6', title: 'Shaihu Umar', kind: 'log', need: 15, unit: 'reading session',
+      how: 'A short historical novel by Abubakar Tafawa Balewa. An English translation exists, so read a page in Hausa first, then the same page in English. Buy it in a bookshop or the market, or borrow it from a library.' },
+    { id: 'r7', title: 'Magana Jari Ce', kind: 'log', need: 0, unit: 'reading session',
+      how: 'The classic of Hausa literature, by Abubakar Imam — this app’s name comes from it. Read a story, then retell it out loud to a friend. This is the top of the ladder: there is no finish line here.' },
+  ];
+  const READ = () => { S.read = S.read || { done: {}, log: [] }; return S.read; };
+  const storyById = (id) => ((window.STORIES || {})[S.lang] || []).find((s) => s.id === id);
+  function rungCount(r) {
+    const R = READ();
+    if (r.kind === 'stories') return r.items.filter((id) => R.done['st:' + id]).length;
+    if (r.kind === 'fsi') return Object.keys(R.done).filter((k) => k.startsWith('fsi:')).length;
+    return R.log.filter((l) => l.rung === r.id).length;
+  }
+  const ladderNow = () => LADDER.find((r) => !r.need || rungCount(r) < r.need);
+  function logReading(rung, title, min) {
+    READ().log.push({ at: dayKey(), rung, title: title || '', min: min || 0 });
+    logDay(S.lang, { min: min || 10, n: 0, mode: 'read' });
+  }
+  function viewLadder() {
+    const now = ladderNow();
+    view().innerHTML = `
+      <button class="btn small ghost" id="s2Back" type="button">← Stage 2</button>
+      <h1>Reading ladder</h1>
+      <div class="small muted">Read out loud — it trains your mouth and your eyes at once. Climb at your own pace; you can always look ahead. Every reading counts as a practice day.</div>
+      ${LADDER.map((r, i) => {
+        const n = rungCount(r), done = r.need && n >= r.need, here = r === now;
+        return `<button class="card src-pick rung ${here ? 'here' : ''}" type="button" data-rung="${r.id}">
+          <div class="row spread"><b>${i + 1} · ${esc(r.title)}</b><span class="small">${done ? '✓' : here ? 'you are here' : ''}</span></div>
+          ${r.need ? `<div class="progress"><i style="width:${Math.min(100, Math.round((n / r.need) * 100))}%"></i></div><div class="small muted">${n} of ${r.need}</div>` : `<div class="small muted">${n} reading session${n === 1 ? '' : 's'} so far</div>`}</button>`;
+      }).join('')}
+      <div class="small muted" style="margin:12px 4px">Stories in rungs 1–2: Storybooks Nigeria / African Storybook, CC BY 3.0, translated into Hausa by volunteers.</div>`;
+    $('#s2Back').onclick = () => openStage2('home');
+    $$('[data-rung]').forEach((b) => b.onclick = () => openStage2('rung', { rung: b.dataset.rung }));
+  }
+  function viewRung() {
+    const r = LADDER.find((x) => x.id === st2.rung), R = READ(), n = rungCount(r);
+    let body = '';
+    if (r.kind === 'stories') {
+      body = r.items.map((id) => { const s = storyById(id); if (!s) return '';
+        return `<button class="card src-pick" type="button" data-story="${id}"><div class="row spread"><b>${esc(s.title)}</b><span>${R.done['st:' + id] ? '✓ read' : ''}</span></div>
+          <div class="small muted">${esc(s.titleEn)} · level ${s.level} · ${s.pages.length} pages</div></button>`; }).join('');
+    } else if (r.kind === 'fsi') {
+      body = `<div class="card"><div class="small">The book is in the app: <a href="${FSI_PDF}" target="_blank" rel="noopener">open the FSI Hausa book ↗</a> (9.6 MB — download it once on Wi-Fi). Page numbers below are the ones printed in the book; your PDF viewer’s page counter is 20 higher.</div></div>
+        <ul class="voices">${FSI_UNITS.map(([u, t, p]) => { const k = 'fsi:' + u, on = !!R.done[k];
+          return `<li><label class="row" style="gap:10px;flex:1"><input type="checkbox" data-fsi="${u}" ${on ? 'checked' : ''}><span class="small"><b>${typeof u === 'number' ? 'Unit ' + u : 'Appendix'}</b> · ${esc(t)}<br><span class="muted">book page ${p} · PDF page ${p + FSI_OFFSET}</span></span></label>
+            <a class="btn small ghost" href="${FSI_PDF}#page=${p + FSI_OFFSET}" target="_blank" rel="noopener">Open</a></li>`; }).join('')}</ul>`;
+    } else {
+      const mine = R.log.filter((l) => l.rung === r.id).slice(-8).reverse();
+      body = `${(r.links || []).map(([name, url, tip]) => `<a class="card src-pick" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(name)} ↗</b>${tip ? `<div class="small muted">${esc(tip)}</div>` : ''}</a>`).join('')}
+        <div class="card stack"><label class="field" style="margin:0"><span>What did you read? (optional)</span><input type="text" id="rdTitle" placeholder="${r.id === 'r5' ? 'e.g. the headline' : 'e.g. the title'}"></label>
+          <button class="btn primary" id="rdLog" type="button">✓ I read one ${esc(r.unit)}</button></div>
+        ${mine.length ? `<div class="card"><div class="prompt-label">Logged</div><ul class="voices">${mine.map((l) => `<li><span class="small" style="flex:1">${esc(l.title || r.unit)} <span class="muted">· ${esc(l.at)}</span></span></li>`).join('')}</ul></div>` : ''}`;
+    }
+    view().innerHTML = `
+      <button class="btn small ghost" id="s2Back" type="button">← Reading ladder</button>
+      <h1>${esc(r.title)}</h1>
+      <div class="small">${esc(r.how)}</div>
+      ${r.need ? `<div class="progress" style="margin-top:12px"><i style="width:${Math.min(100, Math.round((n / r.need) * 100))}%"></i></div><div class="small muted">${n} of ${r.need}${n >= r.need ? ' — rung done ✓, on to the next one' : ''}</div>` : ''}
+      <button class="btn small" id="rdKeep" type="button" style="margin:10px 0">+ Keep a sentence you read</button>
+      ${body}`;
+    $('#s2Back').onclick = () => openStage2('ladder');
+    $('#rdKeep').onclick = () => openStage2('add', { ret: { ...st2 }, prefill: { src: 'book', from: r.title } });
+    $$('[data-story]').forEach((b) => b.onclick = () => openStage2('story', { story: b.dataset.story, rung: r.id, page: -1, t0: Date.now() }));
+    $$('[data-fsi]').forEach((b) => b.onchange = () => {
+      const k = 'fsi:' + b.dataset.fsi;
+      if (b.checked) { R.done[k] = dayKey(); logReading('r3', 'FSI ' + b.dataset.fsi, 10); toast('Logged. Practice day counted.'); } else delete R.done[k];
+      save(); render();
+    });
+    const lg = $('#rdLog');
+    if (lg) lg.onclick = () => { logReading(r.id, $('#rdTitle').value.trim(), 10); save(); toast('Logged. Practice day counted.'); render(); };
+  }
+  function viewStory() {
+    const s = storyById(st2.story), p = st2.page, R = READ();
+    const showPics = !saverActive();
+    let body;
+    if (p < 0) {
+      body = `<div class="tile lime"><div class="label">Level ${s.level} · ${s.pages.length} pages</div>
+          <h1 style="margin:8px 0 4px">${esc(s.title)}</h1><div class="hand">${esc(s.titleEn)}</div>
+          <div class="small" style="margin-top:12px">Written by ${esc(s.author)} · illustrated by ${esc(s.illustrator)} · Hausa translation by ${esc(s.translator)}.<br>
+          From the <a href="https://www.africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> via <a href="${esc(s.url)}" target="_blank" rel="noopener">Storybooks Nigeria</a> · CC BY 3.0.</div></div>
+        <div class="small muted" style="margin:10px 4px">How to read: say each page out loud before you look at the English. The translations were made by volunteers, so you may meet a small spelling slip — and the English is the original, so it doesn’t always match word for word.${showPics ? '' : ' Pictures are hidden while data saver is on.'}</div>
+        <button class="cta" id="stNext" type="button">Start reading <span>→</span></button>`;
+    } else {
+      const pg = s.pages[p], last = p === s.pages.length - 1;
+      const au = audioFor({ ha: pg.ha });
+      body = `${showPics && pg.img ? `<img class="story-img" src="${esc(pg.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        <div class="card"><div class="story-ha">${esc(pg.ha)}</div>
+          ${au ? `<button class="btn small ghost" id="stPlay" type="button" style="margin-top:8px">▶ ${esc(au.credit)}</button>` : ''}
+          ${st2.showEn ? `<div class="story-en">${esc(pg.en)}</div>` : `<button class="lazy hand" id="stEn" type="button" style="text-align:left;padding-left:0">show the English (read it aloud first)</button>`}
+          <div class="row wrap" style="gap:12px;margin-top:6px"><button class="flag" id="stKeep" type="button" style="color:var(--ink)">+ Keep a sentence</button>
+            <button class="flag" id="stRec" type="button" style="color:var(--ink)">🎙 ${au ? 'Record again' : 'Record a friend'}</button></div></div>
+        <div class="row" style="gap:8px"><button class="btn ghost" id="stPrev" type="button" style="flex:1">← Back</button>
+          <button class="cta" id="stNext" type="button" style="flex:2;margin-top:0">${last ? (R.done['st:' + s.id] ? 'Finish' : 'Finish · mark as read') : 'Next page'} <span>→</span></button></div>`;
+    }
+    view().innerHTML = `<div class="runner"><div class="runner-head"><button class="x" id="stX" type="button" aria-label="Close the story">✕</button>
+      <div class="bar"><i style="width:${Math.round(((p + 1) / s.pages.length) * 100)}%"></i></div><span class="count-label">${p < 0 ? 'cover' : `${p + 1} / ${s.pages.length}`}</span></div>${body}</div>`;
+    $('#stX').onclick = () => openStage2('rung', { rung: st2.rung });
+    $('#stNext').onclick = () => {
+      if (p < s.pages.length - 1) { st2.page++; st2.showEn = false; render(); scrollTo(0, 0); return; }
+      const first = !R.done['st:' + s.id];
+      if (first) R.done['st:' + s.id] = dayKey();
+      logReading(st2.rung, s.title, Math.max(1, Math.round((Date.now() - st2.t0) / 60000))); save();
+      toast(first ? 'Story read — practice day counted. Read it once more tomorrow, faster.' : 'Read again — practice day counted.', 4000);
+      openStage2('rung', { rung: st2.rung });
+    };
+    if (p >= 0) {
+      const pg = s.pages[p];
+      $('#stPrev').onclick = () => { st2.page--; st2.showEn = false; render(); scrollTo(0, 0); };
+      const en = $('#stEn'); if (en) en.onclick = () => { st2.showEn = true; render(); };
+      const au = audioFor({ ha: pg.ha }); const pl = $('#stPlay'); if (pl) pl.onclick = () => playClip(au, pl);
+      $('#stKeep').onclick = () => openStage2('add', { ret: { ...st2 }, prefill: { ha: pg.ha, en: pg.en, src: 'book', from: s.title } });
+      $('#stRec').onclick = () => openRecorder([{ id: `st-${s.id}-${p}`, ha: pg.ha, en: pg.en, unitName: s.title }], true);
+    }
   }
 
   // ---------- LISTEN & REPEAT PLAYER ----------
