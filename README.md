@@ -37,7 +37,7 @@ Then open http://localhost:5173 in a browser.
 
 ## Status (2 Dec 2026)
 
-- Hausa: 11 units (0–10) + Review 1, built "meet it first": 254 New cards + 324 practice steps (build + listen); 205 of 578 steps
+- Hausa: 12 units (0–11) + Review 1, built "meet it first": 280 New cards + 365 practice steps (build + listen); 221 of 645 steps
   have a native recording. 34 full recordings in Listen & Repeat. Check lessons with `node tools\check-lessons.js`.
 - French: Language Transfer tracker (next: track 19) and the Culture library.
 - Arabic: Culture library only (Phase 3).

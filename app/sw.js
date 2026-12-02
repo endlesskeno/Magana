@@ -1,7 +1,7 @@
 /* Magana service worker: makes the app work offline.
    - App files: served from cache, refreshed in the background when online.
    - Audio: only what you downloaded (Learn tab) is served offline; supports seeking (Range requests). */
-const SHELL_CACHE = 'magana-shell-v13';
+const SHELL_CACHE = 'magana-shell-v14';
 const AUDIO_CACHE = 'magana-audio';
 const FONT_CACHE = 'magana-fonts';
 const SHELL = [

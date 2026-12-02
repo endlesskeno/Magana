@@ -66,6 +66,72 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
  },
  {
+  "file": "food-kaza.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Kaza.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-shinkafa.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Shinkafa.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Sadauki11\" title=\"User:Sadauki11\">Sadauki11</a>"
+ },
+ {
+  "file": "food-masara.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Masara.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-mangwaro.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Mangwaro.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-lemu.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Lemu.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-kubewa.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Kubewa.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-tattasai.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tattasai.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Sadauki11\" title=\"User:Sadauki11\">Sadauki11</a>"
+ },
+ {
+  "file": "food-awara.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Awara.wav",
+  "license": "CC0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
+  "file": "food-gero.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:Gero_Pronouncing.wav",
+  "license": "CC0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Gwanki\" title=\"User:Gwanki\">Gwanki</a>"
+ },
+ {
+  "file": "food-kuka.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Kuka.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "food-koshi.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Koshi.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -320,6 +386,12 @@
  {
   "file": "dir-hanu-n-dama.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q14565199(hau)-Mndetatsin-hanu_n_dama(Droite).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "food-ruwan-yayan-itace.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q20932605(hau)-Mndetatsin-ruwan%27_ya%27yan_itace(le_jus_de_fruit).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }

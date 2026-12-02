@@ -36,6 +36,7 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | R1 | Maimaitawa — Review 1 | no new words: 12 "What does this mean?" listening cards, one verb in all six forms, mixed sentences, a visit to a friend | all 12 listening cards are real recordings |
 | 9 | Hagu, dama — getting around Abuja | left/right, *ka juya*, *kai tsaye*, *ka tsaya nan*, *zan sauka nan*, *a hankali*, places (asibiti, banki, tasha, ofis, masallaci, coci, makaranta), *nawa ne zuwa…?*, *mu je*, *gaban / bayan / kusa da*, *ina nan zuwa*, a full keke ride | hannun hagu, hannun dama, ofis + listening cards |
 | 10 | Iyali — family and people | uba, uwa, ɗan'uwa, 'yar'uwa, miji, mata, ɗa, 'ya, aboki/abokiya; the endings *-na / -nka / -nki / -nsa / -nta / -nmu / -nsu* (and *-ta / -r-* on feminine words); *wannan … ne / ce*; *ka yi aure?*; *shekarunka nawa?*; *a gaida gida* → *za su ji* | inna, saurayi, budurwa, malami, dalibi, goggo (Hausa Wikipedia volunteers, CC0 / CC BY-SA) + 4 listening cards |
+| 11 | Abinci — food | *ina jin yunwa / ƙishirwa*, *na ƙoshi*; tuwo, miya and the "of" ending (*tuwon masara*, *miyar kuka*); tsire, awara, masa, fura da nono, kunu, fruit; *yana da daɗi*; yaji, gishiri; *ka kawo min*; *mai shayi*; *abincin safe / rana / dare*; *Bismillah*; a full meal at a buka | ƙoshi, masara, kuka, kubewa, kaza, awara, gero, lemu, mangwaro, tattasai, shinkafa, fruit juice + 4 listening cards |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
@@ -43,7 +44,6 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 11 | **Abinci — food** | Common dishes, ordering, "it's delicious", "I'm full". |
 | 12 | **Yaya yake? — describing** | Big/small, good/bad, new/old, hot/cold; masculine and feminine. |
 | — | **Review 2** | |
 | 13 | **Ƙarfe nawa? — time and routine** | Telling the time, days, *every day I…* (habitual *nakan*). |

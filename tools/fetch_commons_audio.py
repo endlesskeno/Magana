@@ -33,6 +33,14 @@ for n in ["hanu n hagu", "hanu n dama"]:
 FILES.update({"fam-inna.wav": "File:Inna (mahaifiya).wav", "fam-goggo.ogg": "File:Goggo.ogg",
               "fam-saurayi.ogg": "File:Saurayi.ogg", "fam-budurwa.ogg": "File:Budurwa.ogg",
               "fam-malami.ogg": "File:Malami.ogg", "fam-dalibi.ogg": "File:Dalibi.ogg"})
+# Unit 11 — food (Hausa Wikipedia community uploads + the Goethe-Institut speaker)
+FILES.update({"food-kaza.ogg": "File:Ha Kaza.ogg", "food-shinkafa.ogg": "File:Ha Shinkafa.ogg",
+              "food-masara.ogg": "File:Ha Masara.ogg", "food-mangwaro.ogg": "File:Ha Mangwaro.ogg",
+              "food-lemu.ogg": "File:Ha Lemu.ogg", "food-kubewa.ogg": "File:Ha Kubewa.ogg",
+              "food-tattasai.ogg": "File:Tattasai.ogg", "food-awara.wav": "File:Awara.wav",
+              "food-gero.wav": "File:Gero Pronouncing.wav", "food-kuka.ogg": "File:Ha Kuka.ogg",
+              "food-koshi.ogg": "File:Ha Koshi.ogg"})
+SEARCH["food-ruwan-yayan-itace.wav"] = "Mndetatsin-ruwan' ya'yan itace("
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
