@@ -34,25 +34,35 @@ Nobody has hand-checked the clips by ear yet — they were found automatically:
 
 1. The FSI book is scanned images. `tools/Render-PdfPages.ps1` turns pages into pictures (using Windows' built-in PDF engine) so the
    "Basic Sentences" of each unit can be read and listed in order.
-2. The recording is split wherever there is a pause longer than 0.9 s (loudness above 3% of the range counts as speech).
+2. The recording is split wherever there is a pause (0.9 s at first; 0.2 s for Units 4, 5 and 7, whose items follow each other more quickly).
+   Loudness above 3% of the range counts as speech.
 3. FSI recordings follow the book exactly: a short announcement, then **every word and sentence spoken twice** with a pause to repeat.
    So the pieces come in pairs of nearly equal length, in book order. Long pairs line up with full sentences, short pairs with single words.
    If the pair pattern doesn't hold, the unit is skipped rather than guessed.
+   **Extra checks (Units 4–8, Dec 2026):** the two takes of each pair are compared by sound (time-warped spectrum distance):
+   a real pair scores about 1.6–3, two different items 3.5–8. And each build-up word is searched for inside its full sentence:
+   it has to turn up in the right place (*badi* at the end of *Ku nawa za ku Ingila badi?*, *ka zo* at the start of
+   *Ka zo da saƙon…*). Finally every cut file is compared with the original stretch of tape.
 4. The clip's start/end times go into `app/js/data/hausa.js` as `audio: F2(21.76, 22.86)` (unit 2, seconds).
 5. `node tools\cut-clips.js` copies each clip out of the full recording into its own small file in `app/audio/ha/clips/`
    (MP3 frames are copied as they are, no re-encoding). Run it after adding or changing a clip. A phone then downloads
-   a 3–10 KB file instead of seeking inside a 6–27 MB recording, which stalled on slow mobile data. All 112 clips together are under 600 KB.
+   a 3–10 KB file instead of seeking inside a 6–27 MB recording, which stalled on slow mobile data. All 126 clips together are about 635 KB.
 
 | FSI unit | Book pages | Pattern | Used in Magana |
 |---|---|---|---|
 | 1 Greetings | 1–2 | clean pairs | Unit 0 (10 clips) |
 | 2 Any news? | 14–15 | clean pairs | Units 2–3 |
 | 3 Directions | 23–24 | clean pairs | Units 0, 2, 3 |
+| 4 *Ina kwana Shehu?* | 32–34 | clean pairs at a 0.2 s split: all 40 items, in order | Units 4, 13, 16 (*ya zo, ta zo, sun zo, ƙarfe, saƙo*) |
+| 5 *Ku nawa za ku Ingila?* | 45–47 | clean pairs at a 0.2 s split | Units 3, 5, 7, 8, 12 (*yanzu, za ku, nawa, kyau, sabo*) |
+| 6 Inquiries | 58–59 | clean pairs | Units 2, 4, 10 (*Barka da asuba, tukuna, uwa, 'ya, uwarta…*) |
+| 7 More inquiries | 71–72 | pairs are clean, but their lengths don't fit the book after *yauwa* | Unit 0 (sannu, Sannu da aiki, yauwa) only — the rest not guessed |
+| 8 *Zan zo gidanka gobe* | 83–84 | pairs, with a short marker sound between some | Units 0, 1, 3, 5, 14, 15 |
+| 9 *Za ku je gaida sarki?* | 94–95 | clean pairs | Unit 6 (the negative future) |
 | 10 Go to market | 103–104 | clean pairs | Units 2–3 |
-| 6 Inquiries | 58 | clean pairs | Unit 2 (Barka da asuba) |
-| 7 More inquiries | 71 | clean pairs at the start | Unit 0 (sannu, Sannu da aiki, yauwa) |
-| 4, 9 | 32, 94 | pattern doesn't hold | skipped — not guessed |
-| 5, 8 | 45, 83 | not yet checked | later units (questions, future) |
+
+Left out on purpose: *Ka zo?* (the lesson asks it; the tape says it as a statement), *mata* (Unit 8, ambiguous),
+and *komai, taro, Ba ka zo ba?* (Unit 7, unconfirmed).
 
 The single-word "build-up" recordings in each FSI unit are what the **New cards** play.
 
@@ -63,6 +73,7 @@ phrase by phrase even where sentences haven't been matched.
 
 ## Adding more native audio later
 
-- **FSI Units 4–9:** same method as above — read the Basic Sentences pages, check the pair pattern, add clips.
+- **FSI Units 1–10** have now been matched against every lesson step without audio (2 Dec 2026). New lessons can be matched the
+  same way: read the Basic Sentences pages, check the pair pattern, add clips. Units 11–30 have no surviving audio.
 - **Your friends' recordings:** Progress → *Record a friend* — a Hausa speaker records the lines that have no native recording, on your phone (see `docs/05-hausa-course-plan.md`). They play in lessons marked 🎙.
 - **Peace Corps lessons** have an English narrator mixed in, so they work best in the Listen & Repeat player rather than as sentence clips.
