@@ -29,6 +29,10 @@ FILES["food-kosai.wav"] = "File:Kosai pronouncing.wav"
 # Unit 9 — getting around (same speaker)
 for n in ["hanu n hagu", "hanu n dama"]:
     SEARCH["dir-" + n.replace(" ", "-") + ".wav"] = f"Mndetatsin-{n}("
+# Unit 10 — family and people (Hausa Wikipedia community uploads)
+FILES.update({"fam-inna.wav": "File:Inna (mahaifiya).wav", "fam-goggo.ogg": "File:Goggo.ogg",
+              "fam-saurayi.ogg": "File:Saurayi.ogg", "fam-budurwa.ogg": "File:Budurwa.ogg",
+              "fam-malami.ogg": "File:Malami.ogg", "fam-dalibi.ogg": "File:Dalibi.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

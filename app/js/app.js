@@ -101,6 +101,9 @@
   }
   // graded practice steps: 'say' (English → build the Hausa) and 'hear' (Hausa → work out the meaning)
   const isPractice = (s) => s.t === 'say' || s.t === 'hear';
+  // Unit number from its id (u10 → 10, r1 → R1), so review units don't shift the numbering
+  const unitNum = (u) => (u.review ? 'R' : '') + String(u.id).replace(/^\D+/, '');
+  const unitLabel = (u) => (u.review ? 'Review ' : 'Unit ') + String(u.id).replace(/^\D+/, '');
   const sayItems = (lang = S.lang) => flat(lang).filter(isPractice);
   const deckKey = (id, lang = S.lang) => `${lang}:${id}`;
   function dueReviews(lang = S.lang) {
@@ -285,7 +288,7 @@
     view().innerHTML = `
       ${statusCard()}
       <div class="tile lime hero" style="margin-top:14px">
-        <div><span class="pill">${finished ? 'Course complete · for now' : `Unit ${cur.ui} · ${esc(unit.short || unit.title)}`}</span></div>
+        <div><span class="pill">${finished ? 'Course complete · for now' : `${unitLabel(unit)} · ${esc(unit.short || unit.title)}`}</span></div>
         <div class="headline ${headline.length > 9 ? 'long' : ''}">${headline.split(' ').map(esc).join('<br>')}</div>
         <div class="hero-foot"><span class="serif">${esc(finished ? '“Wonderful.”' : (unit.tagline || ''))}</span>
           <span class="label">${finished ? 'more units coming' : `${left} left in unit`} · ${due} to review</span></div>
@@ -539,7 +542,7 @@
       const done = Math.max(0, Math.min(u.steps.length, pos - start));
       const pct = Math.round((done / u.steps.length) * 100);
       const audio = unitAudio(u);
-      return `<div class="card"><div class="unit"><div class="num">${ui}</div><div style="flex:1">
+      return `<div class="card"><div class="unit"><div class="num">${unitNum(u)}</div><div style="flex:1">
         <h3>${esc(u.title)}</h3><div class="small muted">${esc(u.goal)}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <div class="row wrap small" style="margin-top:8px;gap:6px">

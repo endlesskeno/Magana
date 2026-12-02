@@ -35,6 +35,7 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 | 8 | A kasuwa — at the market | food words, *akwai…?*, *ba ni … guda …*, kilo and half, *yana da kyau*, *ka ƙara min kaɗan*, *ga kuɗin*, and a full shop conversation | 11 food words (kifi, naman sa, kwai, wake, kosai, doya, rogo, dankali, ayaba, kayan lambu, ruwan lemo) |
 | R1 | Maimaitawa — Review 1 | no new words: 12 "What does this mean?" listening cards, one verb in all six forms, mixed sentences, a visit to a friend | all 12 listening cards are real recordings |
 | 9 | Hagu, dama — getting around Abuja | left/right, *ka juya*, *kai tsaye*, *ka tsaya nan*, *zan sauka nan*, *a hankali*, places (asibiti, banki, tasha, ofis, masallaci, coci, makaranta), *nawa ne zuwa…?*, *mu je*, *gaban / bayan / kusa da*, *ina nan zuwa*, a full keke ride | hannun hagu, hannun dama, ofis + listening cards |
+| 10 | Iyali — family and people | uba, uwa, ɗan'uwa, 'yar'uwa, miji, mata, ɗa, 'ya, aboki/abokiya; the endings *-na / -nka / -nki / -nsa / -nta / -nmu / -nsu* (and *-ta / -r-* on feminine words); *wannan … ne / ce*; *ka yi aure?*; *shekarunka nawa?*; *a gaida gida* → *za su ji* | inna, saurayi, budurwa, malami, dalibi, goggo (Hausa Wikipedia volunteers, CC0 / CC BY-SA) + 4 listening cards |
 
 **"What does this mean?" cards** (since Review 1): real Hausa first — you say the meaning, then check. They train listening, the skill you need when people talk back. Later units will use them too.
 
@@ -42,7 +43,6 @@ It fails if any "How would you say…?" asks for a word that no New card has int
 
 | Unit | Title | The core idea |
 |---|---|---|
-| 10 | **Iyali — family and people** | Mother, father, brother, sister, wife, husband; *my / your / his / her* endings. |
 | 11 | **Abinci — food** | Common dishes, ordering, "it's delicious", "I'm full". |
 | 12 | **Yaya yake? — describing** | Big/small, good/bad, new/old, hot/cold; masculine and feminine. |
 | — | **Review 2** | |

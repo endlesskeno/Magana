@@ -10,6 +10,7 @@
 | **Lingua Libre / Goethe-Institut Cameroon** (on Wikimedia Commons) | 34 recordings: sannu, barka dai ina kwana, na gode, sai gobe, ruwa, litini, jumma'a, yaya dai, the numbers 1–10, 11, 12, 15, 20–90, 21, 100, 200, 1000, and "lissafin don allah" | `app/audio/ha/commons/*.wav` | CC BY-SA 4.0 — credit shown in the app under each clip; details in `CREDITS.json` |
 | **Lingua Libre / Goethe-Institut Cameroon** — market words | kifi, naman sa, kwai, wake, dooya, rogo, dankali, ayaba, kayan lambu, ruwan lemo | `app/audio/ha/commons/food-*.wav` | CC BY-SA 4.0 |
 | **Wikimedia Commons** by Gwanki | gida (CC0), kosai (CC BY-SA 4.0) | `app/audio/ha/commons/gida.wav`, `food-kosai.wav` | as listed |
+| **Wikimedia Commons**, Hausa Wikipedia volunteers (Unit 10) | inna — Gwanki (CC0); goggo — Bembety (CC0); saurayi — Sadauki11; budurwa, malami, dalibi — Captain1044 (CC BY-SA 4.0) | `app/audio/ha/commons/fam-*.wav / .ogg` | as listed |
 
 FSI and Peace Corps were downloaded 29 Nov 2026 from fsi-language-courses.org (originals untouched in `sources/`).
 The Commons files were downloaded 1 Dec 2026 with `tools/fetch_commons_audio.py`, which also writes the credits.
