@@ -54,6 +54,11 @@ FILES.update({"time-minti.ogg": "File:Minti.ogg", "time-awa.wav": "File:Awa (lok
 # Unit 14 — questions (+ kira, kept for Unit 16)
 SEARCH["q-wane-ne.wav"] = "Mndetatsin-wane ne("
 FILES.update({"q-gaskiya.ogg": "File:Gaskiya.ogg", "q-kira.ogg": "File:Kiraa.ogg"})
+# Unit 15 — health and feelings (Goethe-Institut speaker + Hausa Wikipedia / Lingua Libre volunteers)
+SEARCH["hl-zazzabi.wav"] = "Mndetatsin-zazzabi("
+SEARCH["hl-wuyansa-zafi.wav"] = "Mndetatsin-wuyansa zafi("
+FILES.update({"hl-kai.wav": "File:LL-Q56475 (hau)-HausaDictionary-kai.wav", "hl-kunne.ogg": "File:Ha Kunne.ogg",
+              "hl-kafada.ogg": "File:Ha Kafada.ogg"})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)

@@ -204,6 +204,24 @@
   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Captain1044\" title=\"User:Captain1044\">Captain1044</a>"
  },
  {
+  "file": "hl-kai.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q56475_(hau)-HausaDictionary-kai.wav",
+  "license": "CC BY-SA 4.0",
+  "author": "<ul><li>Speaker: <a href=\"//lingualibre.org/wiki/Q418034\" class=\"extiw\" title=\"lingualibre:Q418034\">HausaDictionary</a></li>\n<li>Recorder: <a href=\"//commons.wikimedia.org/wiki/User:HausaDictionary\" title=\"User:HausaDictionary\">HausaDictionary</a></li></ul>"
+ },
+ {
+  "file": "hl-kunne.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Kunne.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Bajoga2021\" title=\"User:Bajoga2021\">Bajoga2021</a>"
+ },
+ {
+  "file": "hl-kafada.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Kafada.ogg",
+  "license": "CC BY-SA 4.0",
+  "author": "<a href=\"//commons.wikimedia.org/wiki/User:Abubakr1111\" title=\"User:Abubakr1111\">Abubakr1111</a>"
+ },
+ {
   "file": "na-gode.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q2728730(hau)-Mndetatsin-na_gode(Merci).wav",
   "license": "CC BY-SA 4.0",
@@ -530,6 +548,18 @@
  {
   "file": "q-wane-ne.wav",
   "source": "https://commons.wikimedia.org/wiki/File:LL-Q398491(hau)-Mndetatsin-wane_ne(Qui_est-ce).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "hl-zazzabi.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q38933(hau)-Mndetatsin-zazzabi(la_fi%C3%A8vre).wav",
+  "license": "CC BY-SA 4.0",
+  "author": "Goethe-Institut Cameroon"
+ },
+ {
+  "file": "hl-wuyansa-zafi.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q3567802(hau)-Mndetatsin-wuyansa_zafi(douleur_au_cou).wav",
   "license": "CC BY-SA 4.0",
   "author": "Goethe-Institut Cameroon"
  }
