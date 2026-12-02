@@ -12,6 +12,7 @@ and a consistency system designed for lazy days. No accounts, no servers, no API
 |---|---|
 | `app/` | **The app itself.** This whole folder is what gets uploaded to put Magana on your phone. |
 | `app/js/data/hausa.js` | The Hausa lessons (units, sentences, missions, which audio clip goes with which sentence). |
+| `app/js/data/hausa-matrix.js` | The Matrix: every verb's forms written out by hand, and the rules that build sentences from them. |
 | `app/js/data/media.js` | The Culture library: podcasts, series, music and books for every language and level. |
 | `app/js/data/audio-library.js` | The list of native recordings in the Listen & Repeat player. |
 | `app/audio/ha/` | Native Hausa recordings: FSI Basic Course (10 units) and Peace Corps (24 lessons). |
@@ -39,6 +40,9 @@ Then open http://localhost:5173 in a browser.
 
 - Hausa: Phase 1 complete: 17 units (0–16) + Reviews 1–3, built "meet it first": 367 New cards + 617 practice steps (build + listen); 312 of 984 steps
   have a native recording. 34 full recordings in Listen & Repeat. Check lessons with `node tools\check-lessons.js`.
+- **The Matrix** (Learn tab): a conversation generator — who × when × verb, grown with places, times, "not" and questions,
+  plus *Talk about you*. Every sentence comes from a hand-written table and only uses words you've met
+  (`node tools\check-matrix.js`); a Hausa speaker can check each pattern and switch off any that isn't natural.
 - **Record a friend** (Progress tab): a Hausa speaker records the lines that have no native recording, on your phone; their voice then plays in lessons (offline too). Back up the recordings in Settings.
 - French: Language Transfer tracker (next: track 19) and the Culture library.
 - Arabic: Culture library only (Phase 3).

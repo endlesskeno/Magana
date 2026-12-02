@@ -206,3 +206,26 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--ink); }
 .voices li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
 .voices li b { flex: 1; }
 .voices .btn.small { padding: 6px 10px; }
+
+/* The Matrix */
+.mx-grid { display: grid; grid-template-columns: 58px repeat(4, 1fr); gap: 5px; margin-top: 10px; }
+.mx-grid .h { font: 500 9.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .65; text-align: center; align-self: end; padding-bottom: 2px; }
+.mx-grid .p { font: 600 13px/1.05 var(--sans); align-self: center; }
+.mx-grid .p small { display: block; font: 500 9.5px/1.2 var(--mono); opacity: .6; }
+.mx-cell { border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); min-height: 40px; padding: 8px 2px; font: 600 13px/1 var(--sans); }
+.mx-cell.on { background: var(--ink); color: var(--lime); }
+.mx-cell:disabled { opacity: .35; }
+.mx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mx-chips .chip { font-size: 11px; padding: 8px 12px; color: var(--ink); }
+.mx-chips .chip.on { background: var(--ink); color: var(--bg); }
+.mxp.lw { color: var(--lime); }
+.mxp.verb { color: var(--sky); }
+.mxp.obj { color: var(--pink); }
+.mxp.time { color: var(--mint); }
+.mxp.q { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.tile .mxp { color: inherit; }
+.mx-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 500 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin: 2px 0; }
+.mx-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.mx-badge { font: 500 10px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .6; padding-top: 10px; max-width: 55%; }
+.mx-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.mx-actions .btn { padding: 12px 4px; font-size: 13px; }

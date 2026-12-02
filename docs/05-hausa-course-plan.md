@@ -54,6 +54,35 @@ recorded on your phone (ask first). Keep the recording — at the end of Phase 2
 
 Roughly one unit every 1–2 weeks at 15 minutes a day — Phase 1 fits in about 4 months.
 
+## The Matrix (conversation generator)
+
+Learn tab → **The Matrix** (or "play the Matrix" on Today). Inspired by "matrix" / conversation-generator teaching:
+a handful of pieces — who × when × a verb — make thousands of sentences, and each one can be **grown**:
+*Zai je* → *Zai je kasuwa* → *Zai je kasuwa gobe* → *Ba zai je kasuwa gobe ba* → *Zai je kasuwa gobe?* → *Ina zai je?*
+
+- **The grid** shows the little words (Ina / Na / Zan / Nakan…) for every person and tense. Tap a box to practise only that one;
+  pick a verb and the kinds (statements, "not", questions) — or let it surprise you.
+- **Drill:** an English sentence, a pause, you say it out loud, then the Hausa appears with its parts coloured
+  (who + when · verb · what/where · time). Then *Grow it*, *Change who*, *Change when* or *Change verb*.
+- **Talk about you:** someone asks *you* a question in Hausa (as a man or woman — Settings). You answer about your own life,
+  then see a model answer (yes and no, or an example place / food / time).
+- Saying 5 or more sentences counts as a practice day.
+
+**How it avoids practising mistakes** (the danger with generators: drilling a sentence nobody would say, until it sticks):
+1. *No free gluing.* Every verb's forms are written out by hand in `app/js/data/hausa-matrix.js` — ina **zuwa** but na **je**,
+   ina **cin** abinci but na **ci**, *Me kake ci?* not *cin*, *Na gaji* = "I'm tired" — with the tenses, question words and
+   words each verb may take. Pairings that sound odd (sleeping "the day after tomorrow") are simply not listed.
+2. *Only what you've met.* Each piece names the lesson step that introduces it; the Matrix only uses pieces you've passed.
+   `node tools\check-matrix.js` builds all 11,724 possible sentences and checks every word against the course.
+   (`--samples` prints one example per pattern; `--all` prints everything.)
+3. *Always the right answer.* You try first, then always hear/see the correct sentence — never just your own guess.
+4. *A speaker check.* Matrix → **Check with a Hausa speaker** shows one example of each of the 202 patterns
+   (verb × tense × kind). ✓ marks it checked (shown on every sentence of that pattern); ⚑ **switches the pattern off**
+   until the table is fixed, and the speaker's correction goes to Progress → Flagged. 🎙 records the example in their voice,
+   which then plays whenever that exact sentence comes up.
+
+Status: written by Claude from the course's own forms; **not yet checked by a native speaker** — that's what step 4 is for.
+
 ## After Review 3 (Stage 2)
 
 - **My sentences** — add phrases you hear from friends and series into your review deck, with your friend's voice.
