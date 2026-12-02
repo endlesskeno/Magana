@@ -64,5 +64,5 @@ phrase by phrase even where sentences haven't been matched.
 ## Adding more native audio later
 
 - **FSI Units 4–9:** same method as above — read the Basic Sentences pages, check the pair pattern, add clips.
-- **Your own recordings:** the planned "My sentences" feature will let you record a friend saying a sentence on your phone.
+- **Your friends' recordings:** Progress → *Record a friend* — a Hausa speaker records the lines that have no native recording, on your phone (see `docs/05-hausa-course-plan.md`). They play in lessons marked 🎙.
 - **Peace Corps lessons** have an English narrator mixed in, so they work best in the Listen & Repeat player rather than as sentence clips.

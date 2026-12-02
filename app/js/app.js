@@ -207,7 +207,8 @@
     if (!a) return false;
     const c = typeof a === 'string' ? { src: a } : a;
     const say = (msg) => { if (btn) toast(msg, 4500); };
-    const cached = 'caches' in window ? await caches.match(new URL(c.src, location.href).href).catch(() => null) : null;
+    const local = c.src.startsWith('blob:'); // a friend's recording, stored on this phone: always plays, even offline
+    const cached = local || ('caches' in window ? await caches.match(new URL(c.src, location.href).href).catch(() => null) : null);
     if (!cached) {
       if (!navigator.onLine) { say('You are offline and this recording is not downloaded. Download the unit on Wi-Fi (Learn tab → ⬇).'); return false; }
       // Lesson recordings are tiny files (a few KB), so they may stream even on mobile data.
@@ -256,6 +257,173 @@
   let cancelClip = null;
   function stopAll() { try { speechSynthesis.cancel(); } catch (e) {} if (cancelClip) cancelClip(); audioEl.pause(); }
 
+  // ---------- FRIEND RECORDINGS ("Record a friend") ----------
+  // A Hausa speaker records, on this phone, the lines that have no native recording yet.
+  // Kept in IndexedDB (the audio itself) and never uploaded. Keyed by language + the Hausa words,
+  // so one recording serves every step with the same words.
+  const FRIEND = new Map(); // 'ha:na gode' → { url, by, at, ha, en }
+  const friendKey = (ha, lang = S.lang) => lang + ':' + String(ha).toLowerCase().replace(/[“”"?!.,…:;()]/g, ' ').replace(/\s+/g, ' ').trim();
+  let friendDbP = null;
+  function friendDb() {
+    if (!friendDbP) friendDbP = new Promise((res, rej) => {
+      const r = indexedDB.open('magana-voices', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('voices', { keyPath: 'key' });
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    return friendDbP;
+  }
+  async function friendTx(mode, fn) {
+    const db = await friendDb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('voices', mode); let out;
+      const req = fn(tx.objectStore('voices'));
+      if (req) req.onsuccess = () => { out = req.result; };
+      tx.oncomplete = () => res(out); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    });
+  }
+  function rememberFriend(v) {
+    const old = FRIEND.get(v.key); if (old) URL.revokeObjectURL(old.url);
+    FRIEND.set(v.key, { url: URL.createObjectURL(v.blob), by: v.by, at: v.at, ha: v.ha, en: v.en });
+  }
+  async function loadFriend() { try { ((await friendTx('readonly', (st) => st.getAll())) || []).forEach(rememberFriend); } catch (e) { /* no IndexedDB: feature just stays empty */ } }
+  async function saveFriend(it, blob, by) {
+    const v = { key: friendKey(it.ha), lang: S.lang, ha: it.ha, en: it.en, by, at: dayKey(), blob, type: blob.type };
+    await friendTx('readwrite', (st) => st.put(v)); rememberFriend(v);
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // ask the phone not to clear them
+  }
+  async function deleteFriend(key) {
+    await friendTx('readwrite', (st) => st.delete(key));
+    const old = FRIEND.get(key); if (old) URL.revokeObjectURL(old.url); FRIEND.delete(key);
+  }
+  // What a step plays: the native recording if there is one, otherwise a friend's.
+  function audioFor(it) {
+    if (it.audio) return it.audio;
+    const v = it.ha && FRIEND.get(friendKey(it.ha));
+    return v ? { src: v.url, credit: '🎙 recorded by ' + (v.by || 'a friend'), friend: true } : null;
+  }
+  // Lines still waiting for a voice: from the current unit to the end, then the earlier units.
+  // Frames with "…" (Ban … ba) are left out — there is nothing natural to read.
+  function recordList() {
+    const c = course(); if (!c) return [];
+    const all = flat(); const pos = S.pos[S.lang] || 0;
+    const cur = all.length ? all[Math.min(pos, all.length - 1)].ui : 0;
+    const order = c.units.map((u, ui) => ui).sort((a, b) => ((a < cur) - (b < cur)) || a - b);
+    const seen = new Set(), out = [];
+    for (const ui of order) for (const s of c.units[ui].steps) {
+      if (!['meet', 'say', 'hear'].includes(s.t) || s.audio || !s.ha || s.ha.includes('…')) continue;
+      const k = friendKey(s.ha); if (seen.has(k) || FRIEND.has(k)) continue;
+      seen.add(k); out.push({ ...s, unitName: unitLabel(c.units[ui]) });
+    }
+    return out;
+  }
+
+  let recorder = null; // { items, i, by, state: 'idle' | 'rec' | 'review', stream, mr, blob, url, single, kept }
+  function openRecorder(items, single) {
+    if (!items.length) { toast('Every line has a recording. Madalla!'); return; }
+    stopAll();
+    recorder = { items, i: 0, by: (S.settings.recBy || S.settings.friend || '').trim(), state: 'idle', single: !!single, kept: 0 };
+    render(); scrollTo(0, 0);
+  }
+  function closeRecorder() {
+    const R = recorder; if (!R) return;
+    clearTimeout(R.limit);
+    try { if (R.mr && R.mr.state !== 'inactive') { R.mr.onstop = null; R.mr.stop(); } } catch (e) {}
+    if (R.stream) R.stream.getTracks().forEach((t) => t.stop());
+    if (R.url) URL.revokeObjectURL(R.url);
+    recorder = null; stopAll();
+  }
+  async function recStart() {
+    const R = recorder;
+    try {
+      if (!R.stream) R.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    } catch (e) { toast('The microphone is not available. Allow microphone access for Magana, then tap ● again.', 5000); return; }
+    if (recorder !== R) return;
+    stopAll();
+    const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    R.chunks = [];
+    R.mr = new MediaRecorder(R.stream, type ? { mimeType: type } : undefined);
+    R.mr.ondataavailable = (e) => { if (e.data && e.data.size) R.chunks.push(e.data); };
+    R.mr.onstop = () => {
+      if (recorder !== R) return;
+      R.blob = new Blob(R.chunks, { type: (R.mr && R.mr.mimeType) || type || 'audio/webm' });
+      if (R.url) URL.revokeObjectURL(R.url);
+      R.url = URL.createObjectURL(R.blob); R.mr = null; R.state = 'review';
+      render(); playClip({ src: R.url });
+    };
+    R.mr.start(); R.state = 'rec'; render();
+    R.limit = setTimeout(() => recStop(), 20000); // nobody needs more than 20 s for one line
+  }
+  function recStop() {
+    const R = recorder; if (!R || !R.mr || R.mr.state !== 'recording') return;
+    clearTimeout(R.limit);
+    const mr = R.mr; setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, 350); // don't clip the last syllable
+  }
+  function recNext() {
+    const R = recorder;
+    if (R.url) URL.revokeObjectURL(R.url);
+    R.blob = null; R.url = null; R.state = 'idle'; R.i++;
+    if (R.single && R.i >= R.items.length) { closeRecorder(); render(); return; }
+    render();
+  }
+  function viewRecorder() {
+    const R = recorder; const it = R.items[R.i];
+    if (!it) {
+      view().innerHTML = `<div class="tile lime"><div class="label">Recording session done</div><h1 style="font-size:64px;margin:10px 0 6px">MADALLA!</h1>
+        <div>${R.kept} new recording${R.kept === 1 ? '' : 's'}${R.by ? ' by <b>' + esc(R.by) + '</b>' : ''}. They now play in your lessons.</div>
+        <div class="small" style="margin-top:8px">Say thank you: <b>Na gode sosai!</b></div></div>
+        <button class="cta" type="button" id="recDone">Back to Progress <span>→</span></button>`;
+      $('#recDone').onclick = () => { closeRecorder(); tab = 'progress'; render(); };
+      return;
+    }
+    const len = it.ha.length;
+    const pct = Math.round((R.i / R.items.length) * 100);
+    const flagged = !!S.flags[deckKey(it.id)];
+    const msg = R.state === 'rec' ? 'Recording… tap ■ when they finish.'
+      : R.state === 'review' ? 'Listen back. Keep it, or record again.'
+      : 'Tap ● and hand the phone over.';
+    view().innerHTML = `<div class="runner">
+      <div class="runner-head"><button class="x" id="recX" type="button" aria-label="Stop recording">✕</button>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <span class="count-label">${R.single ? 'record' : `${R.i + 1} / ${R.items.length}`}</span></div>
+      <div class="tile lime meet">
+        <div class="label">Record a friend · ${esc(it.unitName || '')}${R.by ? ' · ' + esc(R.by) : ''}</div>
+        <div class="hand">Don Allah, karanta wannan — please say this the way you normally would.</div>
+        <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
+        <div class="meet-en">${esc(it.en)}</div>
+      </div>
+      <div class="row" style="gap:14px;margin:16px 2px">
+        <button class="rec ${R.state === 'rec' ? 'live' : ''}" id="recGo" type="button" aria-label="${R.state === 'rec' ? 'Stop' : 'Record'}">${R.state === 'rec' ? '■' : '●'}</button>
+        <div class="small">${msg}</div></div>
+      ${R.state === 'review' ? `<button class="cta" id="recKeep" type="button">Keep it <span>✓</span></button>
+        <div class="row" style="gap:10px;margin:10px 0"><button class="btn ghost small" id="recPlay" type="button">▶ Listen again</button>
+          <button class="btn ghost small" id="recAgain" type="button">↺ Record again</button></div>` : ''}
+      <div class="row spread" style="margin-top:6px">
+        <button class="lazy hand" id="recSkip" type="button" style="width:auto">${R.single ? 'Cancel' : 'Skip →'}</button>
+        <button class="flag ${flagged ? 'on' : ''}" id="recFlag" type="button" style="color:var(--ink)">⚑ ${flagged ? 'Flagged: not natural' : 'Not natural Hausa?'}</button></div>
+    </div>`;
+    $('#recX').onclick = () => { const k = R.kept; closeRecorder(); render(); if (k) toast(`${k} recording${k === 1 ? '' : 's'} kept. Na gode!`); };
+    $('#recGo').onclick = () => (R.state === 'rec' ? recStop() : recStart());
+    $('#recSkip').onclick = () => { if (R.state === 'rec') return; if (R.single) { closeRecorder(); render(); } else recNext(); };
+    $('#recFlag').onclick = () => {
+      const k = deckKey(it.id);
+      if (S.flags[k]) delete S.flags[k];
+      else {
+        const fix = prompt('What would a Hausa speaker say instead? (optional — type it, or leave empty)', '');
+        S.flags[k] = { en: it.en, ha: it.ha, at: dayKey(), fix: (fix || '').trim() };
+      }
+      save(); render();
+    };
+    if (R.state === 'review') {
+      $('#recPlay').onclick = (e) => playClip({ src: R.url }, e.currentTarget);
+      $('#recAgain').onclick = () => { stopAll(); R.state = 'idle'; recStart(); };
+      $('#recKeep').onclick = async (e) => {
+        e.currentTarget.disabled = true; stopAll();
+        try { await saveFriend(it, R.blob, R.by); R.kept++; recNext(); }
+        catch (err) { toast('Could not save the recording on this phone (storage full?).', 4500); e.currentTarget.disabled = false; }
+      };
+    }
+  }
+
   var updateReady = false; // set when a new app version has taken over (see boot)
 
   // ---------- routing ----------
@@ -269,19 +437,20 @@
       `<button type="button" data-lang="${k}" class="${S.lang === k ? 'on' : ''}">${l.name}<small>${l.phase}</small></button>`).join('');
     $$('#langs button').forEach((b) => b.addEventListener('click', () => {
       if (runner) { if (!confirm('Leave the session? Progress so far is saved.')) return; endRunner(false); }
-      closePlayer(); S.lang = b.dataset.lang; save(); render();
+      closePlayer(); closeRecorder(); S.lang = b.dataset.lang; save(); render();
     }));
   }
   function renderTabs() { $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab)); }
   $$('#tabs button').forEach((b) => b.addEventListener('click', () => {
     if (runner) { if (!confirm('Leave the session? Progress so far is saved.')) return; endRunner(false); }
-    closePlayer(); tab = b.dataset.tab; render(); scrollTo(0, 0);
+    closePlayer(); closeRecorder(); tab = b.dataset.tab; render(); scrollTo(0, 0);
   }));
 
   function render() {
     // a new version arrived while a lesson was running: refresh as soon as the lesson ends
-    if (updateReady && !runner && !player) { location.reload(); return; }
+    if (updateReady && !runner && !player && !recorder) { location.reload(); return; }
     renderLangs(); renderTabs(); renderNetChip();
+    if (recorder) return viewRecorder();
     if (runner) return renderRunner();
     ({ today: viewToday, learn: viewLearn, media: viewMedia, progress: viewProgress, settings: viewSettings }[tab])();
   }
@@ -419,6 +588,9 @@
 
   function renderRunner() {
     const r = runner; const it = r.items[r.i];
+    const au = audioFor(it); // native recording, or a friend's
+    // cards without a native recording can be recorded by a Hausa speaker, right here
+    const recBtn = !it.audio && it.ha && !it.ha.includes('…') ? `<button class="flag" id="recThis" type="button">🎙 ${au ? 'Record again' : 'Record a friend'}</button>` : '';
     const pct = Math.round((r.i / r.items.length) * 100);
     const hf = S.settings.handsFree;
     const head = `<div class="runner-head"><button class="x" id="quit" type="button" aria-label="Stop the session">✕</button>
@@ -432,14 +604,14 @@
     } else if (it.t === 'meet') {
       // Meet it first: hear and see the Hausa, say it, THEN learn what it means. Nothing is ever asked before it is met.
       const len = it.ha.length;
-      const credit = it.audio && it.audio.credit ? it.audio.credit : 'native speaker';
+      const credit = au && au.credit ? au.credit : 'native speaker';
       body = `<div class="tile lime meet"><div class="label">New ${esc(it.kind || (it.ha.includes(' ') ? 'phrase' : 'word'))}${r.mode === 'lazy' ? ' · lazy day' : ''}</div>
-        ${it.audio ? `<button class="play dark" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
+        ${au ? `<button class="play dark" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
         <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
         ${r.phase === 'prompt'
-          ? `<div class="hand">${it.audio ? 'listen, then say it out loud — twice' : 'no recording yet — say it the way it’s written'}</div>`
-          : `<div class="meet-en">${esc(it.en)}</div>${it.note ? `<div class="hand" style="margin-top:6px">${esc(it.note)}</div>` : ''}`}
-        ${it.audio ? `<div class="no-audio" style="margin-top:10px">▶ ${esc(credit)}</div>` : ''}</div>
+          ? `<div class="hand">${au ? 'listen, then say it out loud — twice' : 'no recording yet — say it the way it’s written'}</div>`
+          : `<div class="meet-en">${esc(it.en)}</div>${it.note ? `<div class="hand" style="margin-top:6px">${esc(it.note)}</div>` : ''}${recBtn ? `<div style="margin-top:4px">${recBtn}</div>` : ''}`}
+        ${au ? `<div class="no-audio" style="margin-top:10px">▶ ${esc(credit)}</div>` : ''}</div>
         ${r.phase === 'prompt'
           ? `<button class="cta" id="reveal" type="button">What does it mean? <span>→</span></button>`
           : `<button class="cta" id="next" type="button">Got it <span>→</span></button>`}`;
@@ -447,20 +619,21 @@
       // Hear it, understand it: real Hausa first — the learner works out the meaning, then checks.
       const len = it.ha.length;
       body = `<div class="tile sky prompt-tile"><div class="label">What does this mean?${it.review ? '<span class="review-tag">review</span>' : ''}</div>
-        ${it.audio ? `<button class="play dark hear-play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
+        ${au ? `<button class="play dark hear-play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG_LIME}</button>` : ''}
         <div class="answer hear-ha ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
-        <div class="label" style="opacity:.55">${it.audio ? 'Listen · say the meaning out loud' : 'Read it aloud · say the meaning'}</div></div>
+        <div class="label" style="opacity:.55">${au ? 'Listen · say the meaning out loud' : 'Read it aloud · say the meaning'}</div></div>
         <button class="cta" id="reveal" type="button">Show meaning <span>→</span></button>`;
     } else if (it.t === 'hear') {
       const flagged = !!S.flags[deckKey(it.id)];
       body = `<div class="panel"><div class="label">${esc(it.ha)}</div>
-        ${it.audio ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
+        ${au ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
         <div class="meet-en" style="margin:12px 70px 6px 0">${esc(it.en)}</div>
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
         <div class="row spread" style="margin-top:6px">
-          <span class="no-audio">${it.audio ? '▶ ' + esc(it.audio.credit || 'native speaker') : 'no recording yet'}</span>
+          <span class="no-audio">${au ? '▶ ' + esc(au.credit || 'native speaker') : 'no recording yet'}</span>
           <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
         </div>
+        ${recBtn ? `<div class="row" style="justify-content:flex-end">${recBtn}</div>` : ''}
         ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
           <button class="btn g-miss" data-g="miss" type="button">Missed</button>
           <button class="btn g-ok" data-g="ok" type="button">Almost</button>
@@ -479,13 +652,14 @@
       const flagged = !!S.flags[deckKey(it.id)];
       const len = it.ha.length;
       body = `<div class="panel"><div class="label">${esc(it.en)}</div>
-        ${it.audio ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
+        ${au ? `<button class="play" id="play" type="button" aria-label="Play the native speaker">${PLAY_SVG}</button>` : ''}
         <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
         <div class="row spread" style="margin-top:6px">
-          <span class="no-audio">${it.audio ? '▶ ' + esc(it.audio.credit || 'native speaker') : 'no recording yet'}</span>
+          <span class="no-audio">${au ? '▶ ' + esc(au.credit || 'native speaker') : 'no recording yet'}</span>
           <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
         </div>
+        ${recBtn ? `<div class="row" style="justify-content:flex-end">${recBtn}</div>` : ''}
         ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
           <button class="btn g-miss" data-g="miss" type="button">Missed</button>
           <button class="btn g-ok" data-g="ok" type="button">Almost</button>
@@ -496,18 +670,20 @@
     $('#quit').onclick = () => { const r2 = endRunner(false); render(); if (r2 && r2.n >= 3) toast('Saved. That still counts as a practice day.'); };
     const token = r.token;
     const alive = () => runner && runner.token === token;
+    const rt = $('#recThis');
+    if (rt) rt.onclick = () => { const u = course().units.find((x) => x.id === it.unitId); openRecorder([{ ...it, unitName: u ? unitLabel(u) : '' }], true); };
 
     if (it.t === 'teach') {
       $('#next').onclick = () => { stopAll(); advanceRunner(); };
       $('#replay').onclick = () => speak(it.text);
       if (hf) (async () => { await speak(it.text); await sleep(700); if (alive()) advanceRunner(); })();
     } else if (it.t === 'meet') {
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
+      const play = $('#play'); if (play) play.onclick = () => playClip(au, play);
       if (r.phase === 'prompt') {
         const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
         $('#reveal').onclick = reveal;
         (async () => {
-          if (it.audio) { await playClip(it.audio); if (hf && alive()) { await sleep(2500); if (alive()) await playClip(it.audio); } }
+          if (au) { await playClip(au); if (hf && alive()) { await sleep(2500); if (alive()) await playClip(au); } }
           if (hf) { await sleep(2500); reveal(); }
         })();
       } else {
@@ -518,9 +694,9 @@
       // never speak the English here — the point is to work it out from the Hausa
       const reveal = () => { if (!alive()) return; stopAll(); runner.phase = 'answer'; render(); };
       $('#reveal').onclick = reveal;
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
+      const play = $('#play'); if (play) play.onclick = () => playClip(au, play);
       (async () => {
-        if (it.audio) { await playClip(it.audio); if (hf && alive()) { await sleep(1500); if (alive()) await playClip(it.audio); } }
+        if (au) { await playClip(au); if (hf && alive()) { await sleep(1500); if (alive()) await playClip(au); } }
         if (hf) { await sleep(S.settings.pause * 1000); reveal(); }
       })();
     } else if (r.phase === 'prompt') {
@@ -536,7 +712,7 @@
     } else {
       const grade = (g) => { if (!alive()) return; stopAll(); schedule(it, g); runner.n++; advanceRunner(); };
       $$('[data-g]').forEach((b) => b.onclick = () => grade(b.dataset.g));
-      const play = $('#play'); if (play) play.onclick = () => playClip(it.audio, play);
+      const play = $('#play'); if (play) play.onclick = () => playClip(au, play);
       $('#flag').onclick = (e) => {
         const k = deckKey(it.id); const b = e.currentTarget;
         if (S.flags[k]) delete S.flags[k]; else S.flags[k] = { en: it.en, ha: it.ha, at: dayKey() };
@@ -544,8 +720,8 @@
         b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for a Hausa speaker');
       };
       (async () => {
-        if (it.audio) await playClip(it.audio); else await sleep(400);
-        if (hf) { await sleep(it.audio ? 1200 : 3500); if (alive()) grade('ok'); }
+        if (au) await playClip(au); else await sleep(400);
+        if (hf) { await sleep(au ? 1200 : 3500); if (alive()) grade('ok'); }
       })();
     }
   }
@@ -743,6 +919,7 @@
     const minutes = Object.values(S.days).reduce((a, day) => a + Object.values(day).reduce((b, x) => b + (x.min || 0), 0), 0);
     const flags = Object.entries(S.flags);
     const friend = S.settings.friend || 'your Hausa-speaking friend';
+    const waiting = S.lang === 'ha' ? recordList().length : 0;
     view().innerHTML = `
       <h1>Progress</h1>
       <div class="stats">
@@ -758,10 +935,24 @@
           <div class="small muted">${rec ? 'Recording… tap to stop.' : recBlob ? 'Recorded. Listen, then share.' : 'Tap to record (stays on your phone).'}</div></div>
         ${recBlob ? `<audio controls src="${URL.createObjectURL(recBlob)}" style="width:100%"></audio><button class="btn primary" id="shareRec" type="button">Share to WhatsApp…</button>` : ''}
       </div>
+      ${S.lang === 'ha' ? `<div class="card stack"><div class="prompt-label">Record a friend</div>
+        <div><b>${FRIEND.size}</b> line${FRIEND.size === 1 ? '' : 's'} recorded by friends · <b>${waiting}</b> still without any recording.</div>
+        <div class="small muted">Sit with a Hausa speaker and hand them the phone. They read each line aloud the way they'd really say it; you keep the good takes. Their voice then plays in your lessons, offline too. If a line isn't natural Hausa, they tap ⚑ and tell you what they'd say. Recordings stay on this phone — back them up in Settings.</div>
+        <label class="field"><span>Who is recording?</span><input type="text" id="recBy" placeholder="Their name" value="${esc(S.settings.recBy || S.settings.friend)}"></label>
+        <button class="btn primary" id="recSession" type="button">🎙 Start a recording session</button>
+        ${FRIEND.size ? `<details><summary class="small">Your friends' recordings (${FRIEND.size})</summary><ul class="voices">${[...FRIEND].filter(([k]) => k.startsWith(S.lang + ':')).map(([k, v]) => `<li><button class="btn small ghost" type="button" data-vplay="${esc(k)}">▶</button> <b>${esc(v.ha)}</b> <span class="small muted">· ${esc(v.by || 'friend')}</span> <button class="btn small ghost" type="button" data-vdel="${esc(k)}" aria-label="Delete">✕</button></li>`).join('')}</ul></details>` : ''}
+      </div>` : ''}
       <div class="card"><div class="prompt-label">Flagged for a native speaker (${flags.length})</div>
-        ${flags.length ? `<div class="small muted">Show these to a Hausa speaker and ask if they sound natural.</div><ul>${flags.map(([, f]) => `<li><b>${esc(f.ha)}</b> — ${esc(f.en)}</li>`).join('')}</ul>` : '<div class="small muted">Nothing flagged yet.</div>'}
+        ${flags.length ? `<div class="small muted">Show these to a Hausa speaker and ask if they sound natural.</div><ul>${flags.map(([, f]) => `<li><b>${esc(f.ha)}</b> — ${esc(f.en)}${f.fix ? `<br><span class="small">A speaker would say: <b>${esc(f.fix)}</b></span>` : ''}</li>`).join('')}</ul>` : '<div class="small muted">Nothing flagged yet.</div>'}
       </div>`;
     $('#recBtn').onclick = toggleRec;
+    const by = $('#recBy'); if (by) by.oninput = (e) => { S.settings.recBy = e.target.value; save(); };
+    const rs = $('#recSession'); if (rs) rs.onclick = () => openRecorder(recordList());
+    $$('[data-vplay]').forEach((b) => b.onclick = () => { const v = FRIEND.get(b.dataset.vplay); if (v) playClip({ src: v.url }, b); });
+    $$('[data-vdel]').forEach((b) => b.onclick = async () => {
+      const v = FRIEND.get(b.dataset.vdel);
+      if (v && confirm(`Delete the recording of "${v.ha}"? It can't be undone (unless you have a backup).`)) { await deleteFriend(b.dataset.vdel); render(); }
+    });
     const sh = $('#shareRec'); if (sh) sh.onclick = shareRec;
   }
   async function toggleRec() {
@@ -810,11 +1001,12 @@
       <div class="card stack"><div class="prompt-label">Your data</div>
         <div class="small muted">Everything lives on this phone only. Back up now and then (e.g. send the file to yourself on WhatsApp).</div>
         <div class="row wrap"><button class="btn small" id="exp" type="button">⬇ Back up</button>
-        <label class="btn small ghost" style="display:inline-block">⬆ Restore<input type="file" id="imp" accept="application/json" hidden></label>
+        <button class="btn small" id="expRec" type="button">⬇ Back up friends' recordings (${FRIEND.size})</button>
+        <label class="btn small ghost" style="display:inline-block">⬆ Restore<input type="file" id="imp" accept="application/json,.json" hidden></label>
         <button class="btn small ghost" id="reset" type="button" style="color:var(--warn)">Reset everything</button></div>
       </div>
       <div class="card small"><div class="prompt-label">About the audio</div>
-        English prompts use your phone's built-in voice (works offline). Native Hausa audio comes from the FSI Hausa Basic Course (1963) and Peace Corps Hausa lessons, both US-government recordings that are free to use. Greeting clips were matched to sentences automatically — if one sounds wrong, flag it with ⚑.</div>
+        English prompts use your phone's built-in voice (works offline). Native Hausa audio comes from the FSI Hausa Basic Course (1963) and Peace Corps Hausa lessons, both US-government recordings that are free to use. Greeting clips were matched to sentences automatically — if one sounds wrong, flag it with ⚑. Lines marked 🎙 were recorded on this phone by a Hausa-speaking friend (Progress → Record a friend).</div>
       <div class="small muted" style="text-align:center;margin:16px 0">Magana v0.1 · started ${esc(S.started)}</div>`;
     $('#cue').oninput = (e) => { s.cue = e.target.value; save(); };
     $('#friend').oninput = (e) => { s.friend = e.target.value; save(); };
@@ -827,9 +1019,30 @@
       const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `magana-backup-${dayKey()}.json`; a.click();
     };
+    $('#expRec').onclick = async () => {
+      if (!FRIEND.size) { toast('No recordings yet. Start one in Progress → Record a friend.'); return; }
+      const all = (await friendTx('readonly', (st) => st.getAll())) || [];
+      const toData = (blob) => new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+      const items = [];
+      for (const v of all) items.push({ key: v.key, lang: v.lang, ha: v.ha, en: v.en, by: v.by, at: v.at, type: v.type, data: await toData(v.blob) });
+      const blob = new Blob([JSON.stringify({ kind: 'magana-recordings', v: 1, items })], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `magana-recordings-${dayKey()}.json`; a.click();
+    };
     $('#imp').onchange = async (e) => {
       const f = e.target.files[0]; if (!f) return;
-      try { const data = JSON.parse(await f.text()); if (data.v !== 1) throw new Error('bad'); localStorage.setItem(KEY, JSON.stringify(data)); S = load(); toast('Backup restored.'); render(); }
+      try {
+        const data = JSON.parse(await f.text());
+        if (data.kind === 'magana-recordings') { // friends' recordings
+          let n = 0;
+          for (const r of data.items || []) {
+            const blob = await (await fetch(r.data)).blob();
+            const v = { key: r.key, lang: r.lang, ha: r.ha, en: r.en, by: r.by, at: r.at, type: r.type, blob };
+            await friendTx('readwrite', (st) => st.put(v)); rememberFriend(v); n++;
+          }
+          toast(`${n} recording${n === 1 ? '' : 's'} restored.`); render(); return;
+        }
+        if (data.v !== 1) throw new Error('bad'); localStorage.setItem(KEY, JSON.stringify(data)); S = load(); toast('Backup restored.'); render();
+      }
       catch (err) { toast('That file is not a Magana backup.'); }
     };
     $('#reset').onclick = () => { if (confirm('Delete all progress on this phone? This cannot be undone. (Back up first!)')) { localStorage.removeItem(KEY); S = load(); render(); } };
@@ -864,9 +1077,11 @@
       if (!hadController) { hadController = true; return; } // first install on this phone: nothing to refresh
       if (updateReady) return;
       updateReady = true;
-      if (!runner && !player) location.reload();
+      if (!runner && !player && !recorder) location.reload();
     });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   render();
+  // friends' recordings come from IndexedDB: show them as soon as they're loaded (never interrupt a lesson)
+  loadFriend().then(() => { if (FRIEND.size && !runner && !player && !recorder) render(); });
 })();

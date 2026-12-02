@@ -81,7 +81,14 @@ Wikimedia Commons (CC BY-SA 4.0 or CC0). Right now **312 of 984** lesson steps h
   FSI Units 4, 5 and 9 and the Peace Corps lessons may still hold a few exact sentences; they need matching by ear.
 
 Two honest ways to fill the rest:
-1. **Record a friend (best).** A planned feature: tap ⚑ → "Ask a Hausa speaker to record", your friend
-   says the line into your phone, and it's saved with that sentence. Real Abuja Hausa, exactly the sentences you need.
+1. **Record a friend (built, Dec 2026).** Progress → *Record a friend* → type their name → *Start a recording session*.
+   Hand them the phone: each screen shows one line (Hausa big, English small). Tap ●, they say it, tap ■, listen back,
+   then *Keep it*, *Record again* or *Skip*. It starts with the unit you're on, then the rest of the course
+   (642 lines are waiting). If a line isn't natural Hausa, they tap ⚑ and type what they'd say — it shows in the
+   Progress tab under "Flagged". Kept recordings play in your lessons wherever there's no native recording,
+   marked 🎙 with their name, and work offline. One recording covers every step with the same words.
+   During a lesson, cards without a native recording also have a 🎙 *Record a friend* button for that one line.
+   The recordings live only on this phone (IndexedDB): **Settings → Back up friends' recordings** saves them to a file;
+   *Restore* reads the file back.
 2. **Contribute to Lingua Libre.** Your friend could record a word list on lingualibre.org; it becomes
    free for everyone, and we can pull it into Magana.

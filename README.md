@@ -39,6 +39,7 @@ Then open http://localhost:5173 in a browser.
 
 - Hausa: Phase 1 complete: 17 units (0–16) + Reviews 1–3, built "meet it first": 367 New cards + 617 practice steps (build + listen); 312 of 984 steps
   have a native recording. 34 full recordings in Listen & Repeat. Check lessons with `node tools\check-lessons.js`.
+- **Record a friend** (Progress tab): a Hausa speaker records the lines that have no native recording, on your phone; their voice then plays in lessons (offline too). Back up the recordings in Settings.
 - French: Language Transfer tracker (next: track 19) and the Culture library.
 - Arabic: Culture library only (Phase 3).
 - The Hausa lessons were written by Claude and **have not yet been checked by a native speaker.**
