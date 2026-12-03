@@ -13,6 +13,8 @@ and a consistency system designed for lazy days. No accounts, no servers, no API
 | `app/` | **The app itself.** This whole folder is what gets uploaded to put Magana on your phone. |
 | `app/js/data/hausa.js` | The Hausa lessons (units, sentences, missions, which audio clip goes with which sentence). |
 | `app/js/data/hausa-matrix.js` | The Matrix: every verb's forms written out by hand, and the rules that build sentences from them. |
+| `app/js/data/french.js` | The French units, which go with Language Transfer. `french-audio.js` (generated) says which native recording plays for which line. |
+| `app/audio/fr/` | Native French recordings: Tatoeba sentences and Lingua Libre words (credits in `CREDITS.json`). |
 | `app/js/data/media.js` | The Culture library: podcasts, series, music and books for every language and level. |
 | `app/js/data/audio-library.js` | The list of native recordings in the Listen & Repeat player. |
 | `app/audio/ha/` | Native Hausa recordings: FSI Basic Course (10 units) and Peace Corps (24 lessons). |
@@ -27,6 +29,7 @@ and a consistency system designed for lazy days. No accounts, no servers, no API
 2. [docs/02-phone-setup.md](docs/02-phone-setup.md) — put Magana on your Android phone.
 3. [docs/03-roadmap-advanced.md](docs/03-roadmap-advanced.md) — what happens after the beginner stage.
 4. [docs/04-audio-sources.md](docs/04-audio-sources.md) — where the audio comes from and how more is added.
+5. [docs/06-french-course-plan.md](docs/06-french-course-plan.md) — French: how Magana works with Language Transfer.
 
 ## Run it on this computer
 
@@ -48,6 +51,9 @@ Then open http://localhost:5173 in a browser.
   plus *Talk about you*. Every sentence comes from a hand-written table and only uses words you've met
   (`node tools\check-matrix.js`); a Hausa speaker can check each pattern and switch off any that isn't natural.
 - **Record a friend** (Progress tab): a Hausa speaker records the lines that have no native recording, on your phone; their voice then plays in lessons (offline too). Back up the recordings in Settings.
-- French: Language Transfer tracker (next: track 19) and the Culture library.
+- **French (Phase 2, started 4 Dec 2026):** Language Transfer is the teacher (its card on Today shows the next track);
+  9 Magana units + Review 1 cover the same ground with different sentences, daily reviews and missions — see
+  [docs/06-french-course-plan.md](docs/06-french-course-plan.md). Native recordings from Tatoeba and Lingua Libre
+  (`node tools\fetch-french-audio.js`); the phone's French voice reads the rest. Matrix and Stage 2 for French: still to come.
 - Arabic: Culture library only (Phase 3).
 - The Hausa lessons were written by Claude and **have not yet been checked by a native speaker.**

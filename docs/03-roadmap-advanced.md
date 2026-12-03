@@ -81,7 +81,8 @@ files to GitHub (see [02-phone-setup.md](02-phone-setup.md) → "Getting updates
 **Hausa (Phase 1):** Stages 1–2 during months 1–4. Then maintenance (5 min/day + real life) while you do French —
 living in Abuja keeps pushing you into Stage 3 naturally.
 
-**French (Phase 2):** Stage 1 is Language Transfer (restart around track 10, finish the course). Stage 2: RFI *Journal en français facile*
+**French (Phase 2, started 4 Dec 2026):** Stage 1 is Language Transfer, with Magana's French units reviewing the same ground
+(see [06-french-course-plan.md](06-french-course-plan.md)); the Matrix and Stage 2 tools follow for French. Stage 2: RFI *Journal en français facile*
 (with transcripts), InnerFrench, Easy French. Stage 3: West African series (*C'est la vie !*), *Français Authentique*, and the
 **DELF B1/B2 exam** at Alliance Française Abuja — a certificate for job applications that never expires.
 

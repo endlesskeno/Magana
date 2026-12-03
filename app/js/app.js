@@ -18,10 +18,25 @@
   }
 
   const LANGS = {
-    ha: { name: 'Hausa', phase: 'Now · Phase 1' },
-    fr: { name: 'French', phase: 'Next · Phase 2' },
+    ha: { name: 'Hausa', phase: 'Phase 1 · keep warm' },
+    fr: { name: 'French', phase: 'Now · Phase 2' },
     ar: { name: 'Arabic', phase: 'Later · Phase 3' },
   };
+  // The few words the app says in the language you are learning (praise, thanks, asking a friend to read).
+  const LW = {
+    ha: { bravo: 'MADALLA!', bravoEn: '“Wonderful.”', slow: 'sannu-sannu', thanks: 'Na gode sosai!', thanksShort: 'Na gode!',
+      readThis: 'Don Allah, karanta wannan — please say this the way you normally would.', reward: 'music, a Kannywood scene, BBC Hausa',
+      correctMe: 'Ka/Ki gyara min! (Correct me!)',
+      spelling: 'Hausa spelling does not mark tone or vowel length, so trust the audio over the spelling.' },
+    fr: { bravo: 'BRAVO !', bravoEn: '“Well done.”', slow: 'petit à petit', thanks: 'Merci beaucoup !', thanksShort: 'Merci !',
+      readThis: "S'il vous plaît, lisez ceci — please say this the way you normally would.", reward: 'a song, a West African series, RFI',
+      correctMe: 'Corrige-moi ! (Correct me!)',
+      spelling: 'French spelling has many silent letters, so trust the audio over the spelling. Lines with no native recording are read by your phone’s French voice (marked “phone voice”) until a friend records them.' },
+    ar: { bravo: 'MUMTAZ!', bravoEn: '“Excellent.”', slow: 'shwayya shwayya', thanks: 'Shukran jazilan!', thanksShort: 'Shukran!',
+      readThis: 'Please say this the way you normally would.', reward: 'some Arabic music', correctMe: '(Correct me!)', spelling: '' },
+  };
+  const L = (k) => (LW[S.lang] || LW.ha)[k];
+  const speakerName = () => `a ${LANGS[S.lang].name} speaker`;
   const LEVELS = ['Beginner', 'Elementary', 'Intermediate', 'Advanced'];
   const INTERVALS = [1, 1, 3, 7, 14, 30, 60, 120]; // days, by Leitner box
 
@@ -111,7 +126,7 @@
   const unitLabel = (u) => (u.review ? 'Review ' : 'Unit ') + String(u.id).replace(/^\D+/, '');
   // Stage 2 · My sentences join the same review deck: first as "What does this mean?" (hear),
   // then, once you know them (box 2+), as "How would you say…?" (say).
-  const mineNote = (m) => [m.from || m.src, m.note, m.ok ? '' : 'not yet checked by a Hausa speaker'].filter(Boolean).join(' · ');
+  const mineNote = (m) => [m.from || m.src, m.note, m.ok ? '' : `not yet checked by a ${(LANGS[m.lang] || LANGS.ha).name} speaker`].filter(Boolean).join(' · ');
   const mineItems = (lang = S.lang) => (S.mine || []).filter((m) => m.lang === lang).map((m) => {
     const box = (S.deck[deckKey(m.id, lang)] || {}).box || 0;
     return { t: box < 2 ? 'hear' : 'say', id: m.id, ha: m.ha, en: m.en, note: 'My sentence · ' + mineNote(m), mine: true };
@@ -217,6 +232,7 @@
   // btn (optional): the play button that was tapped — it shows "loading" and any problem is explained.
   async function playClip(a, btn) {
     if (!a) return false;
+    if (a.tts) { if (cancelClip) cancelClip(); await speak(a.tts, a.lang); return true; } // phone voice (see audioFor)
     const c = typeof a === 'string' ? { src: a } : a;
     const say = (msg) => { if (btn) toast(msg, 4500); };
     const local = c.src.startsWith('blob:'); // a friend's recording, stored on this phone: always plays, even offline
@@ -311,7 +327,13 @@
   function audioFor(it) {
     if (it.audio) return it.audio;
     const v = it.ha && FRIEND.get(friendKey(it.ha));
-    return v ? { src: v.url, credit: '🎙 recorded by ' + (v.by || 'a friend'), friend: true } : null;
+    if (v) return { src: v.url, credit: '🎙 recorded by ' + (v.by || 'a friend'), friend: true };
+    // French (and later Arabic): the phone's own voice reads the line until a native recording or a friend's exists.
+    // Hausa has no phone voice, so it stays silent rather than mispronounced.
+    if (it.ha && S.lang !== 'ha' && S.settings.phoneVoice !== false && pickVoice(S.lang) && !it.ha.includes('…')) {
+      return { tts: it.ha, lang: S.lang, credit: 'phone voice · not a native speaker' };
+    }
+    return null;
   }
   // Lines still waiting for a voice: from the current unit to the end, then the earlier units.
   // Frames with "…" (Ban … ba) are left out — there is nothing natural to read.
@@ -331,7 +353,7 @@
 
   let recorder = null; // { items, i, by, state: 'idle' | 'rec' | 'review', stream, mr, blob, url, single, kept }
   function openRecorder(items, single) {
-    if (!items.length) { toast('Every line has a recording. Madalla!'); return; }
+    if (!items.length) { toast('Every line has a recording. ' + L('thanksShort')); return; }
     stopAll();
     recorder = { items, i: 0, by: (S.settings.recBy || S.settings.friend || '').trim(), state: 'idle', single: !!single, kept: 0 };
     render(); scrollTo(0, 0);
@@ -380,9 +402,9 @@
   function viewRecorder() {
     const R = recorder; const it = R.items[R.i];
     if (!it) {
-      view().innerHTML = `<div class="tile lime"><div class="label">Recording session done</div><h1 style="font-size:64px;margin:10px 0 6px">MADALLA!</h1>
+      view().innerHTML = `<div class="tile lime"><div class="label">Recording session done</div><h1 style="font-size:64px;margin:10px 0 6px">${L('bravo')}</h1>
         <div>${R.kept} new recording${R.kept === 1 ? '' : 's'}${R.by ? ' by <b>' + esc(R.by) + '</b>' : ''}. They now play in your lessons.</div>
-        <div class="small" style="margin-top:8px">Say thank you: <b>Na gode sosai!</b></div></div>
+        <div class="small" style="margin-top:8px">Say thank you: <b>${L('thanks')}</b></div></div>
         <button class="cta" type="button" id="recDone">Back to Progress <span>→</span></button>`;
       $('#recDone').onclick = () => { closeRecorder(); tab = 'progress'; render(); };
       return;
@@ -399,7 +421,7 @@
         <span class="count-label">${R.single ? 'record' : `${R.i + 1} / ${R.items.length}`}</span></div>
       <div class="tile lime meet">
         <div class="label">Record a friend · ${esc(it.unitName || '')}${R.by ? ' · ' + esc(R.by) : ''}</div>
-        <div class="hand">Don Allah, karanta wannan — please say this the way you normally would.</div>
+        <div class="hand">${esc(L('readThis'))}</div>
         <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(it.ha)}</div>
         <div class="meet-en">${esc(it.en)}</div>
       </div>
@@ -411,16 +433,16 @@
           <button class="btn ghost small" id="recAgain" type="button">↺ Record again</button></div>` : ''}
       <div class="row spread" style="margin-top:6px">
         <button class="lazy hand" id="recSkip" type="button" style="width:auto">${R.single ? 'Cancel' : 'Skip →'}</button>
-        <button class="flag ${flagged ? 'on' : ''}" id="recFlag" type="button" style="color:var(--ink)">⚑ ${flagged ? 'Flagged: not natural' : 'Not natural Hausa?'}</button></div>
+        <button class="flag ${flagged ? 'on' : ''}" id="recFlag" type="button" style="color:var(--ink)">⚑ ${flagged ? 'Flagged: not natural' : `Not natural ${LANGS[S.lang].name}?`}</button></div>
     </div>`;
-    $('#recX').onclick = () => { const k = R.kept; closeRecorder(); render(); if (k) toast(`${k} recording${k === 1 ? '' : 's'} kept. Na gode!`); };
+    $('#recX').onclick = () => { const k = R.kept; closeRecorder(); render(); if (k) toast(`${k} recording${k === 1 ? '' : 's'} kept. ${L('thanksShort')}`); };
     $('#recGo').onclick = () => (R.state === 'rec' ? recStop() : recStart());
     $('#recSkip').onclick = () => { if (R.state === 'rec') return; if (R.single) { closeRecorder(); render(); } else recNext(); };
     $('#recFlag').onclick = () => {
       const k = deckKey(it.id);
       if (S.flags[k]) delete S.flags[k];
       else {
-        const fix = prompt('What would a Hausa speaker say instead? (optional — type it, or leave empty)', '');
+        const fix = prompt(`What would ${speakerName()} say instead? (optional — type it, or leave empty)`, '');
         S.flags[k] = { en: it.en, ha: it.ha, at: dayKey(), fix: (fix || '').trim() };
       }
       save(); render();
@@ -483,27 +505,28 @@
       ${S.settings.cue ? `<div class="small muted" style="margin:4px 2px 0">Your plan: <b>${esc(S.settings.cue)}</b></div>` : `<div class="small" style="margin:4px 2px 0"><a href="#" data-go="settings">Set your “after I ___, I study” plan →</a></div>`}`;
   }
   function viewToday() {
-    if (S.lang === 'fr') return viewTodayFrench();
     if (S.lang === 'ar') return viewTodayArabic();
-    const c = course(); const all = flat(); const pos = S.pos.ha || 0;
+    if (!course()) return viewTodayFrench();
+    const c = course(); const all = flat(); const pos = S.pos[S.lang] || 0;
     const due = dueReviews().length; const finished = pos >= all.length;
     const cur = all[Math.min(pos, all.length - 1)]; const unit = c.units[cur.ui];
     const m = todaysMission();
     let start = 0; for (let i = 0; i < cur.ui; i++) start += c.units[i].steps.length;
     const left = unit.steps.slice(Math.max(0, pos - start)).filter(isPractice).length;
-    const headline = finished ? 'MADALLA!' : (unit.headline || unit.title);
+    const headline = finished ? L('bravo') : (unit.headline || unit.title);
     view().innerHTML = `
       ${statusCard()}
       <div class="tile lime hero" style="margin-top:14px">
-        <div><span class="pill">${finished ? 'Phase 1 complete' : `${unitLabel(unit)}${unit.review ? '' : ' · ' + esc(unit.short || unit.title)}`}</span></div>
+        <div><span class="pill">${finished ? (S.lang === 'ha' ? 'Phase 1 complete' : 'All units done') : `${unitLabel(unit)}${unit.review ? '' : ' · ' + esc(unit.short || unit.title)}`}</span></div>
         <div class="headline ${headline.length > 9 ? 'long' : ''}">${headline.split(' ').map(esc).join('<br>')}</div>
-        <div class="hero-foot"><span class="serif">${esc(finished ? '“Wonderful.”' : (unit.tagline || ''))}</span>
-          <span class="label">${finished ? 'next: your 5-minute conversation' : `${left} left in unit`} · ${due} to review</span></div>
+        <div class="hero-foot"><span class="serif">${esc(finished ? L('bravoEn') : (unit.tagline || ''))}</span>
+          <span class="label">${finished ? (S.lang === 'ha' ? 'next: your 5-minute conversation' : 'reviews keep coming · more units soon') : `${left} left in unit`} · ${due} to review</span></div>
       </div>
       <div class="bento2 notched" style="margin-top:10px">
         <div class="tile sky"><div class="num">${knownCount()}</div><div class="caption">sentences you<br>can say</div></div>
-        <div class="tile pink"><div class="num">${countDays(7)}/7</div><div class="caption">days this week —<br>sannu-sannu</div></div>
+        <div class="tile pink"><div class="num">${countDays(7)}/7</div><div class="caption">days this week —<br>${esc(L('slow'))}</div></div>
       </div>
+      ${c.withLT ? ltCard() : ''}
       <button class="cta" data-act="full" type="button">Start today’s session <span>→</span></button>
       <button class="lazy hand" data-act="lazy" type="button">or a lazy day · 5 minutes</button>
       ${MX() && mxPool().list.length ? `<button class="lazy hand" data-act="matrix" type="button" style="padding-top:0">or play the Matrix · build your own sentences ↗</button>` : ''}
@@ -512,12 +535,28 @@
         <div class="ha">${esc(m.ha)}</div><div class="small">${esc(m.text)}</div>
         <button class="btn small ${m.done ? 'primary' : ''}" data-act="mission" type="button" style="margin-top:12px">${m.done ? '✓ Done — nice!' : 'I did it'}</button>${DOODLE.keke}</div>`
         : `<div class="tile mint mission"><div class="label">Today’s mission</div><div class="small" style="margin-top:8px">Finish your first session to unlock a phrase to use on a real person today.</div>${DOODLE.keke}</div>`}
-      <div class="tile pink"><div class="label">Stage 2 · Bridge</div>
+      ${S.lang === 'ha' ? `<div class="tile pink"><div class="label">Stage 2 · Bridge</div>
         <div style="margin-top:6px">Heard something good today? Keep it. ${listenWeek()} listening session${listenWeek() === 1 ? '' : 's'} this week — aim for 2–3.</div>
         <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn small primary" data-act="mine" type="button">+ Add a sentence</button>
-          <button class="btn small" data-act="listen" type="button">🎧 Listening routine</button></div></div>
-      <div class="tile"><div class="label">Reward</div><div style="margin-top:6px">After your session, pick something from <a href="#" data-go="media">Culture</a> — music, a Kannywood scene, BBC Hausa. Keep a favourite just for after practice.</div></div>`;
+          <button class="btn small" data-act="listen" type="button">🎧 Listening routine</button></div></div>` : ''}
+      <div class="tile"><div class="label">Reward</div><div style="margin-top:6px">After your session, pick something from <a href="#" data-go="media">Culture</a> — ${esc(L('reward'))}. Keep a favourite just for after practice.</div></div>`;
     wireToday();
+    if (c.withLT) wireLT();
+  }
+  // French: Language Transfer is the teacher; Magana's units review the same ground.
+  function ltCard() {
+    const n = S.fr.track;
+    return `<div class="card stack" style="margin-top:10px"><div class="prompt-label">Your teacher · Language Transfer</div>
+      <div class="row spread"><h2 style="margin:0">Next: track ${n + 1}</h2>
+        <a class="btn small ghost" href="https://www.languagetransfer.org/french" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a></div>
+      <div class="small muted">Do the track first (10–15 min), then today's session reviews it. Each track counts as a practice day. Pause before every answer and say it out loud — that pause is the whole method.</div>
+      <div class="row wrap" style="gap:8px"><button class="btn small primary" data-act="track" type="button">✓ I finished track ${n + 1}</button>
+        <button class="btn small ghost" data-act="minus" type="button" aria-label="One track back">− track</button><button class="btn small ghost" data-act="plus" type="button" aria-label="One track on">+ track</button></div></div>`;
+  }
+  function wireLT() {
+    $('[data-act=track]').onclick = () => { S.fr.track++; logDay('fr', { min: 10, n: 1, mode: 'lt' }); toast(`Track ${S.fr.track} logged. Practice day counted.`); render(); };
+    $('[data-act=minus]').onclick = () => { S.fr.track = Math.max(0, S.fr.track - 1); save(); render(); };
+    $('[data-act=plus]').onclick = () => { S.fr.track++; save(); render(); };
   }
   function wireToday() {
     $$('[data-act=full]').forEach((b) => b.onclick = () => startRunner('full'));
@@ -593,7 +632,7 @@
     const min = Math.max(1, Math.round((Date.now() - r.t0) / 60000));
     const m = todaysMission();
     view().innerHTML = `
-      <div class="tile lime"><div class="label">Session done</div><h1 style="font-size:64px;margin:10px 0 6px">MADALLA!</h1>
+      <div class="tile lime"><div class="label">Session done</div><h1 style="font-size:64px;margin:10px 0 6px">${L('bravo')}</h1>
         <div>${min} min · ${r.n} sentence${r.n === 1 ? '' : 's'} practised · you can now say <b>${knownCount()}</b> sentences.</div>
         ${dotsHtml()}</div>
       ${m ? `<div class="tile mint mission"><div class="label">Now use it</div><div class="ha">${esc(m.ha)}</div><div class="small">${esc(m.text)}</div>${DOODLE.keke}</div>` : ''}
@@ -612,7 +651,7 @@
     const r = runner; const it = r.items[r.i];
     const au = audioFor(it); // native recording, or a friend's
     // cards without a native recording can be recorded by a Hausa speaker, right here
-    const recBtn = !it.audio && it.ha && !it.ha.includes('…') ? `<button class="flag" id="recThis" type="button">🎙 ${au ? 'Record again' : 'Record a friend'}</button>` : '';
+    const recBtn = !it.audio && it.ha && !it.ha.includes('…') ? `<button class="flag" id="recThis" type="button">🎙 ${au && !au.tts ? 'Record again' : 'Record a friend'}</button>` : '';
     const pct = Math.round((r.i / r.items.length) * 100);
     const hf = S.settings.handsFree;
     const head = `<div class="runner-head"><button class="x" id="quit" type="button" aria-label="Stop the session">✕</button>
@@ -653,7 +692,7 @@
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
         <div class="row spread" style="margin-top:6px">
           <span class="no-audio">${au ? '▶ ' + esc(au.credit || 'native speaker') : 'no recording yet'}</span>
-          <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
+          <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for ' + speakerName()}</button>
         </div>
         ${recBtn ? `<div class="row" style="justify-content:flex-end">${recBtn}</div>` : ''}
         ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
@@ -679,7 +718,7 @@
         ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
         <div class="row spread" style="margin-top:6px">
           <span class="no-audio">${au ? '▶ ' + esc(au.credit || 'native speaker') : 'no recording yet'}</span>
-          <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>
+          <button class="flag ${flagged ? 'on' : ''}" id="flag" type="button">⚑ ${flagged ? 'Flagged to check' : 'Flag for ' + speakerName()}</button>
         </div>
         ${recBtn ? `<div class="row" style="justify-content:flex-end">${recBtn}</div>` : ''}
         ${hf ? `<div class="hand" style="margin-top:14px;color:var(--lime)">hands-free: moving on…</div>` : `<div class="grade">
@@ -739,7 +778,7 @@
         const k = deckKey(it.id); const b = e.currentTarget;
         if (S.flags[k]) delete S.flags[k]; else S.flags[k] = { en: it.en, ha: it.ha, at: dayKey() };
         save(); const on = !!S.flags[k];
-        b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for a Hausa speaker');
+        b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for ' + speakerName());
       };
       (async () => {
         if (au) await playClip(au); else await sleep(400);
@@ -779,9 +818,11 @@
     }).join('');
     view().innerHTML = `
       <h1>${LANGS[S.lang].name} course</h1>
-      <div class="warnbox">These lessons were written by Claude and have <b>not yet been checked by a native speaker</b>. Use ⚑ in a session to flag anything a Hausa speaker corrects. Hausa spelling does not mark tone or vowel length, so trust the audio over the spelling.</div>
+      <div class="warnbox">These lessons were written by Claude and have <b>not yet been checked by a native speaker</b>. Use ⚑ in a session to flag anything ${speakerName()} corrects. ${esc(L('spelling'))}</div>
       <div class="card"><div class="prompt-label">How these lessons work</div>
-        <div class="small">Like Language Transfer: you are given an idea, then asked to build sentences with it. Pause, say it out loud, then check. No memorising lists. Every sentence you build goes into your review deck, which brings it back just before you would forget it.</div></div>
+        <div class="small">${c.withLT
+          ? 'Language Transfer teaches; these units make it stick. They cover the same ground as its early tracks — in the same order, with different sentences — so do a track, then a session here. Every sentence you build goes into your review deck, which brings it back just before you would forget it.'
+          : 'Like Language Transfer: you are given an idea, then asked to build sentences with it. Pause, say it out loud, then check. No memorising lists. Every sentence you build goes into your review deck, which brings it back just before you would forget it.'}</div></div>
       ${S.lang === 'ha' ? `<div class="tile lime"><div class="label">Stage 2 · Bridge</div>
         <div class="headline long" style="font-size:44px;margin:6px 0">REAL HAUSA</div>
         <div class="small">Keep the sentences you hear (<b>${myMine().length}</b> so far), train your ear on BBC / DW / VOA Hausa with a 15-minute routine, and check when you’re ready for Stage 3.</div>
@@ -974,14 +1015,14 @@
   }
   function mxFlagBtn(s) {
     const k = 'ha:mx:' + s.ha.toLowerCase();
-    return `<button class="flag ${S.flags[k] ? 'on' : ''}" id="mxFlag" type="button">⚑ ${S.flags[k] ? 'Flagged to check' : 'Flag for a Hausa speaker'}</button>`;
+    return `<button class="flag ${S.flags[k] ? 'on' : ''}" id="mxFlag" type="button">⚑ ${S.flags[k] ? 'Flagged to check' : 'Flag for ' + speakerName()}</button>`;
   }
   function wireMxFlag(s) {
     const b = $('#mxFlag'); if (!b) return;
     b.onclick = () => {
       const k = 'ha:mx:' + s.ha.toLowerCase();
       if (S.flags[k]) delete S.flags[k]; else S.flags[k] = { en: s.en + mxHint(s), ha: s.ha, at: dayKey() };
-      save(); const on = !!S.flags[k]; b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for a Hausa speaker');
+      save(); const on = !!S.flags[k]; b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for ' + speakerName());
     };
   }
   function viewMatrixDrill() {
@@ -1633,32 +1674,34 @@
     }
     const minutes = Object.values(S.days).reduce((a, day) => a + Object.values(day).reduce((b, x) => b + (x.min || 0), 0), 0);
     const flags = Object.entries(S.flags);
-    const friend = S.settings.friend || 'your Hausa-speaking friend';
-    const waiting = S.lang === 'ha' ? recordList().length : 0;
+    const lname = LANGS[S.lang].name; const lessons = !!course();
+    const friend = S.settings.friend || `a friend who speaks ${lname}`;
+    const waiting = lessons ? recordList().length : 0;
+    const myVoices = [...FRIEND].filter(([k]) => k.startsWith(S.lang + ':'));
     view().innerHTML = `
       <h1>Progress</h1>
       <div class="stats">
-        <div class="card"><div class="stat">${knownCount('ha')}</div><div class="small muted">Hausa sentences you can say</div></div>
+        <div class="card"><div class="stat">${knownCount(lessons ? S.lang : 'ha')}</div><div class="small muted">${lessons ? lname : 'Hausa'} sentences you can say</div></div>
         <div class="card"><div class="stat">${countDays(30)}</div><div class="small muted">practice days, last 30</div></div>
         <div class="card"><div class="stat">${bestNeverMissTwice()}</div><div class="small muted">best run (never missing twice)</div></div>
       </div>
       <div class="card"><div class="prompt-label">Last 8 weeks</div><div class="row small muted" style="gap:14px;margin-bottom:6px"><span>■ <span style="color:var(--brand)">Hausa</span></span><span>■ <span style="color:#6a5acd">French / Arabic</span></span><span>${minutes} min total</span></div>
         <div class="grid">${cells}</div></div>
       <div class="card stack"><div class="prompt-label">Weekly check-in · accountability</div>
-        <div>Once a week, record yourself saying everything you can in Hausa — greetings, what you're doing, what you want. Send it to <b>${esc(friend)}</b> and ask them to reply in Hausa.</div>
+        <div>Once a week, record yourself saying everything you can in ${lessons ? lname : 'Hausa'} — greetings, what you're doing, what you want. Send it to <b>${esc(friend)}</b> and ask them to reply in ${lessons ? lname : 'Hausa'}.</div>
         <div class="row" style="gap:14px"><button class="rec ${rec ? 'live' : ''}" id="recBtn" type="button" aria-label="Record">${rec ? '■' : '●'}</button>
           <div class="small muted">${rec ? 'Recording… tap to stop.' : recBlob ? 'Recorded. Listen, then share.' : 'Tap to record (stays on your phone).'}</div></div>
         ${recBlob ? `<audio controls src="${URL.createObjectURL(recBlob)}" style="width:100%"></audio><button class="btn primary" id="shareRec" type="button">Share to WhatsApp…</button>` : ''}
       </div>
-      ${S.lang === 'ha' ? `<div class="card stack"><div class="prompt-label">Record a friend</div>
-        <div><b>${FRIEND.size}</b> line${FRIEND.size === 1 ? '' : 's'} recorded by friends · <b>${waiting}</b> still without any recording.</div>
-        <div class="small muted">Sit with a Hausa speaker and hand them the phone. They read each line aloud the way they'd really say it; you keep the good takes. Their voice then plays in your lessons, offline too. If a line isn't natural Hausa, they tap ⚑ and tell you what they'd say. Recordings stay on this phone — back them up in Settings.</div>
+      ${lessons ? `<div class="card stack"><div class="prompt-label">Record a friend</div>
+        <div><b>${myVoices.length}</b> ${lname} line${myVoices.length === 1 ? '' : 's'} recorded by friends · <b>${waiting}</b> still without a native recording.</div>
+        <div class="small muted">Sit with ${speakerName()} and hand them the phone. They read each line aloud the way they'd really say it; you keep the good takes. Their voice then plays in your lessons, offline too${S.lang === 'ha' ? '' : ' (and replaces the phone voice)'}. If a line isn't natural ${lname}, they tap ⚑ and tell you what they'd say. Recordings stay on this phone — back them up in Settings.</div>
         <label class="field"><span>Who is recording?</span><input type="text" id="recBy" placeholder="Their name" value="${esc(S.settings.recBy || S.settings.friend)}"></label>
         <button class="btn primary" id="recSession" type="button">🎙 Start a recording session</button>
-        ${FRIEND.size ? `<details><summary class="small">Your friends' recordings (${FRIEND.size})</summary><ul class="voices">${[...FRIEND].filter(([k]) => k.startsWith(S.lang + ':')).map(([k, v]) => `<li><button class="btn small ghost" type="button" data-vplay="${esc(k)}">▶</button> <b>${esc(v.ha)}</b> <span class="small muted">· ${esc(v.by || 'friend')}</span> <button class="btn small ghost" type="button" data-vdel="${esc(k)}" aria-label="Delete">✕</button></li>`).join('')}</ul></details>` : ''}
+        ${myVoices.length ? `<details><summary class="small">Your friends' recordings (${myVoices.length})</summary><ul class="voices">${myVoices.map(([k, v]) => `<li><button class="btn small ghost" type="button" data-vplay="${esc(k)}">▶</button> <b>${esc(v.ha)}</b> <span class="small muted">· ${esc(v.by || 'friend')}</span> <button class="btn small ghost" type="button" data-vdel="${esc(k)}" aria-label="Delete">✕</button></li>`).join('')}</ul></details>` : ''}
       </div>` : ''}
       <div class="card"><div class="prompt-label">Flagged for a native speaker (${flags.length})</div>
-        ${flags.length ? `<div class="small muted">Show these to a Hausa speaker and ask if they sound natural.</div><ul>${flags.map(([, f]) => `<li><b>${esc(f.ha)}</b> — ${esc(f.en)}${f.fix ? `<br><span class="small">A speaker would say: <b>${esc(f.fix)}</b></span>` : ''}</li>`).join('')}</ul>` : '<div class="small muted">Nothing flagged yet.</div>'}
+        ${flags.length ? `<div class="small muted">Show these to a speaker of the language and ask if they sound natural.</div><ul>${flags.map(([, f]) => `<li><b>${esc(f.ha)}</b> — ${esc(f.en)}${f.fix ? `<br><span class="small">A speaker would say: <b>${esc(f.fix)}</b></span>` : ''}</li>`).join('')}</ul>` : '<div class="small muted">Nothing flagged yet.</div>'}
       </div>`;
     $('#recBtn').onclick = toggleRec;
     const by = $('#recBy'); if (by) by.oninput = (e) => { S.settings.recBy = e.target.value; save(); };
@@ -1685,7 +1728,7 @@
     const ext = recBlob.type.includes('mp4') ? 'm4a' : 'webm';
     const file = new File([recBlob], `hausa-checkin-${dayKey()}.${ext}`, { type: recBlob.type });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: 'My Hausa check-in this week. Ka/Ki gyara min! (Correct me!)' }); } catch (e) { /* cancelled */ }
+      try { await navigator.share({ files: [file], text: `My ${course() ? LANGS[S.lang].name : 'Hausa'} check-in this week. ${course() ? L('correctMe') : LW.ha.correctMe}` }); } catch (e) { /* cancelled */ }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
       toast('Saved the file. Send it from WhatsApp as an attachment.');
@@ -1711,6 +1754,7 @@
         <label class="field"><span>Thinking pause before the answer: <b id="pv">${s.pause}s</b></span><input type="range" id="pause" min="3" max="15" value="${s.pause}" style="width:100%"></label>
         <label class="field"><span>Voice speed: <b id="rv">${s.rate}</b></span><input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="${s.rate}" style="width:100%"></label>
         <div class="switch"><span>🎧 Hands-free mode</span><input type="checkbox" id="hf2" ${s.handsFree ? 'checked' : ''}></div>
+        <div class="switch"><span>🗣 French: the phone’s voice reads lines that have no native recording${pickVoice('fr') ? '' : ' (no French voice found on this phone)'}</span><input type="checkbox" id="pvoice" ${s.phoneVoice !== false ? 'checked' : ''}></div>
         <label class="field"><span>Data saver</span><select id="ds">
           <option value="auto" ${s.dataSaver === 'auto' ? 'selected' : ''}>Auto — on when offline or on mobile data</option>
           <option value="on" ${s.dataSaver === 'on' ? 'selected' : ''}>Always on (out and about)</option>
@@ -1733,6 +1777,7 @@
     $('#pause').oninput = (e) => { s.pause = +e.target.value; $('#pv').textContent = s.pause + 's'; save(); };
     $('#rate').oninput = (e) => { s.rate = +e.target.value; $('#rv').textContent = s.rate; save(); };
     $('#hf2').onchange = (e) => { s.handsFree = e.target.checked; save(); };
+    $('#pvoice').onchange = (e) => { s.phoneVoice = e.target.checked; save(); };
     $('#ds').onchange = (e) => { s.dataSaver = e.target.value; save(); renderNetChip(); };
     $('#testVoice').onclick = () => speak('How would you say: I am coming?');
     $('#exp').onclick = () => {

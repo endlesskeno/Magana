@@ -1,5 +1,9 @@
 # Audio: where it comes from and how clips are made
 
+**French** has its own, simpler pipeline: Tatoeba sentence recordings and Lingua Libre word recordings, matched by exact
+text with `node tools\fetch-french-audio.js`, plus the phone's French voice for the rest — see
+[06-french-course-plan.md](06-french-course-plan.md#audio). Everything below is about **Hausa**.
+
 ## Sources
 
 | Source | What | Files | Licence |

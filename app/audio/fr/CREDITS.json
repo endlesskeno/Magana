@@ -1,0 +1,961 @@
+[
+ {
+  "file": "tatoeba/3557547.mp3",
+  "text": "Bonjour.",
+  "source": "https://tatoeba.org/sentences/show/3557547",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-monsieur.mp3",
+  "text": "Monsieur",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-monsieur.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-madame.mp3",
+  "text": "Madame",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-madame.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-bonsoir.mp3",
+  "text": "Bonsoir",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-bonsoir.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-merci.mp3",
+  "text": "Merci",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-merci.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-beaucoup.mp3",
+  "text": "Beaucoup",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-beaucoup.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-merci_beaucoup.mp3",
+  "text": "Merci beaucoup",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-merci_beaucoup.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-s_il_vous_pla_t.mp3",
+  "text": "S'il vous plaît",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-s%E2%80%99il_vous_pla%C3%AEt.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-comment_allez-vous.mp3",
+  "text": "Comment allez-vous ?",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_allez-vous.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-tr_s.mp3",
+  "text": "Très",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-tr%C3%A8s.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-bien.mp3",
+  "text": "Bien",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-bien.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-XANA000-tr_s_bien_merci.mp3",
+  "text": "Très bien, merci",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-XANA000-tr%C3%A8s_bien,_merci.wav",
+  "author": "XANA000",
+  "license": "CC0"
+ },
+ {
+  "file": "tatoeba/8973.mp3",
+  "text": "Et vous ?",
+  "source": "https://tatoeba.org/sentences/show/8973",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/14970.mp3",
+  "text": "Ça va ?",
+  "source": "https://tatoeba.org/sentences/show/14970",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-salut.mp3",
+  "text": "Salut",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-salut.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-au_revoir.mp3",
+  "text": "Au revoir",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-au_revoir.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-bonne_journ_e.mp3",
+  "text": "Bonne journée",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-bonne_journ%C3%A9e.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/10968777.mp3",
+  "text": "Bonne soirée.",
+  "source": "https://tatoeba.org/sentences/show/10968777",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-_demain.mp3",
+  "text": "À demain",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-%C3%A0_demain.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-excusez-moi.mp3",
+  "text": "Excusez-moi",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-excusez-moi.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-pardon.mp3",
+  "text": "Pardon",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-pardon.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-de_rien.mp3",
+  "text": "De rien",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-de_rien.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/10807.mp3",
+  "text": "Ça va, merci.",
+  "source": "https://tatoeba.org/sentences/show/10807",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/5960.mp3",
+  "text": "Bonjour, comment allez-vous ?",
+  "source": "https://tatoeba.org/sentences/show/5960",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/4189529.mp3",
+  "text": "Comment ça va ?",
+  "source": "https://tatoeba.org/sentences/show/4189529",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-normal.mp3",
+  "text": "Normal",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-normal.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-g_n_ral.mp3",
+  "text": "Général",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-g%C3%A9n%C3%A9ral.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-local.mp3",
+  "text": "Local",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-local.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-c_est.mp3",
+  "text": "C'est",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-c%E2%80%99est.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/3597384.mp3",
+  "text": "C'est normal.",
+  "source": "https://tatoeba.org/sentences/show/3597384",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-possible.mp3",
+  "text": "Possible",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-possible.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-important.mp3",
+  "text": "Important",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-important.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-diff_rent.mp3",
+  "text": "Différent",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-diff%C3%A9rent.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2397216.mp3",
+  "text": "C'est important.",
+  "source": "https://tatoeba.org/sentences/show/2397216",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-mais.mp3",
+  "text": "Mais",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-mais.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-oui.mp3",
+  "text": "Oui",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-oui.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-non.mp3",
+  "text": "Non",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-non.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/430285.mp3",
+  "text": "C'est très bien.",
+  "source": "https://tatoeba.org/sentences/show/430285",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/477741.mp3",
+  "text": "C'est ça.",
+  "source": "https://tatoeba.org/sentences/show/477741",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/825119.mp3",
+  "text": "Ce n'est rien.",
+  "source": "https://tatoeba.org/sentences/show/825119",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/10194395.mp3",
+  "text": "C'est moi !",
+  "source": "https://tatoeba.org/sentences/show/10194395",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/379613.mp3",
+  "text": "Il est intelligent.",
+  "source": "https://tatoeba.org/sentences/show/379613",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/920629.mp3",
+  "text": "Excellent !",
+  "source": "https://tatoeba.org/sentences/show/920629",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-pour.mp3",
+  "text": "Pour",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-pour.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-moi.mp3",
+  "text": "Moi",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-moi.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/1156667.mp3",
+  "text": "C'est pour moi.",
+  "source": "https://tatoeba.org/sentences/show/1156667",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-vous.mp3",
+  "text": "Vous",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-vous.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-lui.mp3",
+  "text": "Lui",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-lui.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-elle.mp3",
+  "text": "Elle",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-elle.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-nous.mp3",
+  "text": "Nous",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-nous.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-aussi.mp3",
+  "text": "Aussi",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-aussi.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/433586.mp3",
+  "text": "Moi aussi.",
+  "source": "https://tatoeba.org/sentences/show/433586",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-_a.mp3",
+  "text": "Ça",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A7a.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-Gentil.mp3",
+  "text": "Gentil",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-Gentil.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2397179.mp3",
+  "text": "C'est gentil.",
+  "source": "https://tatoeba.org/sentences/show/2397179",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/6324570.mp3",
+  "text": "C'est à nous.",
+  "source": "https://tatoeba.org/sentences/show/6324570",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/3029768.mp3",
+  "text": "C'est à elle.",
+  "source": "https://tatoeba.org/sentences/show/3029768",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/1291411.mp3",
+  "text": "Il est gentil.",
+  "source": "https://tatoeba.org/sentences/show/1291411",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1153645.mp3",
+  "text": "Je le veux.",
+  "source": "https://tatoeba.org/sentences/show/1153645",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-Lyoko_-est-ce_que.mp3",
+  "text": "Est-ce que",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Lyoko%C3%AF-est-ce_que.wav",
+  "author": "Lyokoï",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/375871.mp3",
+  "text": "Pourquoi ?",
+  "source": "https://tatoeba.org/sentences/show/375871",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-parce_que.mp3",
+  "text": "Parce que",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-parce_que.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2586246.mp3",
+  "text": "Est-ce que c'est vous ?",
+  "source": "https://tatoeba.org/sentences/show/2586246",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-parler.mp3",
+  "text": "Parler",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-parler.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-fran_ais.mp3",
+  "text": "Français",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-fran%C3%A7ais.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-Anglais.mp3",
+  "text": "Anglais",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-Anglais.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-Lyoko_-haoussa.mp3",
+  "text": "Haoussa",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Lyoko%C3%AF-haoussa.wav",
+  "author": "Lyokoï",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-avec.mp3",
+  "text": "Avec",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-avec.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-manger.mp3",
+  "text": "Manger",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-manger.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-acheter.mp3",
+  "text": "Acheter",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-acheter.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-maintenant.mp3",
+  "text": "Maintenant",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-maintenant.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-faire.mp3",
+  "text": "Faire",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-faire.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-trouver.mp3",
+  "text": "Trouver",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-trouver.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/439274.mp3",
+  "text": "Que voulez-vous manger ?",
+  "source": "https://tatoeba.org/sentences/show/439274",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/2707089.mp3",
+  "text": "Je parle français.",
+  "source": "https://tatoeba.org/sentences/show/2707089",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2691259.mp3",
+  "text": "Je ne parle pas français.",
+  "source": "https://tatoeba.org/sentences/show/2691259",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-un_peu.mp3",
+  "text": "Un peu",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-un_peu.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "tatoeba/6454495.mp3",
+  "text": "Je parle un peu français.",
+  "source": "https://tatoeba.org/sentences/show/6454495",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-chercher.mp3",
+  "text": "Chercher",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-chercher.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/1511205.mp3",
+  "text": "Je comprends.",
+  "source": "https://tatoeba.org/sentences/show/1511205",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/3528.mp3",
+  "text": "Je ne comprends pas.",
+  "source": "https://tatoeba.org/sentences/show/3528",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/131350.mp3",
+  "text": "Il parle français.",
+  "source": "https://tatoeba.org/sentences/show/131350",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1979237.mp3",
+  "text": "Non, je ne comprends pas.",
+  "source": "https://tatoeba.org/sentences/show/1979237",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/6219281.mp3",
+  "text": "Excusez-moi mais je ne comprends pas.",
+  "source": "https://tatoeba.org/sentences/show/6219281",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/6463142.mp3",
+  "text": "Je parle français et anglais.",
+  "source": "https://tatoeba.org/sentences/show/6463142",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/5268607.mp3",
+  "text": "Vous ne parlez pas français ?",
+  "source": "https://tatoeba.org/sentences/show/5268607",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/5834933.mp3",
+  "text": "Je mange beaucoup.",
+  "source": "https://tatoeba.org/sentences/show/5834933",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/14077.mp3",
+  "text": "Parlez-vous français ?",
+  "source": "https://tatoeba.org/sentences/show/14077",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/5762767.mp3",
+  "text": "Parlez français, s'il vous plaît.",
+  "source": "https://tatoeba.org/sentences/show/5762767",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-j_ai.mp3",
+  "text": "J'ai",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-j%E2%80%99ai.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2299592.mp3",
+  "text": "Je n'ai pas mangé.",
+  "source": "https://tatoeba.org/sentences/show/2299592",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1313534.mp3",
+  "text": "J'ai compris.",
+  "source": "https://tatoeba.org/sentences/show/1313534",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-Ncfavier-qu_est-ce_que.mp3",
+  "text": "Qu'est-ce que",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Ncfavier-qu%27est-ce_que.wav",
+  "author": "Ncfavier",
+  "license": "CC0"
+ },
+ {
+  "file": "tatoeba/3094.mp3",
+  "text": "Qu'est-ce que c'est ?",
+  "source": "https://tatoeba.org/sentences/show/3094",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-fait.mp3",
+  "text": "Fait",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-fait.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/1908789.mp3",
+  "text": "Je l'ai trouvé.",
+  "source": "https://tatoeba.org/sentences/show/1908789",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1843065.mp3",
+  "text": "Je l'ai fait.",
+  "source": "https://tatoeba.org/sentences/show/1843065",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-hier.mp3",
+  "text": "Hier",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-hier.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-d_j_.mp3",
+  "text": "Déjà",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-d%C3%A9j%C3%A0.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/7070.mp3",
+  "text": "Je l'ai acheté.",
+  "source": "https://tatoeba.org/sentences/show/7070",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/6887.mp3",
+  "text": "Je l'ai déjà fait.",
+  "source": "https://tatoeba.org/sentences/show/6887",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1978165.mp3",
+  "text": "Je ne l'ai pas fait.",
+  "source": "https://tatoeba.org/sentences/show/1978165",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/919340.mp3",
+  "text": "C'est fait.",
+  "source": "https://tatoeba.org/sentences/show/919340",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/373915.mp3",
+  "text": "Ça ne fait rien.",
+  "source": "https://tatoeba.org/sentences/show/373915",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-vous_tes.mp3",
+  "text": "Vous êtes",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-vous_%C3%AAtes.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-ici.mp3",
+  "text": "Ici",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-ici.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-Pamputt-Nig_rian.mp3",
+  "text": "Nigérian",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Pamputt-Nig%C3%A9rian.wav",
+  "author": "Pamputt",
+  "license": "CC0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-fatigu_.mp3",
+  "text": "Fatigué",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-fatigu%C3%A9.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/332410.mp3",
+  "text": "Je suis très fatigué.",
+  "source": "https://tatoeba.org/sentences/show/332410",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/7491973.mp3",
+  "text": "Prêt !",
+  "source": "https://tatoeba.org/sentences/show/7491973",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-s_r.mp3",
+  "text": "Sûr",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-s%C3%BBr.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-LoquaxFR-content.mp3",
+  "text": "Content",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-content.wav",
+  "author": "LoquaxFR",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-o_.mp3",
+  "text": "Où",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-o%C3%B9.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-d_o_.mp3",
+  "text": "D'où",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-d%27o%C3%B9.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-quand.mp3",
+  "text": "Quand",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-quand.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/338111.mp3",
+  "text": "Comment vous appelez-vous ?",
+  "source": "https://tatoeba.org/sentences/show/338111",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-XANA000-je_m_appelle.mp3",
+  "text": "Je m'appelle",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-XANA000-je_m%E2%80%99appelle.wav",
+  "author": "XANA000",
+  "license": "CC0"
+ },
+ {
+  "file": "tatoeba/3525.mp3",
+  "text": "Je suis fatigué !",
+  "source": "https://tatoeba.org/sentences/show/3525",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/460762.mp3",
+  "text": "Je suis sûr.",
+  "source": "https://tatoeba.org/sentences/show/460762",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/3114037.mp3",
+  "text": "Je suis un peu fatigué.",
+  "source": "https://tatoeba.org/sentences/show/3114037",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/3162974.mp3",
+  "text": "Je ne suis pas content.",
+  "source": "https://tatoeba.org/sentences/show/3162974",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/4591917.mp3",
+  "text": "Je suis prêt !",
+  "source": "https://tatoeba.org/sentences/show/4591917",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1684391.mp3",
+  "text": "Elle n'est pas ici.",
+  "source": "https://tatoeba.org/sentences/show/1684391",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/6463063.mp3",
+  "text": "C'est ici.",
+  "source": "https://tatoeba.org/sentences/show/6463063",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/2190250.mp3",
+  "text": "C'est prêt.",
+  "source": "https://tatoeba.org/sentences/show/2190250",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/7411499.mp3",
+  "text": "Je suis avec lui.",
+  "source": "https://tatoeba.org/sentences/show/7411499",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/897511.mp3",
+  "text": "Bien sûr.",
+  "source": "https://tatoeba.org/sentences/show/897511",
+  "author": "sacredceltic",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/1957534.mp3",
+  "text": "Où êtes-vous ?",
+  "source": "https://tatoeba.org/sentences/show/1957534",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/134736.mp3",
+  "text": "Êtes-vous fatigué ?",
+  "source": "https://tatoeba.org/sentences/show/134736",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "ll/LL-Q150_fra_-WikiLucas00-aujourd_hui.mp3",
+  "text": "Aujourd'hui",
+  "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-aujourd%E2%80%99hui.wav",
+  "author": "WikiLucas00",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/6548.mp3",
+  "text": "Je vais le faire maintenant.",
+  "source": "https://tatoeba.org/sentences/show/6548",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/11496.mp3",
+  "text": "Je vais à la maison maintenant.",
+  "source": "https://tatoeba.org/sentences/show/11496",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/13849.mp3",
+  "text": "Je suis à la maison.",
+  "source": "https://tatoeba.org/sentences/show/13849",
+  "author": "vlecomte",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "file": "tatoeba/11145652.mp3",
+  "text": "Je suis au bureau.",
+  "source": "https://tatoeba.org/sentences/show/11145652",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/8741.mp3",
+  "text": "Je vais bien, merci. Et vous ?",
+  "source": "https://tatoeba.org/sentences/show/8741",
+  "author": "Aiji",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/132067.mp3",
+  "text": "Il est à la maison aujourd'hui.",
+  "source": "https://tatoeba.org/sentences/show/132067",
+  "author": "Phoenix",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "file": "tatoeba/10968868.mp3",
+  "text": "Je vais acheter à manger.",
+  "source": "https://tatoeba.org/sentences/show/10968868",
+  "author": "Adrien_FR",
+  "license": "CC BY-NC 4.0"
+ }
+]
