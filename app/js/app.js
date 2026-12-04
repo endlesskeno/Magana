@@ -857,19 +857,39 @@
   const MX_KIND = { pos: 'Statement', neg: 'Not', yn: 'Yes / no?', where: 'Where?', what: 'What?', when: 'When?' };
   const MX_WEIGHT = { pos: 3, neg: 2, yn: 2, where: 1, what: 1, when: 1 };
   const MX_WHO = { i: ['I', ''], km: ['you', 'man'], kf: ['you', 'woman'], he: ['he', ''], she: ['she', ''], we: ['we', ''], pl: ['you', 'all'], they: ['they', ''] };
+  // the few lines that differ per language
+  const MXT = {
+    ha: { opens: 'The Matrix opens after Unit 1, when you have met ina, kana, yana… and your first verbs.',
+      forms: 'every verb’s forms (ina <b>zuwa</b> but na <b>je</b>; ina <b>cin</b> abinci but na <b>ci</b>) and the words it may take are written out by hand.',
+      askLine: 'Don Allah, duba — would you say it like this?', done: 'NA GODE!',
+      youQ: 'In Hausa, “you” changes for a man or a woman (<b>kana</b> / <b>kina</b>). Which should people use when they ask <i>you</i>?',
+      youM: 'Ask me as a man · kana', youF: 'Ask me as a woman · kina', youSoon: 'they come with Units 1–5' },
+    fr: { opens: 'The Matrix opens in Unit 4, once you have met je veux and your first verbs.',
+      forms: 'every verb’s forms (je <b>viens</b> but vous <b>venez</b>; j’<b>ai</b> mangé but je <b>suis</b> allé) and the words it may take are written out by hand.',
+      askLine: 'S’il vous plaît — would you say it like this?', done: 'MERCI !',
+      youQ: 'French adds an -e for a woman: je suis allé → je suis allé<b>e</b>, je suis fatigué → fatigué<b>e</b>. Which should your answers use?',
+      youM: 'I’m a man · je suis allé', youF: 'I’m a woman · je suis allée', youSoon: 'they come with Units 4–8' },
+  };
+  const MT = (k) => (MXT[S.lang] || MXT.ha)[k];
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const mxOpts = () => ({ me: S.settings.me });
+  // a speaker's checks are kept per pattern: Hausa keys have no prefix ('je:past:neg'), other languages 'fr/aller:past:neg'
+  const mxPat = (sp) => (S.lang === 'ha' ? '' : S.lang + '/') + `${sp.verb}:${sp.aspect}:${sp.mode}`;
+  const mxMine = (k) => (S.lang === 'ha' ? !k.includes('/') : k.startsWith(S.lang + '/'));
+  const mxChecks = () => Object.entries(S.mxCheck || {}).filter(([k]) => mxMine(k));
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   const specKey = (p) => [p.verb, p.person, p.aspect, p.mode, p.obj, p.time].join('|');
   // Every sentence you can make right now (cached until your position moves or a speaker check changes).
   function mxPool() {
     const M = MX(); if (!M) return null;
-    const pos = S.pos[S.lang] || 0, sig = S.lang + ':' + pos + ':' + JSON.stringify(S.mxCheck || {}).length;
+    const pos = S.pos[S.lang] || 0, sig = S.lang + ':' + pos + ':' + JSON.stringify(S.mxCheck || {}).length + ':' + (S.settings.me || '');
     if (mxCache && mxCache.sig === sig) return mxCache;
     const idx = {}; flat().forEach((s, i) => { if (s.id) idx[s.id] = i; });
     const met = (n) => idx[n] != null && idx[n] < pos;
-    const bad = new Set(Object.entries(S.mxCheck || {}).filter(([, c]) => c.ok === false).map(([k]) => k));
-    const list = [], by = new Map();
+    const bad = new Set(mxChecks().filter(([, c]) => c.ok === false).map(([k]) => k));
+    const list = [], by = new Map(), opts = mxOpts();
     for (const spec of M.allSpecs()) {
-      const s = M.build(spec);
+      const s = M.build(spec, opts);
       if (bad.has(s.key) || !s.needs.every(met)) continue;
       list.push(s); by.set(specKey(spec), s);
     }
@@ -949,11 +969,11 @@
     if (!s) { toast('Nothing to make with that choice yet. Try another verb, box, or kind.'); return; }
     mx.screen = 'drill'; mxShow(s); scrollTo(0, 0);
   }
-  const mxHtml = (s) => s.parts.map((p, i) => `<span class="mxp ${p.role}">${esc(i === 0 ? p.ha.charAt(0).toUpperCase() + p.ha.slice(1) : p.ha)}</span>`).join(' ') + (/\?$/.test(s.ha) ? '?' : '');
+  const mxHtml = (s) => s.parts.map((p, i) => `<span class="mxp ${p.role}">${esc(i === 0 ? p.ha.charAt(0).toUpperCase() + p.ha.slice(1) : p.ha)}</span>`).join(' ') + (/ \?$/.test(s.ha) ? ' ?' : /\?$/.test(s.ha) ? '?' : '');
   const mxHint = (s) => s.hint ? ` (${s.hint})` : '';
   function mxCheckBadge(s) {
     const c = (S.mxCheck || {})[s.key];
-    return c && c.ok ? `✓ pattern checked by ${esc(c.by || 'a Hausa speaker')}` : 'pattern not yet checked by a Hausa speaker';
+    return c && c.ok ? `✓ pattern checked by ${esc(c.by || speakerName())}` : `pattern not yet checked by ${speakerName()}`;
   }
   function viewMatrix() {
     if (mx.screen === 'drill') return viewMatrixDrill();
@@ -963,14 +983,16 @@
     const verbs = mxVerbs();
     const cellHas = (p, a) => P.list.some((s) => s.spec.person === p && s.spec.aspect === a);
     const lwMet = (p, a) => { const x = M.LW[a][p]; return x && P.met(x[1]) ? x[0] : ''; };
-    const grid = `<div class="mx-grid"><span></span>${M.ASPECTS.map((a) => `<span class="h">${esc(a.label)}</span>`).join('')}
-      ${M.PERSONS.map((p) => `<span class="p">${esc(MX_WHO[p.id][0])}${MX_WHO[p.id][1] ? `<small>${esc(MX_WHO[p.id][1])}</small>` : ''}</span>${M.ASPECTS.map((a) => {
+    const who = (p) => p.who || MX_WHO[p.id];
+    const wide = M.ASPECTS.length > 4;
+    const grid = `<div class="mx-grid ${wide ? 'wide' : ''}" style="grid-template-columns:${wide ? '44px' : '58px'} repeat(${M.ASPECTS.length}, 1fr)"><span></span>${M.ASPECTS.map((a) => `<span class="h">${esc(a.label)}</span>`).join('')}
+      ${M.PERSONS.map((p) => `<span class="p">${esc(who(p)[0])}${who(p)[1] ? `<small>${esc(who(p)[1])}</small>` : ''}</span>${M.ASPECTS.map((a) => {
         const has = cellHas(p.id, a.id), on = mx.f.person === p.id && mx.f.aspect === a.id;
         return `<button class="mx-cell ${on ? 'on' : ''}" type="button" data-cell="${p.id}:${a.id}" ${has ? '' : 'disabled'}>${has ? esc(lwMet(p.id, a.id) || '✓') : '·'}</button>`;
       }).join('')}`).join('')}</div>`;
-    const checks = Object.values(S.mxCheck || {});
-    const patterns = new Set(M.allSpecs().map((sp) => `${sp.verb}:${sp.aspect}:${sp.mode}`)).size;
-    const bad = Object.entries(S.mxCheck || {}).filter(([, c]) => c.ok === false);
+    const checks = mxChecks().map(([, c]) => c);
+    const patterns = new Set(M.allSpecs().map(mxPat)).size;
+    const bad = mxChecks().filter(([, c]) => c.ok === false);
     view().innerHTML = `
       <button class="btn small ghost" id="mxBack" type="button">← Lessons</button>
       <h1>The Matrix</h1>
@@ -980,21 +1002,21 @@
       ${P.list.length ? `
       <div class="card"><div class="prompt-label">Who × when · tap a box to stay on it</div>${grid}
         <div class="prompt-label" style="margin-top:14px">Verb</div>
-        <div class="mx-chips">${verbs.map((v) => { const V = M.V.find((x) => x.id === v); return `<button class="chip ${mx.f.verb === v ? 'on' : ''}" type="button" data-verb="${v}">${esc(V.en.base)} · <b>${esc(V.verb || V.cont)}</b></button>`; }).join('')}</div>
+        <div class="mx-chips">${verbs.map((v) => { const V = M.V.find((x) => x.id === v); return `<button class="chip ${mx.f.verb === v ? 'on' : ''}" type="button" data-verb="${v}">${esc(V.en.base)} · <b>${esc(V.label || V.verb || V.cont)}</b></button>`; }).join('')}</div>
         <div class="prompt-label" style="margin-top:14px">Kinds</div>
         <div class="mx-chips">${[['pos', 'Statements'], ['neg', 'Not'], ['q', 'Questions']].map(([k, l]) => `<button class="chip ${mx.f.kinds.includes(k) ? 'on' : ''}" type="button" data-kind="${k}">${l}</button>`).join('')}</div>
         <button class="cta" id="mxGo" type="button">${mx.f.verb || mx.f.person ? 'Start with this' : 'Start · surprise me'} <span>→</span></button>
       </div>
       <div class="tile mint"><div class="label">Talk about you</div>
-        <div style="margin-top:6px">Someone asks you something in Hausa. Answer out loud about your own life, then compare with a model answer.</div>
-        <button class="btn small" id="mxYou" type="button" style="margin-top:12px">Answer questions →</button></div>` : '<div class="card small muted">The Matrix opens after Unit 1, when you have met ina, kana, yana… and your first verbs.</div>'}
+        <div style="margin-top:6px">Someone asks you something in ${esc(LANGS[S.lang].name)}. Answer out loud about your own life, then compare with a model answer.</div>
+        <button class="btn small" id="mxYou" type="button" style="margin-top:12px">Answer questions →</button></div>` : `<div class="card small muted">${esc(MT('opens'))}</div>`}
       <div class="card stack"><div class="prompt-label">Why you can trust these sentences</div>
-        <div class="small">• Nothing is glued together freely: every verb’s forms (ina <b>zuwa</b> but na <b>je</b>; ina <b>cin</b> abinci but na <b>ci</b>) and the words it may take are written out by hand.<br>
+        <div class="small">• Nothing is glued together freely: ${MT('forms')}<br>
         • Only words you have already met in a lesson are used — checked for every one of the ${M.allSpecs().length.toLocaleString()} possible sentences.<br>
         • You always see the correct sentence after you try — so you never practise your own guess.<br>
-        • A Hausa speaker can check one example of each pattern. A pattern they mark “not natural” is never shown again.</div>
+        • ${cap1(speakerName())} can check one example of each pattern. A pattern they mark “not natural” is never shown again.</div>
         <div><b>${checks.filter((c) => c.ok).length}</b> of ${patterns} patterns checked by a speaker${bad.length ? ` · <b>${bad.length}</b> switched off` : ''}.</div>
-        <button class="btn primary" id="mxCheck" type="button">✓ Check with a Hausa speaker</button>
+        <button class="btn primary" id="mxCheck" type="button">✓ Check with ${esc(speakerName())}</button>
         ${bad.length ? `<details><summary class="small">Switched off by a speaker (${bad.length})</summary><ul class="voices">${bad.map(([k, c]) => `<li><b>${esc(c.ha)}</b><span class="small">${c.fix ? 'say: ' + esc(c.fix) : ''}</span><button class="btn small ghost" type="button" data-mxon="${esc(k)}">Allow again</button></li>`).join('')}</ul></details>` : ''}
       </div>`;
     $('#mxBack').onclick = () => { closeMatrix(); render(); };
@@ -1011,16 +1033,16 @@
     const go = $('#mxGo'); if (go) go.onclick = mxStartDrill;
     const you = $('#mxYou'); if (you) you.onclick = () => { mx.screen = 'you'; mxAsk(); render(); scrollTo(0, 0); };
     $('#mxCheck').onclick = () => { mx.screen = 'check'; mx.ci = 0; render(); scrollTo(0, 0); };
-    $$('[data-mxon]').forEach((b) => b.onclick = () => { delete S.mxCheck[b.dataset.mxon]; delete S.flags['ha:mx:' + b.dataset.mxon]; save(); mxCache = null; render(); });
+    $$('[data-mxon]').forEach((b) => b.onclick = () => { delete S.mxCheck[b.dataset.mxon]; delete S.flags[S.lang + ':mx:' + b.dataset.mxon]; save(); mxCache = null; render(); });
   }
   function mxFlagBtn(s) {
-    const k = 'ha:mx:' + s.ha.toLowerCase();
+    const k = S.lang + ':mx:' + s.ha.toLowerCase();
     return `<button class="flag ${S.flags[k] ? 'on' : ''}" id="mxFlag" type="button">⚑ ${S.flags[k] ? 'Flagged to check' : 'Flag for ' + speakerName()}</button>`;
   }
   function wireMxFlag(s) {
     const b = $('#mxFlag'); if (!b) return;
     b.onclick = () => {
-      const k = 'ha:mx:' + s.ha.toLowerCase();
+      const k = S.lang + ':mx:' + s.ha.toLowerCase();
       if (S.flags[k]) delete S.flags[k]; else S.flags[k] = { en: s.en + mxHint(s), ha: s.ha, at: dayKey() };
       save(); const on = !!S.flags[k]; b.classList.toggle('on', on); b.textContent = '⚑ ' + (on ? 'Flagged to check' : 'Flag for ' + speakerName());
     };
@@ -1074,7 +1096,8 @@
   function mxAsk() {
     const me = S.settings.me;
     if (!me) { mx.q = null; return; }
-    const q = mxPick({ person: me === 'f' ? 'kf' : 'km', modes: ['yn', 'where', 'what', 'when'] }, mx.q && mx.q.ha);
+    let q = mxPick({ person: MX().askPerson || (me === 'f' ? 'kf' : 'km'), modes: ['yn', 'where', 'what', 'when'] }, mx.q && mx.q.ha);
+    if (q && MX().askPerson) q = MX().build(q.spec, { ...mxOpts(), you: me }); // French: "vous êtes rentrée ?" to a woman
     mx.q = q; mx.phase = 'q'; mx.showEn = false; mx.token = Math.random();
     if (!q) return;
     const sp = q.spec, P = mxPool(), base = { ...sp, person: 'i' }, out = [];
@@ -1090,9 +1113,9 @@
       <div class="bar"><i style="width:${Math.min(100, mx.n * 10)}%"></i></div><span class="count-label">${mx.n} answered</span></div>`;
     if (!S.settings.me) {
       view().innerHTML = `<div class="runner">${head}<div class="tile lime"><div class="label">Talk about you</div>
-        <div style="margin-top:8px">In Hausa, “you” changes for a man or a woman (<b>kana</b> / <b>kina</b>). Which should people use when they ask <i>you</i>?</div></div>
-        <button class="cta" type="button" data-me="m">Ask me as a man · kana <span>→</span></button>
-        <button class="cta" type="button" data-me="f" style="background:var(--pink)">Ask me as a woman · kina <span>→</span></button>
+        <div style="margin-top:8px">${MT('youQ')}</div></div>
+        <button class="cta" type="button" data-me="m">${esc(MT('youM'))} <span>→</span></button>
+        <button class="cta" type="button" data-me="f" style="background:var(--pink)">${esc(MT('youF'))} <span>→</span></button>
         <div class="small muted" style="margin-top:8px">You can change this in Settings.</div></div>`;
       $('#mxX').onclick = () => { mx.screen = 'home'; render(); };
       $$('[data-me]').forEach((b) => b.onclick = () => { S.settings.me = b.dataset.me; save(); mxAsk(); render(); });
@@ -1100,7 +1123,7 @@
     }
     const q = mx.q;
     if (!q) {
-      view().innerHTML = `<div class="runner">${head}<div class="card">No questions to “you” unlocked yet — they come with Units 1–5. Try the Matrix drills meanwhile.</div></div>`;
+      view().innerHTML = `<div class="runner">${head}<div class="card">No questions to “you” unlocked yet — ${esc(MT('youSoon'))}. Try the Matrix drills meanwhile.</div></div>`;
       $('#mxX').onclick = () => { mx.screen = 'home'; render(); }; return;
     }
     const au = audioFor({ ha: q.ha }); const len = q.ha.length;
@@ -1128,30 +1151,31 @@
     const dr = $('#mxDrill'); if (dr) dr.onclick = () => { const a = mx.answers[0].s; mx.screen = 'drill'; mxShow(mxChange(a, 'who') || a); };
     if (mx.phase === 'a') wireMxFlag(q);
   }
-  // Check with a Hausa speaker: one example of every pattern (verb × tense × kind). Patterns you can already use come first.
+  // Check with a speaker: one example of every pattern (verb × tense × kind). Patterns you can already use come first.
   function mxCheckList() {
     const M = MX(), P = mxPool(), seen = new Map();
     for (const sp of M.allSpecs()) {
-      const k = `${sp.verb}:${sp.aspect}:${sp.mode}`;
+      const k = mxPat(sp);
       if ((S.mxCheck || {})[k]) continue;
       const cur = seen.get(k);
       // a typical example: he/she/I, first word in the list, no time word
-      const score = (x) => (['he', 'she', 'km'].includes(x.person) ? 0 : 2) + (x.obj > 0 ? 1 : 0) + (x.time != null ? 1 : 0);
+      const score = (x) => (['he', 'she', 'km', 'vous'].includes(x.person) ? 0 : 2) + (x.obj > 0 ? 1 : 0) + (x.time != null ? 1 : 0);
       if (!cur || score(sp) < score(cur)) seen.set(k, sp);
     }
-    const list = [...seen.values()].map((sp) => M.build(sp));
+    const opts = mxOpts();
+    const list = [...seen.values()].map((sp) => M.build(sp, opts));
     const usable = new Set(P.list.map((s) => s.key));
     return list.sort((a, b) => usable.has(b.key) - usable.has(a.key));
   }
   function viewMatrixCheck() {
     const list = mxCheckList(); const s = list[Math.min(mx.ci || 0, list.length - 1)];
-    const total = new Set(MX().allSpecs().map((sp) => `${sp.verb}:${sp.aspect}:${sp.mode}`)).size;
-    const done = Object.keys(S.mxCheck || {}).length;
+    const total = new Set(MX().allSpecs().map(mxPat)).size;
+    const done = mxChecks().length;
     const head = `<div class="runner-head"><button class="x" id="mxX" type="button" aria-label="Back to the Matrix">✕</button>
       <div class="bar"><i style="width:${Math.round((done / total) * 100)}%"></i></div><span class="count-label">${done} / ${total}</span></div>`;
     if (!s) {
-      view().innerHTML = `<div class="runner">${head}<div class="tile lime"><div class="label">All checked</div><h1 style="font-size:56px;margin:10px 0 6px">NA GODE!</h1>
-        <div>Every Matrix pattern has been looked at by a Hausa speaker.</div></div>
+      view().innerHTML = `<div class="runner">${head}<div class="tile lime"><div class="label">All checked</div><h1 style="font-size:56px;margin:10px 0 6px">${esc(MT('done'))}</h1>
+        <div>Every Matrix pattern has been looked at by ${esc(speakerName())}.</div></div>
         <button class="cta" id="mxHome" type="button">Back to the Matrix <span>→</span></button></div>`;
       $('#mxX').onclick = $('#mxHome').onclick = () => { mx.screen = 'home'; render(); };
       return;
@@ -1159,8 +1183,8 @@
     const au = audioFor({ ha: s.ha }); const len = s.ha.length;
     const by = (S.settings.recBy || S.settings.friend || '').trim();
     view().innerHTML = `<div class="runner">${head}
-      <div class="tile lime meet"><div class="label">Check with a Hausa speaker · ${esc(MX_KIND[s.spec.mode])}${by ? ' · ' + esc(by) : ''}</div>
-        <div class="hand">Don Allah, duba — would you say it like this?</div>
+      <div class="tile lime meet"><div class="label">Check with ${esc(speakerName())} · ${esc(MX_KIND[s.spec.mode])}${by ? ' · ' + esc(by) : ''}</div>
+        <div class="hand">${esc(MT('askLine'))}</div>
         <div class="answer ${len > 22 ? 'xlong' : len > 12 ? 'long' : ''}">${esc(s.ha)}</div>
         <div class="meet-en">${esc(s.en + mxHint(s))}</div>
         ${au ? `<button class="btn small ghost" id="mxPlay" type="button" style="margin-top:8px">▶ ${esc(au.credit)}</button>` : ''}
@@ -1177,7 +1201,7 @@
       const who = ($('#mxBy').value || '').trim();
       S.settings.recBy = who || S.settings.recBy;
       S.mxCheck[s.key] = { ok, ha: s.ha, en: s.en + mxHint(s), fix: fix || '', by: who, at: dayKey() };
-      if (!ok) S.flags['ha:mx:' + s.key] = { ha: s.ha, en: s.en + mxHint(s) + ' (Matrix pattern — switched off)', fix: fix || '', at: dayKey() };
+      if (!ok) S.flags[S.lang + ':mx:' + s.key] = { ha: s.ha, en: s.en + mxHint(s) + ' (Matrix pattern — switched off)', fix: fix || '', at: dayKey() };
       save(); mxCache = null; render();
     };
     $('#mxX').onclick = () => { mx.screen = 'home'; render(); scrollTo(0, 0); };
@@ -1745,10 +1769,10 @@
           <input type="text" id="cue" placeholder="e.g. After I eat breakfast" value="${esc(s.cue)}"></label>
         <div class="small muted">Set a repeating phone alarm at that moment named "Hausa: 5 min". (A website can't send reliable daily reminders without a paid server.)</div>
         <label class="field"><span>Accountability friend (Hausa speaker)</span><input type="text" id="friend" placeholder="Name" value="${esc(s.friend)}"></label>
-        <label class="field"><span>When Hausa questions talk to <i>you</i> (Matrix)</span><select id="me">
+        <label class="field"><span>Talking about <i>you</i> in the Matrix (Hausa kana / kina; French allé / allée)</span><select id="me">
           <option value="" ${!s.me ? 'selected' : ''}>Ask me when I start</option>
-          <option value="m" ${s.me === 'm' ? 'selected' : ''}>As a man — kana, ka…</option>
-          <option value="f" ${s.me === 'f' ? 'selected' : ''}>As a woman — kina, kin…</option></select></label>
+          <option value="m" ${s.me === 'm' ? 'selected' : ''}>As a man — kana, ka… · je suis allé</option>
+          <option value="f" ${s.me === 'f' ? 'selected' : ''}>As a woman — kina, kin… · je suis allée</option></select></label>
       </div>
       <div class="card">
         <label class="field"><span>Thinking pause before the answer: <b id="pv">${s.pause}s</b></span><input type="range" id="pause" min="3" max="15" value="${s.pause}" style="width:100%"></label>

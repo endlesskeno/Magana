@@ -215,6 +215,9 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--ink); }
 .mx-cell { border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); min-height: 40px; padding: 8px 2px; font: 600 13px/1 var(--sans); }
 .mx-cell.on { background: var(--ink); color: var(--lime); }
 .mx-cell:disabled { opacity: .35; }
+.mx-grid.wide { gap: 4px; }
+.mx-grid.wide .h { font-size: 8.5px; letter-spacing: .03em; }
+.mx-grid.wide .mx-cell { font-size: 11px; padding: 8px 0; border-radius: 10px; overflow: hidden; }
 .mx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .mx-chips .chip { font-size: 11px; padding: 8px 12px; color: var(--ink); }
 .mx-chips .chip.on { background: var(--ink); color: var(--bg); }

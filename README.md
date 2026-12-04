@@ -13,6 +13,7 @@ and a consistency system designed for lazy days. No accounts, no servers, no API
 | `app/` | **The app itself.** This whole folder is what gets uploaded to put Magana on your phone. |
 | `app/js/data/hausa.js` | The Hausa lessons (units, sentences, missions, which audio clip goes with which sentence). |
 | `app/js/data/hausa-matrix.js` | The Matrix: every verb's forms written out by hand, and the rules that build sentences from them. |
+| `app/js/data/french-matrix.js` | The French Matrix: every verb's forms by hand, the six "when" boxes, and the rules that build sentences. |
 | `app/js/data/french.js` | The French units, which go with Language Transfer. `french-audio.js` (generated) says which native recording plays for which line. |
 | `app/audio/fr/` | Native French recordings: Tatoeba sentences and Lingua Libre words (credits in `CREDITS.json`). |
 | `app/js/data/media.js` | The Culture library: podcasts, series, music and books for every language and level. |
@@ -54,6 +55,8 @@ Then open http://localhost:5173 in a browser.
 - **French (Phase 2, started 4 Dec 2026):** Language Transfer is the teacher (its card on Today shows the next track);
   17 Magana units (0–16) + Reviews 1–2 cover the same ground with different sentences, daily reviews and missions — see
   [docs/06-french-course-plan.md](docs/06-french-course-plan.md). Native recordings from Tatoeba and Lingua Libre
-  (`node tools\fetch-french-audio.js`); the phone's French voice reads the rest. Matrix and Stage 2 for French: still to come.
+  (`node tools\fetch-french-audio.js`); the phone's French voice reads the rest. **The French Matrix**: je / tu / vous / il / elle / on
+  × now, past, going to, want, can, must, from 21 verbs (`app/js/data/french-matrix.js`, checked with `node tools\check-matrix.js fr`).
+  Stage 2 for French: still to come.
 - Arabic: Culture library only (Phase 3).
 - The Hausa lessons were written by Claude and **have not yet been checked by a native speaker.**

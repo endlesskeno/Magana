@@ -62,9 +62,30 @@ French has far more free recordings than Hausa, so the sentences were partly cho
 
 Credits for every file: `app/audio/fr/CREDITS.json`. The app shows the speaker and licence under each recording.
 
+## The Matrix (Learn → The Matrix)
+
+The same conversation generator as Hausa, built for French (`app/js/data/french-matrix.js`, Dec 2026):
+
+- **Who × when**: *je, tu, vous, il, elle, on* × six boxes that follow LT's road: **now** (je parle), **past**
+  (j'ai parlé / je suis allé), and the four helpers that take a whole verb after them: **going to** (je vais
+  parler), **want** (je veux), **can** (je peux), **must** (je dois).
+- **21 verbs**, each with its forms written out by hand (je viens / vous venez; j'ai mangé but je suis allé), plus
+  places, things and times. Grow a sentence with a place, a time, *ne … pas*, and questions with *est-ce que*
+  (*Où est-ce que…, Qu'est-ce que…, Quand est-ce que…*).
+- **About 14,000 sentences**, and each one unlocks only when you've met all its words. Unlike Hausa, the app looks that
+  up in the lessons itself, so new units unlock more without anyone editing the table. `node tools\check-matrix.js fr` checks
+  every sentence (`--samples` shows one of each pattern).
+- **Agreement**: *je* follows Settings (*je suis allé / allée*, *fatigué / fatiguée*). In *Talk about you* the questions
+  are asked with *vous* and agree with you too (*Vous êtes arrivée ?*). In drills, *tu / vous* sentences that need agreement
+  use the man's form and say "to a man". *On* (we) is left out of those, since it would need the plural.
+- A French speaker can check one example of each of the 332 patterns (*Check with a French speaker*); anything
+  marked "not natural" stops being made.
+
+To make the women's forms possible, Unit 7 gained one teach card (*fatiguée, prête, sûre, contente*) and Unit 12's
+teach card now also lists *restée, rentrée*.
+
 ## Still to come for French
 
-- The **Matrix** (sentence generator) for French: a verb table like Hausa's.
 - **Stage 2** for French: *My sentences*, a listening routine (RFI *Journal en français facile*, which has transcripts),
   and a reading ladder (African Storybook and StoryWeaver have French picture stories).
 - More units as you move through LT.

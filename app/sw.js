@@ -1,11 +1,11 @@
 /* Magana service worker: makes the app work offline.
    - App files: served from cache, refreshed in the background when online.
    - Audio: only what you downloaded (Learn tab) is served offline; supports seeking (Range requests). */
-const SHELL_CACHE = 'magana-shell-v31';
+const SHELL_CACHE = 'magana-shell-v32';
 const AUDIO_CACHE = 'magana-audio';
 const FONT_CACHE = 'magana-fonts';
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/data/hausa.js', 'js/data/hausa-matrix.js', 'js/data/hausa-stories.js', 'js/data/french-audio.js', 'js/data/french.js', 'js/data/media.js', 'js/data/audio-library.js',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/data/hausa.js', 'js/data/hausa-matrix.js', 'js/data/hausa-stories.js', 'js/data/french-audio.js', 'js/data/french.js', 'js/data/french-matrix.js', 'js/data/media.js', 'js/data/audio-library.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
