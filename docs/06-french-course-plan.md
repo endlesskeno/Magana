@@ -10,7 +10,7 @@ what LT doesn't:
 |---|---|
 | Explains each idea, one track at a time | **Units** that cover the same ground, in the same order, with *different* sentences, so you build them yourself again |
 | Nothing after the track ends | **Daily reviews** (the same review deck as Hausa): every sentence comes back just before you'd forget it |
-| One teacher and one student, neither a native speaker | **Native recordings** on 144 of 328 steps (74 of the 94 New cards), and a phone voice for the rest |
+| One teacher and one student, neither a native speaker | **Native recordings** on 279 of 609 steps (126 of the 171 New cards), and a phone voice for the rest |
 | | **Missions**: use it on a real person today |
 
 On the **Today** tab (French), the *Language Transfer* card shows your next track (you'd reached 18). Do the track
@@ -30,6 +30,15 @@ first, tap ✓, then do the session.
 | 7 Je suis | *être*, where / when / from where, feelings | middle |
 | 8 Je vais | *aller*, *au / à la*, the near future *je vais faire* | middle |
 | Review 1 | no new words | |
+| 9 Je peux | *je peux / vous pouvez*, *m'aider*, *vous pouvez répéter… plus lentement ?* | middle |
+| 10 Il y a | *il y a / il n'y a pas de*, *de l'eau*, numbers 2–10, 20, 100, 1000, prices in naira | middle |
+| 11 Je l'ai vu | the past forms that don't end in -é: *vu, pris, dit, eu*; *ça veut dire*; *je ne sais pas* | middle |
+| 12 Je suis allé | the past with *être*: *allé, arrivé, venu, parti, resté, rentré* | middle–late |
+| 13 Tu | *tu* for friends: *tu es, tu as, tu veux, tu peux, tu vas*, *toi*, *te*, *quoi* | middle–late |
+| 14 Je lui ai dit | *me, le, la, lui, les* before the verb, *donnez-moi*, *dites-moi* | late |
+| 15 Je dois | *je dois, vous devez, il faut*, *ne … rien / jamais / plus* | late |
+| 16 Quelle heure ? | the time, *à quelle heure ?*, *ce matin / ce soir*, the days, *la semaine prochaine* | — (everyday need) |
+| Review 2 | no new words | |
 
 LT's website doesn't publish what each track covers, so the units follow its order, not its track numbers.
 When you are past track ~40, tell me which tracks you've done and the next units get written to match.

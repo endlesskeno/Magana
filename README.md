@@ -52,7 +52,7 @@ Then open http://localhost:5173 in a browser.
   (`node tools\check-matrix.js`); a Hausa speaker can check each pattern and switch off any that isn't natural.
 - **Record a friend** (Progress tab): a Hausa speaker records the lines that have no native recording, on your phone; their voice then plays in lessons (offline too). Back up the recordings in Settings.
 - **French (Phase 2, started 4 Dec 2026):** Language Transfer is the teacher (its card on Today shows the next track);
-  9 Magana units + Review 1 cover the same ground with different sentences, daily reviews and missions — see
+  17 Magana units (0–16) + Reviews 1–2 cover the same ground with different sentences, daily reviews and missions — see
   [docs/06-french-course-plan.md](docs/06-french-course-plan.md). Native recordings from Tatoeba and Lingua Libre
   (`node tools\fetch-french-audio.js`); the phone's French voice reads the rest. Matrix and Stage 2 for French: still to come.
 - Arabic: Culture library only (Phase 3).

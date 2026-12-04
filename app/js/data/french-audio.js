@@ -380,8 +380,8 @@ window.AUDIO_INDEX.fr = {
   "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
  },
  "fait": {
-  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-fait.mp3",
-  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+  "src": "audio/fr/ll/LL-Q150_fra_-Pamputt-fait.mp3",
+  "credit": "Lingua Libre · Pamputt · CC0"
  },
  "je l'ai trouvé": {
   "src": "audio/fr/tatoeba/1908789.mp3",
@@ -550,5 +550,533 @@ window.AUDIO_INDEX.fr = {
  "je vais acheter à manger": {
   "src": "audio/fr/tatoeba/10968868.mp3",
   "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "je peux le faire": {
+  "src": "audio/fr/tatoeba/998651.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "aider": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-aider.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "je peux vous aider": {
+  "src": "audio/fr/tatoeba/3230879.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "venir": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-venir.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "répéter": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-r_p_ter.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+ },
+ "je peux parler français": {
+  "src": "audio/fr/tatoeba/6925.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je peux venir": {
+  "src": "audio/fr/tatoeba/4679092.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "vous pouvez le faire": {
+  "src": "audio/fr/tatoeba/5891602.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "on peut parler français": {
+  "src": "audio/fr/tatoeba/5434807.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "il peut venir": {
+  "src": "audio/fr/tatoeba/15362.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "vous ne pouvez pas manger ici": {
+  "src": "audio/fr/tatoeba/954876.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je ne peux pas vous aider maintenant": {
+  "src": "audio/fr/tatoeba/3259337.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "pouvez-vous nous aider": {
+  "src": "audio/fr/tatoeba/3257976.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je suis ici pour vous aider": {
+  "src": "audio/fr/tatoeba/2141893.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "combien": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-combien.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "c'est combien": {
+  "src": "audio/fr/tatoeba/5281900.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "deux": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-deux.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "trois": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-trois.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "quatre": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-quatre.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "cinq": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-cinq.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "six": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-six.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "sept": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-sept.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "huit": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-huit.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "neuf": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-neuf.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "dix": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-dix.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "vingt": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-vingt.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "cent": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-cent.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+ },
+ "mille": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-mille.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "ce n'est pas cher": {
+  "src": "audio/fr/tatoeba/12360.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "c'est cher": {
+  "src": "audio/fr/tatoeba/4548407.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "je voudrais un peu d'eau": {
+  "src": "audio/fr/tatoeba/970033.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "combien ça coûte": {
+  "src": "audio/fr/tatoeba/439117.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "un peu d'eau s'il vous plaît": {
+  "src": "audio/fr/tatoeba/609944.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "j'ai trop mangé": {
+  "src": "audio/fr/tatoeba/1140750.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "voir": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-voir.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "vu": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-vu.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+ },
+ "je l'ai vu": {
+  "src": "audio/fr/tatoeba/9442.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "prendre": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-prendre.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "pris": {
+  "src": "audio/fr/ll/LL-Q150_fra_-Poslovitch-pris.mp3",
+  "credit": "Lingua Libre · Poslovitch · CC0"
+ },
+ "dire": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-dire.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "dit": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-dit.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "eu": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-eu.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+ },
+ "il y a un problème": {
+  "src": "audio/fr/tatoeba/728152.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "pas de problème": {
+  "src": "audio/fr/tatoeba/237220.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "je sais": {
+  "src": "audio/fr/tatoeba/134976.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "je ne sais pas": {
+  "src": "audio/fr/tatoeba/3100.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "j'ai dit oui": {
+  "src": "audio/fr/tatoeba/3646768.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "je sais où elle est": {
+  "src": "audio/fr/tatoeba/605414.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je vous ai vu": {
+  "src": "audio/fr/tatoeba/2527563.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "j'ai dit non": {
+  "src": "audio/fr/tatoeba/3647357.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "qu'est-ce qu'elle a dit": {
+  "src": "audio/fr/tatoeba/461346.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "vous avez un problème": {
+  "src": "audio/fr/tatoeba/1112264.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "je vous l'ai déjà dit": {
+  "src": "audio/fr/tatoeba/11889.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je ne sais pas parler français": {
+  "src": "audio/fr/tatoeba/14314.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "arriver": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-arriver.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "rester": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-rester.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "rentrer": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-rentrer.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "je suis resté à la maison": {
+  "src": "audio/fr/tatoeba/2920095.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "tard": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-tard.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "venu": {
+  "src": "audio/fr/ll/LL-Q150_fra_-Poslovitch-venu.mp3",
+  "credit": "Lingua Libre · Poslovitch · CC0"
+ },
+ "partir": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-partir.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "il est parti": {
+  "src": "audio/fr/tatoeba/432700.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "il est déjà parti": {
+  "src": "audio/fr/tatoeba/131438.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "trop tard": {
+  "src": "audio/fr/tatoeba/3699.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "je peux rester": {
+  "src": "audio/fr/tatoeba/4679103.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "je ne peux pas partir": {
+  "src": "audio/fr/tatoeba/1951895.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "il est tard": {
+  "src": "audio/fr/tatoeba/13640.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "elle est partie": {
+  "src": "audio/fr/tatoeba/134220.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "où est-il allé": {
+  "src": "audio/fr/tatoeba/415506.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je suis allé à la banque": {
+  "src": "audio/fr/tatoeba/7415108.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "on peut rentrer à la maison": {
+  "src": "audio/fr/tatoeba/8412088.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "je n'y suis pas allé": {
+  "src": "audio/fr/tatoeba/4693200.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "tu": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-tu.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "tu as mangé": {
+  "src": "audio/fr/tatoeba/1078636.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "tu vas bien": {
+  "src": "audio/fr/tatoeba/4654043.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "quoi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-quoi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "toi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-toi.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY 4.0"
+ },
+ "et toi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-XANA000-et_toi_.mp3",
+  "credit": "Lingua Libre · XANA000 · CC0"
+ },
+ "te": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-te.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY 4.0"
+ },
+ "comment tu t'appelles": {
+  "src": "audio/fr/tatoeba/4306539.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "qu'est-ce que tu veux": {
+  "src": "audio/fr/tatoeba/3256346.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "moi ça va et toi": {
+  "src": "audio/fr/tatoeba/905631.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "est-ce que je peux te parler": {
+  "src": "audio/fr/tatoeba/396316.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je peux t'aider": {
+  "src": "audio/fr/tatoeba/3230878.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "c'est quoi": {
+  "src": "audio/fr/tatoeba/564436.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "comment vas-tu": {
+  "src": "audio/fr/tatoeba/8742.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "où es-tu": {
+  "src": "audio/fr/tatoeba/3989.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "es-tu sûr": {
+  "src": "audio/fr/tatoeba/135241.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "tu as mangé quoi": {
+  "src": "audio/fr/tatoeba/2298211.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je t'ai vu": {
+  "src": "audio/fr/tatoeba/2527557.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "est-ce que tu vas bien": {
+  "src": "audio/fr/tatoeba/955068.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "tu parles le français n'est-ce pas": {
+  "src": "audio/fr/tatoeba/2403197.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "me": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-me.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY 4.0"
+ },
+ "les": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-les.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "dites-moi": {
+  "src": "audio/fr/tatoeba/1927908.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "dites-moi s'il vous plaît": {
+  "src": "audio/fr/tatoeba/5820511.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "donner": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-donner.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "je les vois": {
+  "src": "audio/fr/tatoeba/1460649.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "je vous vois": {
+  "src": "audio/fr/tatoeba/10178757.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "il est venu pour me voir": {
+  "src": "audio/fr/tatoeba/540805.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "dites-le en français": {
+  "src": "audio/fr/tatoeba/3773718.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je dois partir": {
+  "src": "audio/fr/tatoeba/1996330.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "je dois y aller": {
+  "src": "audio/fr/tatoeba/952757.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "travailler": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-travailler.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "payer": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-payer.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "jamais": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-jamais.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "je dois partir maintenant": {
+  "src": "audio/fr/tatoeba/181693.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je travaille ici": {
+  "src": "audio/fr/tatoeba/3081621.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
+ },
+ "je ne peux pas y aller": {
+  "src": "audio/fr/tatoeba/1842798.mp3",
+  "credit": "Tatoeba · sacredceltic · CC BY-NC 4.0"
+ },
+ "tu dois y aller": {
+  "src": "audio/fr/tatoeba/438732.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "tu dois m'aider": {
+  "src": "audio/fr/tatoeba/3470457.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je ne peux rien faire": {
+  "src": "audio/fr/tatoeba/428836.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je ne vois rien": {
+  "src": "audio/fr/tatoeba/6743.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "je ne travaille plus": {
+  "src": "audio/fr/tatoeba/11152600.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "heures": {
+  "src": "audio/fr/ll/LL-Q150_fra_-Mathieu_Kappler-heures.mp3",
+  "credit": "Lingua Libre · Mathieu Kappler · CC BY-SA 4.0"
+ },
+ "à quelle heure": {
+  "src": "audio/fr/ll/LL-Q150_fra_-LoquaxFR-_quelle_heure.mp3",
+  "credit": "Lingua Libre · LoquaxFR · CC BY-SA 4.0"
+ },
+ "ce soir": {
+  "src": "audio/fr/ll/LL-Q150_fra_-Jules78120-Ce_soir.mp3",
+  "credit": "Lingua Libre · Jules78120 · CC0"
+ },
+ "lundi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-lundi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "mardi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-mardi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "mercredi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-mercredi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "jeudi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-jeudi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "vendredi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-vendredi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "samedi": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-samedi.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "dimanche": {
+  "src": "audio/fr/ll/LL-Q150_fra_-WikiLucas00-dimanche.mp3",
+  "credit": "Lingua Libre · WikiLucas00 · CC BY-SA 4.0"
+ },
+ "à ce soir": {
+  "src": "audio/fr/tatoeba/9764646.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "je travaille le lundi": {
+  "src": "audio/fr/tatoeba/6393410.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "je ne viens pas": {
+  "src": "audio/fr/tatoeba/9766029.mp3",
+  "credit": "Tatoeba · Adrien_FR · CC BY-NC 4.0"
+ },
+ "il est trois heures et demie": {
+  "src": "audio/fr/tatoeba/794536.mp3",
+  "credit": "Tatoeba · vlecomte · CC BY-SA 4.0"
+ },
+ "aujourd'hui c'est lundi": {
+  "src": "audio/fr/tatoeba/467890.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "c'est samedi": {
+  "src": "audio/fr/tatoeba/1541801.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "appelez-moi ce soir": {
+  "src": "audio/fr/tatoeba/8392.mp3",
+  "credit": "Tatoeba · Phoenix · CC BY-NC 4.0"
+ },
+ "qu'allez-vous faire ce soir": {
+  "src": "audio/fr/tatoeba/1175598.mp3",
+  "credit": "Tatoeba · Aiji · CC BY-NC 4.0"
  }
 };
