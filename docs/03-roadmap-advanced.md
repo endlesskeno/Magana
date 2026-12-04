@@ -82,8 +82,9 @@ files to GitHub (see [02-phone-setup.md](02-phone-setup.md) → "Getting updates
 living in Abuja keeps pushing you into Stage 3 naturally.
 
 **French (Phase 2, started 4 Dec 2026):** Stage 1 is Language Transfer, with Magana's French units reviewing the same ground
-(see [06-french-course-plan.md](06-french-course-plan.md)) and the French Matrix (Dec 2026); the Stage 2 tools follow for French. Stage 2: RFI *Journal en français facile*
-(with transcripts), InnerFrench, Easy French. Stage 3: West African series (*C'est la vie !*), *Français Authentique*, and the
+(see [06-french-course-plan.md](06-french-course-plan.md)) and the French Matrix (Dec 2026). ✅ Stage 2 is built for French too (Dec 2026): My sentences, the listening routine with
+RFI *Journal en français facile* (with transcripts), 1jour1actu, TV5Monde and InnerFrench, and a reading ladder that starts
+with 14 picture stories read aloud by a native speaker — details in [06-french-course-plan.md](06-french-course-plan.md). Stage 3: West African series (*C'est la vie !*), *Français Authentique*, and the
 **DELF B1/B2 exam** at Alliance Française Abuja — a certificate for job applications that never expires.
 
 **Arabic (Phase 3):** Stage 1 starts with the alphabet (1–2 weeks), then Madinah Arabic and Al Jazeera Learning Arabic

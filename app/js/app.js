@@ -535,7 +535,7 @@
         <div class="ha">${esc(m.ha)}</div><div class="small">${esc(m.text)}</div>
         <button class="btn small ${m.done ? 'primary' : ''}" data-act="mission" type="button" style="margin-top:12px">${m.done ? '✓ Done — nice!' : 'I did it'}</button>${DOODLE.keke}</div>`
         : `<div class="tile mint mission"><div class="label">Today’s mission</div><div class="small" style="margin-top:8px">Finish your first session to unlock a phrase to use on a real person today.</div>${DOODLE.keke}</div>`}
-      ${S.lang === 'ha' ? `<div class="tile pink"><div class="label">Stage 2 · Bridge</div>
+      ${S2[S.lang] ? `<div class="tile pink"><div class="label">Stage 2 · Bridge</div>
         <div style="margin-top:6px">Heard something good today? Keep it. ${listenWeek()} listening session${listenWeek() === 1 ? '' : 's'} this week — aim for 2–3.</div>
         <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn small primary" data-act="mine" type="button">+ Add a sentence</button>
           <button class="btn small" data-act="listen" type="button">🎧 Listening routine</button></div></div>` : ''}
@@ -823,9 +823,9 @@
         <div class="small">${c.withLT
           ? 'Language Transfer teaches; these units make it stick. They cover the same ground as its early tracks — in the same order, with different sentences — so do a track, then a session here. Every sentence you build goes into your review deck, which brings it back just before you would forget it.'
           : 'Like Language Transfer: you are given an idea, then asked to build sentences with it. Pause, say it out loud, then check. No memorising lists. Every sentence you build goes into your review deck, which brings it back just before you would forget it.'}</div></div>
-      ${S.lang === 'ha' ? `<div class="tile lime"><div class="label">Stage 2 · Bridge</div>
-        <div class="headline long" style="font-size:44px;margin:6px 0">REAL HAUSA</div>
-        <div class="small">Keep the sentences you hear (<b>${myMine().length}</b> so far), train your ear on BBC / DW / VOA Hausa with a 15-minute routine, and check when you’re ready for Stage 3.</div>
+      ${S2[S.lang] ? `<div class="tile lime"><div class="label">Stage 2 · Bridge</div>
+        <div class="headline long" style="font-size:44px;margin:6px 0">${esc(S2L().tile)}</div>
+        <div class="small">Keep the sentences you hear (<b>${myMine().length}</b> so far), ${esc(S2L().tileText)}, read picture stories, and check when you’re ready for Stage 3.</div>
         <button class="btn small" id="s2Open" type="button" style="margin-top:12px">Open Stage 2 →</button></div>` : ''}
       ${MX() ? `<div class="tile sky"><div class="label">The Matrix · conversation generator</div>
         <div class="headline long" style="font-size:44px;margin:6px 0">${mxPool().list.length} SENTENCES</div>
@@ -1218,29 +1218,62 @@
   // on real broadcasts with a fixed routine. The broadcasts stay on their own sites — nothing is copied into the app.
   let st2 = null; // { screen: 'home' | 'mine' | 'add' | 'listen' | 'routine', ... }
   const MINE_SRC = [['friend', 'A friend / someone I talked to'], ['series', 'A series or film'], ['song', 'A song'], ['news', 'News / radio / podcast'], ['book', 'A book or sign'], ['other', 'Somewhere else']];
-  const LISTEN_SRC = [
-    { id: 'bbc', name: 'BBC News Hausa', url: 'https://www.bbc.com/hausa', tip: 'Open a story with a video or audio clip — the text is right under it.' },
-    { id: 'dw', name: 'DW Hausa', url: 'https://www.dw.com/ha/', tip: 'Short audio reports, most with the article text beside them.' },
-    { id: 'voa', name: 'VOA Hausa', url: 'https://www.voahausa.com/', tip: 'Radio programmes and short videos.' },
-    { id: 'rfi', name: 'RFI Hausa', url: 'https://www.rfi.fr/ha/', tip: 'News from Niger and the region — a different accent.' },
-    { id: 'other', name: 'Something else', url: '', tip: 'A podcast, a Kannywood scene, a voice note from a friend — anything 1–3 minutes long.' },
-  ];
+  // Per language: where to listen, and the words the routine and screens use.
+  const S2 = {
+    ha: {
+      listen: [
+        { id: 'bbc', name: 'BBC News Hausa', url: 'https://www.bbc.com/hausa', tip: 'Open a story with a video or audio clip — the text is right under it.' },
+        { id: 'dw', name: 'DW Hausa', url: 'https://www.dw.com/ha/', tip: 'Short audio reports, most with the article text beside them.' },
+        { id: 'voa', name: 'VOA Hausa', url: 'https://www.voahausa.com/', tip: 'Radio programmes and short videos.' },
+        { id: 'rfi', name: 'RFI Hausa', url: 'https://www.rfi.fr/ha/', tip: 'News from Niger and the region — a different accent.' },
+        { id: 'other', name: 'Something else', url: '', tip: 'A podcast, a Kannywood scene, a voice note from a friend — anything 1–3 minutes long.' },
+      ],
+      textWhere: 'BBC and DW put it under the clip', sound: 'sound Hausa', retellWith: 'ya ce…, sun je…, za su…, ba su… ba',
+      tile: 'REAL HAUSA', tileText: 'train your ear on BBC / DW / VOA Hausa with a 15-minute routine',
+      news: 'Real Hausa news and shows', ladderTop: 'picture books to <i>Magana Jari Ce</i>',
+      ask: '“Yaya ake cewa … da Hausa?” or “Me ake nufi?”', example: ['Ba damuwa', 'No problem'], fromEg: 'e.g. Labarina, or Musa at work',
+      titleEg: 'e.g. news about the rains in Kano',
+    },
+    fr: {
+      listen: [
+        { id: 'rfi-facile', name: 'RFI · Journal en français facile', url: 'https://francaisfacile.rfi.fr/', tip: 'The news in 10 minutes, spoken slowly and clearly — every episode has the full transcript. The best place to start.' },
+        { id: '1jour1actu', name: '1jour1actu', url: 'https://www.1jour1actu.com/', tip: 'News explained for children, in short videos and simple articles. Easy, and a good way to learn current words.' },
+        { id: 'tv5', name: 'TV5Monde · Apprendre le français', url: 'https://apprendre.tv5monde.com/', tip: 'Short real videos from French-speaking countries, sorted by level (start at A1–A2), with the text and exercises.' },
+        { id: 'innerfrench', name: 'InnerFrench', url: 'https://innerfrench.com/', tip: 'A podcast in clear, slow French about interesting topics, with free transcripts. Harder: try it once RFI feels easy.' },
+        { id: 'rfi', name: 'RFI (normal speed)', url: 'https://www.rfi.fr/fr/', tip: 'Real news at full speed, with a lot about Africa. For later — but try one clip a month and notice the difference.' },
+        { id: 'other', name: 'Something else', url: '', tip: 'A West African series, a song, a YouTube video, a voice note from a friend — anything 1–3 minutes long.' },
+      ],
+      textWhere: 'RFI facile and TV5Monde have it on the same page', sound: 'sound French', retellWith: 'il a dit…, ils sont allés…, ils vont…, ils ne veulent pas…',
+      tile: 'REAL FRENCH', tileText: 'train your ear on RFI’s Journal en français facile, 1jour1actu and TV5Monde with a 15-minute routine',
+      news: 'Real French news and videos', ladderTop: 'picture books with a native reader to West African novels',
+      ask: '“Comment on dit … en français ?” or “Qu’est-ce que ça veut dire ?”', example: ['Pas de souci', 'No worries'], fromEg: 'e.g. RFI facile, or a colleague from Benin',
+      titleEg: 'e.g. RFI facile, the news of 4 December',
+    },
+  };
+  const S2L = () => S2[S.lang] || S2.ha;
+  const LISTEN_SRC = () => S2L().listen;
   const GIST = ['Nothing yet', 'A few words', 'The gist', 'Most of it'];
-  const ROUTINE = [
-    { id: 'gist', title: '1 · Gist', mins: 5, text: 'Find a clip of 1–3 minutes and play it twice, start to finish. Don’t stop it, don’t read anything. Then say out loud what it was about: who, where, what happened — in English or Hausa.' },
-    { id: 'read', title: '2 · Listen and read', mins: 5, text: 'Play it once more with the text in front of you (BBC and DW put it under the clip). Pause on lines you half understand. Words you know from your lessons will jump out — notice them.' },
-    { id: 'shadow', title: '3 · Shadow', mins: 4, text: 'Pick 20–30 seconds. Play one sentence, pause, and say it exactly like the speaker: same speed, same tune. Do the piece three times. It feels silly — it is the fastest way to sound Hausa.' },
-    { id: 'retell', title: '4 · Retell', mins: 3, text: 'Without looking, tell the story in 3–5 sentences, in as much Hausa as you can (mixing English is fine). Use what you have: ya ce…, sun je…, za su…, ba su… ba. Record it if you like, and compare next month.' },
-    { id: 'mine', title: '5 · Keep 1–3 sentences', mins: 2, text: 'Choose up to three short sentences worth keeping — ones you would actually say. Add them to My sentences with the meaning. They come back in your reviews.' },
-  ];
-  function openStage2(screen = 'home', extra = {}) { stopAll(); st2 = { screen, ...extra }; render(); scrollTo(0, 0); }
+  const routineSteps = () => {
+    const T = S2L(), lname = LANGS[S.lang].name;
+    return [
+      { id: 'gist', title: '1 · Gist', mins: 5, text: `Find a clip of 1–3 minutes and play it twice, start to finish. Don’t stop it, don’t read anything. Then say out loud what it was about: who, where, what happened — in English or ${lname}.` },
+      { id: 'read', title: '2 · Listen and read', mins: 5, text: `Play it once more with the text in front of you (${T.textWhere}). Pause on lines you half understand. Words you know from your lessons will jump out — notice them.` },
+      { id: 'shadow', title: '3 · Shadow', mins: 4, text: `Pick 20–30 seconds. Play one sentence, pause, and say it exactly like the speaker: same speed, same tune. Do the piece three times. It feels silly — it is the fastest way to ${T.sound}.` },
+      { id: 'retell', title: '4 · Retell', mins: 3, text: `Without looking, tell the story in 3–5 sentences, in as much ${lname} as you can (mixing English is fine). Use what you have: ${T.retellWith}. Record it if you like, and compare next month.` },
+      { id: 'mine', title: '5 · Keep 1–3 sentences', mins: 2, text: 'Choose up to three short sentences worth keeping — ones you would actually say. Add them to My sentences with the meaning. They come back in your reviews.' },
+    ];
+  };
+  // Logs and ticks are kept per language. Entries written before French had a Stage 2 have no lang: they are Hausa.
+  const mineLang = (x) => (x.lang || 'ha') === S.lang;
+  const myListen = () => (S.listenLog || []).filter(mineLang);
+  const canKey = (k) => (S.lang === 'ha' ? k : S.lang + ':' + k);  function openStage2(screen = 'home', extra = {}) { stopAll(); st2 = { screen, ...extra }; render(); scrollTo(0, 0); }
   function closeStage2() {
     if (!st2) return;
     if (st2.routine && !st2.routine.logged && st2.routine.step > 0) finishRoutine(false);
     st2 = null; stopAll();
   }
   const myMine = () => (S.mine || []).filter((m) => m.lang === S.lang);
-  const listenWeek = () => (S.listenLog || []).filter((l) => l.at > addDays(dayKey(), -7)).length;
+  const listenWeek = () => myListen().filter((l) => l.at > addDays(dayKey(), -7)).length;
   function viewStage2() {
     if (st2.screen === 'mine') return viewMine();
     if (st2.screen === 'add') return viewMineAdd();
@@ -1250,33 +1283,33 @@
     if (st2.screen === 'ladder') return viewLadder();
     if (st2.screen === 'rung') return viewRung();
     if (st2.screen === 'story') return viewStory();
-    const mine = myMine(), log = S.listenLog || [];
+    const mine = myMine(), log = myListen(), T = S2L(), lname = LANGS[S.lang].name;
     const lastGist = log.filter((l) => l.gist != null).slice(-3);
     const gistOk = lastGist.length >= 3 && lastGist.every((l) => l.gist >= 2);
-    const yday = (S.cando || {})['s2-yesterday'];
+    const yday = (S.cando || {})[canKey('s2-yesterday')];
     view().innerHTML = `
       <button class="btn small ghost" id="s2Back" type="button">← Lessons</button>
       <h1>Stage 2 · Bridge</h1>
-      <div class="small muted">Phase 1 gave you the skeleton. From here, new Hausa comes from real life: you hear it, keep it, review it — and you train your ear on real broadcasts every week.</div>
+      <div class="small muted">The lessons gave you the skeleton. From here, new ${esc(lname)} comes from real life: you hear it, keep it, review it — and you train your ear on real broadcasts every week.</div>
       <div class="bento2 notched" style="margin-top:12px">
         <div class="tile pink"><div class="num">${mine.length}</div><div class="caption">my sentences</div></div>
         <div class="tile sky"><div class="num">${listenWeek()}</div><div class="caption">listening sessions<br>this week</div></div></div>
       <div class="tile lime"><div class="label">1 · My sentences</div>
-        <div style="margin-top:6px">Heard something useful from a friend, a series, a song? Keep it, with its meaning — it joins your review deck like the lesson sentences. Ask a Hausa speaker to say it and their voice plays in your reviews.</div>
+        <div style="margin-top:6px">Heard something useful from a friend, a series, a song? Keep it, with its meaning — it joins your review deck like the lesson sentences. Ask ${esc(speakerName())} to say it and their voice plays in your reviews.</div>
         <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn small primary" id="s2Add" type="button">+ Add a sentence</button>
           <button class="btn small" id="s2Mine" type="button">See all (${mine.length})</button></div></div>
       <div class="tile mint"><div class="label">2 · Listening routine · 15 minutes</div>
-        <div style="margin-top:6px">Real Hausa news and shows, always the same five steps: gist → listen and read → shadow → retell → keep 1–3 sentences. Aim for 2–3 times a week.</div>
+        <div style="margin-top:6px">${esc(T.news)}, always the same five steps: gist → listen and read → shadow → retell → keep 1–3 sentences. Aim for 2–3 times a week.</div>
         <button class="btn small" id="s2Listen" type="button" style="margin-top:12px">Start listening →</button></div>
       <div class="card"><div class="prompt-label">3 · Keep the base fresh</div>
         <div class="small" style="margin-top:6px">Your daily session on Today still brings back the course sentences (and now yours). On busy days, the <a href="#" id="s2Mx">Matrix</a> is a 5-minute workout with everything you know.</div></div>
       <div class="tile sky"><div class="label">4 · Reading ladder</div>
-        <div style="margin-top:6px">Seven rungs from picture books to <i>Magana Jari Ce</i>. ${(() => { const r = ladderNow(); return r.need ? `You are on <b>${esc(r.title)}</b> — ${rungCount(r)} of ${r.need}.` : `You are at the top: <b>${esc(r.title)}</b>.`; })()}</div>
+        <div style="margin-top:6px">Seven rungs from ${T.ladderTop}. ${(() => { const r = ladderNow(); return r.need ? `You are on <b>${esc(r.title)}</b> — ${rungCount(r)} of ${r.need}.` : `You are at the top: <b>${esc(r.title)}</b>.`; })()}</div>
         <button class="btn small" id="s2Read" type="button" style="margin-top:12px">Open the ladder →</button></div>
       <div class="card stack"><div class="prompt-label">Can-do check · Stage 2 → Stage 3</div>
         <div class="small">You are ready for Stage 3 (series, weekly conversations, writing) when both are true:</div>
         <div class="small">${gistOk ? '✅' : '⬜'} <b>You follow the gist of a news clip on the second listen.</b> ${lastGist.length ? `Your last ${lastGist.length}: ${lastGist.map((l) => GIST[l.gist].toLowerCase()).join(', ')}.` : 'The listening routine asks you after each session.'}${gistOk ? '' : ' (Three in a row at “the gist” or better.)'}</div>
-        <label class="switch small"><span>${yday ? '✅' : '⬜'} <b>You can tell a friend what happened yesterday</b> — in Hausa, for a minute, without English.${yday ? ` Ticked ${esc(yday)}.` : ''}</span><input type="checkbox" id="s2Yday" ${yday ? 'checked' : ''}></label>
+        <label class="switch small"><span>${yday ? '✅' : '⬜'} <b>You can tell a friend what happened yesterday</b> — in ${esc(lname)}, for a minute, without English.${yday ? ` Ticked ${esc(yday)}.` : ''}</span><input type="checkbox" id="s2Yday" ${yday ? 'checked' : ''}></label>
       </div>`;
     $('#s2Back').onclick = () => { closeStage2(); render(); };
     $('#s2Add').onclick = () => openStage2('add', { back: 'home' });
@@ -1284,7 +1317,7 @@
     $('#s2Listen').onclick = () => openStage2('listen');
     $('#s2Read').onclick = () => openStage2('ladder');
     $('#s2Mx').onclick = (e) => { e.preventDefault(); closeStage2(); openMatrix(); };
-    $('#s2Yday').onchange = (e) => { S.cando = S.cando || {}; if (e.target.checked) S.cando['s2-yesterday'] = dayKey(); else delete S.cando['s2-yesterday']; save(); render(); };
+    $('#s2Yday').onchange = (e) => { S.cando = S.cando || {}; if (e.target.checked) S.cando[canKey('s2-yesterday')] = dayKey(); else delete S.cando[canKey('s2-yesterday')]; save(); render(); };
   }
   function viewMine() {
     const mine = myMine().slice().reverse();
@@ -1292,7 +1325,7 @@
     view().innerHTML = `
       <button class="btn small ghost" id="s2Back" type="button">← Stage 2</button>
       <h1>My sentences</h1>
-      <div class="small muted">Your own Hausa, from real life. New ones appear in your next sessions (up to 5 a day): first “What does this mean?”, then “How would you say…?” once you know them.</div>
+      <div class="small muted">Your own ${esc(LANGS[S.lang].name)}, from real life. New ones appear in your next sessions (up to 5 a day): first “What does this mean?”, then “How would you say…?” once you know them.</div>
       <button class="cta" id="s2Add" type="button">Add a sentence <span>+</span></button>
       ${mine.length ? `<ul class="voices mine">${mine.map((m) => {
         const v = FRIEND.get(friendKey(m.ha)); const b = box(m);
@@ -1301,7 +1334,7 @@
           <div class="mine-btns">${v ? `<button class="btn small ghost" type="button" data-mplay="${m.id}" aria-label="Play">▶</button>` : ''}
           <button class="btn small ghost" type="button" data-mrec="${m.id}" aria-label="Record a speaker">🎙</button>
           <button class="btn small ghost" type="button" data-medit="${m.id}" aria-label="Edit">✎</button></div></li>`;
-      }).join('')}</ul>` : `<div class="card small muted" style="margin-top:12px">Nothing yet. The next time a friend says something you like — a greeting, a joke, a reply — ask “Yaya ake cewa … da Hausa?” or “Me ake nufi?”, write it down, and add it here.</div>`}`;
+      }).join('')}</ul>` : `<div class="card small muted" style="margin-top:12px">Nothing yet. The next time a friend says something you like — a greeting, a joke, a reply — ask ${S2L().ask}, write it down, and add it here.</div>`}`;
     $('#s2Back').onclick = () => openStage2('home');
     $('#s2Add').onclick = () => openStage2('add', { back: 'mine' });
     const byId = (id) => (S.mine || []).find((m) => m.id === id);
@@ -1315,14 +1348,14 @@
     view().innerHTML = `
       <button class="btn small ghost" id="s2Back" type="button">← Back</button>
       <h1>${m ? 'Edit sentence' : 'Add a sentence'}</h1>
-      <div class="small muted">Short is best: 3–8 words you would really say. Write it the way it sounds to you, then ask a Hausa speaker to check the spelling and meaning when you can.</div>
+      <div class="small muted">Short is best: 3–8 words you would really say. Write it the way it sounds to you, then ask ${esc(speakerName())} to check the spelling and meaning when you can.</div>
       <div class="card stack" style="margin-top:12px">
-        <label class="field"><span>Hausa</span><textarea id="mHa" rows="2" placeholder="e.g. Ba damuwa">${esc(d.ha || '')}</textarea></label>
-        <label class="field"><span>What it means</span><input type="text" id="mEn" placeholder="e.g. No problem" value="${esc(d.en || '')}"></label>
+        <label class="field"><span>${esc(LANGS[S.lang].name)}</span><textarea id="mHa" rows="2" placeholder="e.g. ${esc(S2L().example[0])}">${esc(d.ha || '')}</textarea></label>
+        <label class="field"><span>What it means</span><input type="text" id="mEn" placeholder="e.g. ${esc(S2L().example[1])}" value="${esc(d.en || '')}"></label>
         <label class="field"><span>Where did you hear it?</span><select id="mSrc">${MINE_SRC.map(([k, l]) => `<option value="${k}" ${(d.src || 'friend') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        <label class="field"><span>Which one? (optional)</span><input type="text" id="mFrom" placeholder="e.g. Labarina, or Musa at work" value="${esc(d.from || '')}"></label>
+        <label class="field"><span>Which one? (optional)</span><input type="text" id="mFrom" placeholder="${esc(S2L().fromEg)}" value="${esc(d.from || '')}"></label>
         <label class="field"><span>Note (optional)</span><input type="text" id="mNote" placeholder="e.g. said when someone apologises" value="${esc(d.note || '')}"></label>
-        <label class="switch small"><span>✓ A Hausa speaker confirmed it’s right</span><input type="checkbox" id="mOk" ${d.ok ? 'checked' : ''}></label>
+        <label class="switch small"><span>✓ ${esc(cap1(speakerName()))} confirmed it’s right</span><input type="checkbox" id="mOk" ${d.ok ? 'checked' : ''}></label>
         <button class="btn primary" id="mSave" type="button">${m ? 'Save changes' : 'Keep it'}</button>
         ${m ? `<button class="btn ghost small" id="mDel" type="button" style="color:var(--warn)">Delete this sentence</button>` : ''}
       </div>`;
@@ -1331,7 +1364,7 @@
     $('#s2Back').onclick = () => { if (ret) { st2 = ret; render(); } else if (inRoutine) { st2.screen = 'routine'; render(); } else openStage2(st2.back || 'home'); };
     $('#mSave').onclick = () => {
       const ha = $('#mHa').value.trim().replace(/\s+/g, ' '), en = $('#mEn').value.trim();
-      if (!ha || !en) { toast('Add both the Hausa and what it means.'); return; }
+      if (!ha || !en) { toast('Add both the ' + LANGS[S.lang].name + ' and what it means.'); return; }
       const dup = (S.mine || []).find((x) => x !== m && x.lang === S.lang && friendKey(x.ha) === friendKey(ha));
       if (dup && !confirm(`You already have “${dup.ha}”. Keep this one too?`)) return;
       const rec = { ha, en, src: $('#mSrc').value, from: $('#mFrom').value.trim(), note: $('#mNote').value.trim(), ok: $('#mOk').checked };
@@ -1349,24 +1382,24 @@
     $('#mHa').focus();
   }
   function viewListen() {
-    const log = (S.listenLog || []).slice(-8).reverse();
+    const log = myListen().slice(-8).reverse(), SRC = LISTEN_SRC();
     view().innerHTML = `
       <button class="btn small ghost" id="s2Back" type="button">← Stage 2</button>
       <h1>Listening routine</h1>
       <div class="small muted">About 15 minutes. You open the clip on the broadcaster’s own site; Magana walks you through the five steps and keeps the log. ${saverActive() ? '<b>You seem to be on mobile data or offline — video uses a lot of data, so Wi-Fi is better.</b>' : ''}</div>
       <div class="prompt-label" style="margin-top:14px">Where are you listening today?</div>
-      ${LISTEN_SRC.map((s) => `<button class="card src-pick" type="button" data-src="${s.id}"><b>${esc(s.name)}</b><div class="small muted">${esc(s.tip)}</div></button>`).join('')}
-      ${log.length ? `<div class="card"><div class="prompt-label">Your last sessions</div><ul class="voices">${log.map((l) => `<li><span class="small" style="flex:1"><b>${esc(l.title || (LISTEN_SRC.find((s) => s.id === l.src) || {}).name || '')}</b><br><span class="muted">${esc(l.at)} · ${l.min} min · understood: ${l.gist != null ? GIST[l.gist].toLowerCase() : '—'} · kept ${l.mined}</span></span></li>`).join('')}</ul></div>` : ''}`;
+      ${SRC.map((s) => `<button class="card src-pick" type="button" data-src="${s.id}"><b>${esc(s.name)}</b><div class="small muted">${esc(s.tip)}</div></button>`).join('')}
+      ${log.length ? `<div class="card"><div class="prompt-label">Your last sessions</div><ul class="voices">${log.map((l) => `<li><span class="small" style="flex:1"><b>${esc(l.title || (SRC.find((s) => s.id === l.src) || {}).name || '')}</b><br><span class="muted">${esc(l.at)} · ${l.min} min · understood: ${l.gist != null ? GIST[l.gist].toLowerCase() : '—'} · kept ${l.mined}</span></span></li>`).join('')}</ul></div>` : ''}`;
     $('#s2Back').onclick = () => openStage2('home');
     $$('[data-src]').forEach((b) => b.onclick = () => {
-      const src = LISTEN_SRC.find((s) => s.id === b.dataset.src);
+      const src = SRC.find((s) => s.id === b.dataset.src);
       st2.routine = { src: src.id, step: 0, t0: Date.now(), stepT0: Date.now(), gist: null, title: '', mined: 0 };
       st2.screen = 'routine'; render(); scrollTo(0, 0);
     });
   }
   let routineTick = null;
   function viewRoutine() {
-    const R = st2.routine, step = ROUTINE[R.step], src = LISTEN_SRC.find((s) => s.id === R.src);
+    const ROUTINE = routineSteps(), R = st2.routine, step = ROUTINE[R.step], src = LISTEN_SRC().find((s) => s.id === R.src);
     view().innerHTML = `<div class="runner">
       <div class="runner-head"><button class="x" id="rtX" type="button" aria-label="Stop">✕</button>
         <div class="bar"><i style="width:${Math.round((R.step / ROUTINE.length) * 100)}%"></i></div>
@@ -1375,7 +1408,7 @@
         <h2 style="margin:8px 0 6px">${esc(step.title)}</h2>
         <div class="teach" style="font-size:18px">${esc(step.text)}</div>
         ${src.url ? `<a class="btn small" href="${esc(src.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;text-decoration:none">Open ${esc(src.name)} ↗</a>` : ''}</div>
-      ${R.step === 0 ? `<label class="field"><span>What are you listening to? (optional)</span><input type="text" id="rtTitle" placeholder="e.g. news about the rains in Kano" value="${esc(R.title)}"></label>` : ''}
+      ${R.step === 0 ? `<label class="field"><span>What are you listening to? (optional)</span><input type="text" id="rtTitle" placeholder="${esc(S2L().titleEg)}" value="${esc(R.title)}"></label>` : ''}
       ${R.step === 1 ? `<div class="card"><div class="prompt-label">After two listens without the text, how much did you understand?</div>
         <div class="mx-chips">${GIST.map((g, i) => `<button class="chip ${R.gist === i ? 'on' : ''}" type="button" data-gist="${i}">${g}</button>`).join('')}</div>
         <div class="small muted" style="margin-top:6px">Be honest — this is how you’ll see your ear improving.</div></div>` : ''}
@@ -1399,14 +1432,14 @@
     R.logged = true; clearInterval(routineTick);
     const min = Math.max(1, Math.round((Date.now() - R.t0) / 60000));
     S.listenLog = S.listenLog || [];
-    S.listenLog.push({ at: dayKey(), src: R.src, title: R.title, min, gist: R.gist, mined: R.mined, steps: completed ? ROUTINE.length : R.step });
+    S.listenLog.push({ at: dayKey(), lang: S.lang, src: R.src, title: R.title, min, gist: R.gist, mined: R.mined, steps: completed ? routineSteps().length : R.step });
     logDay(S.lang, { min, n: R.mined, mode: 'listen' });
     R.min = min;
     if (completed) { st2.screen = 'done'; render(); scrollTo(0, 0); }
   }
   function viewRoutineDone() {
     const R = st2.routine, wk = listenWeek();
-    view().innerHTML = `<div class="tile lime"><div class="label">Listening done</div><h1 style="font-size:64px;margin:10px 0 6px">MADALLA!</h1>
+    view().innerHTML = `<div class="tile lime"><div class="label">Listening done</div><h1 style="font-size:64px;margin:10px 0 6px">${esc(L('bravo'))}</h1>
         <div>${R.min} min · understood after two listens: <b>${R.gist != null ? GIST[R.gist].toLowerCase() : '—'}</b> · kept <b>${R.mined}</b> sentence${R.mined === 1 ? '' : 's'}.</div>
         <div class="small" style="margin-top:6px">${wk} session${wk === 1 ? '' : 's'} this week. Practice day counted.</div>${dotsHtml()}</div>
       <button class="cta" id="rtDone" type="button">Back to Stage 2 <span>→</span></button>`;
@@ -1424,7 +1457,7 @@
     [28, 'Foot in mouth', 294], [29, 'Orders around home', 301], [30, 'Asking around', 309],
     ['A1', 'Conversation: at the office in the morning', 322], ['A2', 'Conversation: at the office', 324], ['A3', 'Conversation: about town', 328],
     ['A4', 'Conversation: at the market', 332], ['A5', 'Conversation: inspecting a school', 336], ['A7', 'Conversation: a call on an emir', 344]];
-  const LADDER = [
+  const LADDER_HA = [
     { id: 'r1', title: 'Picture stories · level 1', kind: 'stories', items: ['0087', '0327', '0002'], need: 3,
       how: 'Three tiny picture books, inside the app — they work offline. Read each page out loud first; only then peek at the English. Read every story twice: once to understand, once for speed.' },
     { id: 'r2', title: 'Picture stories · levels 2–3', kind: 'stories', items: ['0234', '0001', '0110'], need: 3,
@@ -1442,17 +1475,41 @@
     { id: 'r7', title: 'Magana Jari Ce', kind: 'log', need: 0, unit: 'reading session',
       how: 'The classic of Hausa literature, by Abubakar Imam — this app’s name comes from it. Read a story, then retell it out loud to a friend. This is the top of the ladder: there is no finish line here.' },
   ];
+  // French: three rungs of picture stories inside the app, each page read aloud by a native speaker (Global Storybooks).
+  const LADDER_FR = [
+    { id: 'r1', title: 'Picture stories · level 1', kind: 'stories', items: ['0002', '0008', '0009', '0067', '0129', '0302'], need: 6,
+      how: 'Six tiny picture books inside the app, each page read aloud by a French speaker (Monique Bournot-Trites). Read each page out loud first, then play the recording and copy her, then peek at the English. Read every story twice: once to understand, once for speed.' },
+    { id: 'r2', title: 'Picture stories · levels 2–3', kind: 'stories', items: ['0004', '0234', '0296', '0001', '0158'], need: 5,
+      how: 'Longer stories: a goat, a dog and a cow; a girl who plays football; a banana seller; a very tall man; Hen and Eagle. Same method — and keep any sentence you’d like to say yourself.' },
+    { id: 'r3', title: 'Picture stories · levels 3–4', kind: 'stories', items: ['0006', '0141', '0291'], need: 3,
+      how: 'Real stories with a plot: Anansi the spider, a hen and a centipede, and a wedding. You will meet tenses the lessons haven’t taught yet (il était, elle a dit) — guess from the story, then check the English.' },
+    { id: 'r4', title: 'More picture books', kind: 'log', need: 10, unit: 'book',
+      links: [['Storybooks Nigeria · French', 'https://global-asp.github.io/storybooks-nigeria/stories/fr/', '40 stories with a recording of every page — the same library as the stories above.'],
+        ['African Storybook', 'https://www.africanstorybook.org/', 'Choose the language French, then level 1–4.'], ['StoryWeaver', 'https://storyweaver.org.in/en/stories?language=French', 'Free picture books in French.']],
+      how: 'Ten more picture books from the free libraries. Read out loud; keep a sentence from each.' },
+    { id: 'r5', title: 'Easy news', kind: 'log', need: 20, unit: 'article',
+      links: [['1jour1actu', 'https://www.1jour1actu.com/', 'News for children: short, clear, with pictures.'], ['RFI · Journal en français facile', 'https://francaisfacile.rfi.fr/', 'Read the transcript of today’s news.']],
+      how: 'One short article a day: the headline and the first paragraph. Guess first, then check unknown words. News repeats the same words a lot — after twenty articles you’ll recognise most of them.' },
+    { id: 'r6', title: 'Le Petit Prince', kind: 'log', need: 15, unit: 'reading session',
+      how: 'Antoine de Saint-Exupéry’s short book, written in simple French and read by learners everywhere. Read a chapter in French first, then the same chapter in English. Buy it, borrow it from the Alliance Française library in Abuja, or find it in a bookshop.' },
+    { id: 'r7', title: 'West African novels', kind: 'log', need: 0, unit: 'reading session',
+      how: 'The top of the ladder, with no finish line: novels from French-speaking West Africa. Start with L’Enfant noir by Camara Laye (Guinea), a childhood told in clear French; then Une si longue lettre by Mariama Bâ (Senegal). Read a few pages, then tell a friend what happened.' },
+  ];
+  const LADDER = () => (S.lang === 'fr' ? LADDER_FR : LADDER_HA);
   const READ = () => { S.read = S.read || { done: {}, log: [] }; return S.read; };
   const storyById = (id) => ((window.STORIES || {})[S.lang] || []).find((s) => s.id === id);
+  // Hausa keys stay as they were ('st:0087'); other languages are prefixed ('fr:st:0002'), since story numbers repeat.
+  const stKey = (id) => (S.lang === 'ha' ? '' : S.lang + ':') + 'st:' + id;
+  const readLog = () => READ().log.filter(mineLang);
   function rungCount(r) {
     const R = READ();
-    if (r.kind === 'stories') return r.items.filter((id) => R.done['st:' + id]).length;
+    if (r.kind === 'stories') return r.items.filter((id) => R.done[stKey(id)]).length;
     if (r.kind === 'fsi') return Object.keys(R.done).filter((k) => k.startsWith('fsi:')).length;
-    return R.log.filter((l) => l.rung === r.id).length;
+    return readLog().filter((l) => l.rung === r.id).length;
   }
-  const ladderNow = () => LADDER.find((r) => !r.need || rungCount(r) < r.need);
+  const ladderNow = () => LADDER().find((r) => !r.need || rungCount(r) < r.need);
   function logReading(rung, title, min) {
-    READ().log.push({ at: dayKey(), rung, title: title || '', min: min || 0 });
+    READ().log.push({ at: dayKey(), lang: S.lang, rung, title: title || '', min: min || 0 });
     logDay(S.lang, { min: min || 10, n: 0, mode: 'read' });
   }
   function viewLadder() {
@@ -1461,22 +1518,24 @@
       <button class="btn small ghost" id="s2Back" type="button">← Stage 2</button>
       <h1>Reading ladder</h1>
       <div class="small muted">Read out loud — it trains your mouth and your eyes at once. Climb at your own pace; you can always look ahead. Every reading counts as a practice day.</div>
-      ${LADDER.map((r, i) => {
+      ${LADDER().map((r, i) => {
         const n = rungCount(r), done = r.need && n >= r.need, here = r === now;
         return `<button class="card src-pick rung ${here ? 'here' : ''}" type="button" data-rung="${r.id}">
           <div class="row spread"><b>${i + 1} · ${esc(r.title)}</b><span class="small">${done ? '✓' : here ? 'you are here' : ''}</span></div>
           ${r.need ? `<div class="progress"><i style="width:${Math.min(100, Math.round((n / r.need) * 100))}%"></i></div><div class="small muted">${n} of ${r.need}</div>` : `<div class="small muted">${n} reading session${n === 1 ? '' : 's'} so far</div>`}</button>`;
       }).join('')}
-      <div class="small muted" style="margin:12px 4px">Stories in rungs 1–2: Storybooks Nigeria / African Storybook, CC BY 3.0, translated into Hausa by volunteers.</div>`;
+      <div class="small muted" style="margin:12px 4px">${S.lang === 'fr'
+        ? 'Stories in rungs 1–3: Storybooks Nigeria / African Storybook, CC BY or CC BY-NC (shown on each story), translated into French by volunteers and read aloud by Monique Bournot-Trites.'
+        : 'Stories in rungs 1–2: Storybooks Nigeria / African Storybook, CC BY 3.0, translated into Hausa by volunteers.'}</div>`;
     $('#s2Back').onclick = () => openStage2('home');
     $$('[data-rung]').forEach((b) => b.onclick = () => openStage2('rung', { rung: b.dataset.rung }));
   }
   function viewRung() {
-    const r = LADDER.find((x) => x.id === st2.rung), R = READ(), n = rungCount(r);
+    const r = LADDER().find((x) => x.id === st2.rung), R = READ(), n = rungCount(r);
     let body = '';
     if (r.kind === 'stories') {
       body = r.items.map((id) => { const s = storyById(id); if (!s) return '';
-        return `<button class="card src-pick" type="button" data-story="${id}"><div class="row spread"><b>${esc(s.title)}</b><span>${R.done['st:' + id] ? '✓ read' : ''}</span></div>
+        return `<button class="card src-pick" type="button" data-story="${id}"><div class="row spread"><b>${esc(s.title)}</b><span>${R.done[stKey(id)] ? '✓ read' : ''}</span></div>
           <div class="small muted">${esc(s.titleEn)} · level ${s.level} · ${s.pages.length} pages</div></button>`; }).join('');
     } else if (r.kind === 'fsi') {
       body = `<div class="card"><div class="small">The book is in the app: <a href="${FSI_PDF}" target="_blank" rel="noopener">open the FSI Hausa book ↗</a> (9.6 MB — download it once on Wi-Fi). Page numbers below are the ones printed in the book; your PDF viewer’s page counter is 20 higher.</div></div>
@@ -1484,7 +1543,7 @@
           return `<li><label class="row" style="gap:10px;flex:1"><input type="checkbox" data-fsi="${u}" ${on ? 'checked' : ''}><span class="small"><b>${typeof u === 'number' ? 'Unit ' + u : 'Appendix'}</b> · ${esc(t)}<br><span class="muted">book page ${p} · PDF page ${p + FSI_OFFSET}</span></span></label>
             <a class="btn small ghost" href="${FSI_PDF}#page=${p + FSI_OFFSET}" target="_blank" rel="noopener">Open</a></li>`; }).join('')}</ul>`;
     } else {
-      const mine = R.log.filter((l) => l.rung === r.id).slice(-8).reverse();
+      const mine = readLog().filter((l) => l.rung === r.id).slice(-8).reverse();
       body = `${(r.links || []).map(([name, url, tip]) => `<a class="card src-pick" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(name)} ↗</b>${tip ? `<div class="small muted">${esc(tip)}</div>` : ''}</a>`).join('')}
         <div class="card stack"><label class="field" style="margin:0"><span>What did you read? (optional)</span><input type="text" id="rdTitle" placeholder="${r.id === 'r5' ? 'e.g. the headline' : 'e.g. the title'}"></label>
           <button class="btn primary" id="rdLog" type="button">✓ I read one ${esc(r.unit)}</button></div>
@@ -1508,36 +1567,43 @@
     const lg = $('#rdLog');
     if (lg) lg.onclick = () => { logReading(r.id, $('#rdTitle').value.trim(), 10); save(); toast('Logged. Practice day counted.'); render(); };
   }
+  // a story page's own recording (French: read by a native speaker), else a friend's, else the phone voice
+  const storyAudio = (s, pg) => audioFor(pg.audio ? { audio: { src: pg.audio, credit: `read by ${s.readBy} · ${s.licence}` } } : { ha: pg.ha });
   function viewStory() {
     const s = storyById(st2.story), p = st2.page, R = READ();
     const showPics = !saverActive();
     let body;
     if (p < 0) {
+      // opening a story saves its page recordings (about 100 KB each) so it can be read again offline
+      const urls = s.pages.filter((x) => x.audio).map((x) => new URL(x.audio, location.href).href);
+      if (urls.length && navigator.onLine && !saverActive() && 'caches' in window) {
+        caches.open('magana-audio').then((c) => Promise.all(urls.map((u) => c.match(u).then((hit) => hit || c.add(u))))).catch(() => {});
+      }
       body = `<div class="tile lime"><div class="label">Level ${s.level} · ${s.pages.length} pages</div>
           <h1 style="margin:8px 0 4px">${esc(s.title)}</h1><div class="hand">${esc(s.titleEn)}</div>
-          <div class="small" style="margin-top:12px">Written by ${esc(s.author)} · illustrated by ${esc(s.illustrator)} · Hausa translation by ${esc(s.translator)}.<br>
-          From the <a href="https://www.africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> via <a href="${esc(s.url)}" target="_blank" rel="noopener">Storybooks Nigeria</a> · CC BY 3.0.</div></div>
-        <div class="small muted" style="margin:10px 4px">How to read: say each page out loud before you look at the English. The translations were made by volunteers, so you may meet a small spelling slip — and the English is the original, so it doesn’t always match word for word.${showPics ? '' : ' Pictures are hidden while data saver is on.'}</div>
+          <div class="small" style="margin-top:12px">Written by ${esc(s.author)} · illustrated by ${esc(s.illustrator)} · ${esc(LANGS[S.lang].name)} translation by ${esc(s.translator)}${s.readBy ? ` · read aloud by ${esc(s.readBy)}` : ''}.<br>
+          From the <a href="https://www.africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> via <a href="${esc(s.url)}" target="_blank" rel="noopener">Storybooks Nigeria</a> · ${esc(s.licence || 'CC BY 3.0')}.</div></div>
+        <div class="small muted" style="margin:10px 4px">How to read: say each page out loud before you look at the English${s.readBy ? ', then play the recording and say it again, copying the reader' : ''}. The translations were made by volunteers${S.lang === 'ha' ? ', so you may meet a small spelling slip' : ''} — and the English is the original, so it doesn’t always match word for word.${showPics ? '' : ' Pictures are hidden while data saver is on.'}</div>
         <button class="cta" id="stNext" type="button">Start reading <span>→</span></button>`;
     } else {
       const pg = s.pages[p], last = p === s.pages.length - 1;
-      const au = audioFor({ ha: pg.ha });
+      const au = storyAudio(s, pg);
       body = `${showPics && pg.img ? `<img class="story-img" src="${esc(pg.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         <div class="card"><div class="story-ha">${esc(pg.ha)}</div>
           ${au ? `<button class="btn small ghost" id="stPlay" type="button" style="margin-top:8px">▶ ${esc(au.credit)}</button>` : ''}
           ${st2.showEn ? `<div class="story-en">${esc(pg.en)}</div>` : `<button class="lazy hand" id="stEn" type="button" style="text-align:left;padding-left:0">show the English (read it aloud first)</button>`}
           <div class="row wrap" style="gap:12px;margin-top:6px"><button class="flag" id="stKeep" type="button" style="color:var(--ink)">+ Keep a sentence</button>
-            <button class="flag" id="stRec" type="button" style="color:var(--ink)">🎙 ${au ? 'Record again' : 'Record a friend'}</button></div></div>
+            ${pg.audio ? '' : `<button class="flag" id="stRec" type="button" style="color:var(--ink)">🎙 ${au ? 'Record again' : 'Record a friend'}</button>`}</div></div>
         <div class="row" style="gap:8px"><button class="btn ghost" id="stPrev" type="button" style="flex:1">← Back</button>
-          <button class="cta" id="stNext" type="button" style="flex:2;margin-top:0">${last ? (R.done['st:' + s.id] ? 'Finish' : 'Finish · mark as read') : 'Next page'} <span>→</span></button></div>`;
+          <button class="cta" id="stNext" type="button" style="flex:2;margin-top:0">${last ? (R.done[stKey(s.id)] ? 'Finish' : 'Finish · mark as read') : 'Next page'} <span>→</span></button></div>`;
     }
     view().innerHTML = `<div class="runner"><div class="runner-head"><button class="x" id="stX" type="button" aria-label="Close the story">✕</button>
       <div class="bar"><i style="width:${Math.round(((p + 1) / s.pages.length) * 100)}%"></i></div><span class="count-label">${p < 0 ? 'cover' : `${p + 1} / ${s.pages.length}`}</span></div>${body}</div>`;
     $('#stX').onclick = () => openStage2('rung', { rung: st2.rung });
     $('#stNext').onclick = () => {
       if (p < s.pages.length - 1) { st2.page++; st2.showEn = false; render(); scrollTo(0, 0); return; }
-      const first = !R.done['st:' + s.id];
-      if (first) R.done['st:' + s.id] = dayKey();
+      const first = !R.done[stKey(s.id)];
+      if (first) R.done[stKey(s.id)] = dayKey();
       logReading(st2.rung, s.title, Math.max(1, Math.round((Date.now() - st2.t0) / 60000))); save();
       toast(first ? 'Story read — practice day counted. Read it once more tomorrow, faster.' : 'Read again — practice day counted.', 4000);
       openStage2('rung', { rung: st2.rung });
@@ -1546,9 +1612,9 @@
       const pg = s.pages[p];
       $('#stPrev').onclick = () => { st2.page--; st2.showEn = false; render(); scrollTo(0, 0); };
       const en = $('#stEn'); if (en) en.onclick = () => { st2.showEn = true; render(); };
-      const au = audioFor({ ha: pg.ha }); const pl = $('#stPlay'); if (pl) pl.onclick = () => playClip(au, pl);
+      const au = storyAudio(s, pg); const pl = $('#stPlay'); if (pl) pl.onclick = () => playClip(au, pl);
       $('#stKeep').onclick = () => openStage2('add', { ret: { ...st2 }, prefill: { ha: pg.ha, en: pg.en, src: 'book', from: s.title } });
-      $('#stRec').onclick = () => openRecorder([{ id: `st-${s.id}-${p}`, ha: pg.ha, en: pg.en, unitName: s.title }], true);
+      if ($('#stRec')) $('#stRec').onclick = () => openRecorder([{ id: `st-${s.id}-${p}`, ha: pg.ha, en: pg.en, unitName: s.title }], true);
     }
   }
 

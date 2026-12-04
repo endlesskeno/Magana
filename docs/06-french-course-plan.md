@@ -84,8 +84,33 @@ The same conversation generator as Hausa, built for French (`app/js/data/french-
 To make the women's forms possible, Unit 7 gained one teach card (*fatiguée, prête, sûre, contente*) and Unit 12's
 teach card now also lists *restée, rentrée*.
 
+## Stage 2 · Bridge (Learn → Stage 2, and the pink tile on Today) — Dec 2026
+
+The same four tools as Hausa ([03-roadmap-advanced.md](03-roadmap-advanced.md)), with their own French data: sentences,
+listening log, reading log and can-do ticks are kept per language, so French and Hausa never count each other's.
+
+1. **My sentences**: keep what you hear (from a colleague, RFI, a song) with its meaning; it joins your daily reviews.
+2. **Listening routine**, about 15 minutes, the same five steps (gist → listen and read → shadow → retell → keep 1–3
+   sentences). Sources: **RFI *Journal en français facile*** (10 minutes of slow news, full transcript — start here),
+   **1jour1actu** (news for children), **TV5Monde Apprendre le français** (short videos by level, with text),
+   **InnerFrench** (slow podcast, free transcripts), RFI at normal speed (for later), or anything else.
+3. **Can-do check**: three sessions in a row at "the gist" or better, plus "I can tell a friend what happened yesterday" in French.
+4. **Reading ladder**, seven rungs:
+   1. *Picture stories, level 1* — 6 stories **inside the app** (animals, a lost cat, cooking, fire…)
+   2. *Picture stories, levels 2–3* — 5 more (a football star, a banana seller, a very tall man…)
+   3. *Picture stories, levels 3–4* — 3 more (Anansi and Wisdom, Chicken and Millipede, What Vusi's sister said)
+   4. *More picture books* — Storybooks Nigeria (40 French stories), African Storybook, StoryWeaver (outside the app; log 10)
+   5. *Easy news* — 1jour1actu or an RFI facile transcript (log 20)
+   6. *Le Petit Prince* (log 15 sessions)
+   7. *West African novels* — *L'Enfant noir* (Camara Laye), *Une si longue lettre* (Mariama Bâ); no finish line.
+
+   The 14 in-app stories come from Storybooks Nigeria (Global Storybooks / African Storybook): French translations by
+   volunteers, and **every page has a recording by a native speaker** (Monique Bournot-Trites), copied into
+   `app/audio/fr/stories/` (127 pages, 12 MB). Opening a story online (data saver off) saves its recordings on the phone,
+about 1 MB a story, so it plays offline after that. Licences differ per story — CC BY 3.0, CC BY 4.0 or
+   CC BY-NC 3.0 (fine: Magana is free and non-commercial) — and each story's cover shows its own.
+   `node tools\fetch-storybooks.js fr` re-downloads them into `app/js/data/french-stories.js`.
+
 ## Still to come for French
 
-- **Stage 2** for French: *My sentences*, a listening routine (RFI *Journal en français facile*, which has transcripts),
-  and a reading ladder (African Storybook and StoryWeaver have French picture stories).
 - More units as you move through LT.
